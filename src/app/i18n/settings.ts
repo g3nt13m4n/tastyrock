@@ -3,7 +3,7 @@ import type {InitOptions} from 'i18next';
 export const fallbackLng = 'en';
 export const locales = [fallbackLng, 'ru'] as const;
 export type LocaleTypes = (typeof locales)[number];
-export const defaultNS = 'common';
+export const defaultNS = 'translation';
 
 export function getOptions(lang = fallbackLng, ns = defaultNS): InitOptions {
   return {
