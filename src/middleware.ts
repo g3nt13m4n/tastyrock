@@ -4,6 +4,7 @@ import {fallbackLng, locales} from './app/i18n/settings';
 const PUBLIC_FILE = /\.(.*)$/;
 
 export function middleware(req: NextRequest) {
+
   console.log('Middleware is running');
   // Check if there is any supported locale in the pathname
   const pathname = req.nextUrl.pathname;
@@ -19,6 +20,7 @@ export function middleware(req: NextRequest) {
   if (localeInUrl) {
     console.log(`Locale in URL: ${localeInUrl}`);
     const response = NextResponse.next();
+    response.headers.set("x-url", req.url)
     response.cookies.set('NEXT_LOCALE', localeInUrl);
     return response;
   }
@@ -28,7 +30,9 @@ export function middleware(req: NextRequest) {
     console.log('No cookie found, redirecting to default locale');
     const url = req.nextUrl.clone();
     url.pathname = `/${fallbackLng}${pathname}`;
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    response.headers.set("x-url", req.url)
+    return response;
   }
 
   // Redirect to the cookie locale if the URL does not match the cookie locale
@@ -36,7 +40,9 @@ export function middleware(req: NextRequest) {
     console.log(`Redirecting to cookie locale: ${cookieLocale.value}`);
     const url = req.nextUrl.clone();
     url.pathname = `/${cookieLocale.value}${pathname}`;
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    response.headers.set("x-url", req.url)
+    return response;
   }
 
   return NextResponse.next();
