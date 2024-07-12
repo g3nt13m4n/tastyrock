@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../styles/globals.sass";
 import { locales, LocaleTypes } from "../i18n/settings";
+import Head from "next/head";
 
 interface Props {
   children: React.ReactNode;
@@ -23,6 +24,12 @@ export default function RootLayout({children, params}: Props) {
 }
 
 export const metadata: Metadata = {
-  title: '%s - TastyRock',
+  title: {
+    template: '%s - TastyRock',
+    default: 'TastyRock'
+  },
   description: "TastyRock project, CS2, Counter Strike 2, Dota 2",
+  icons: {
+    icon: "./favicon.png",
+  },
 };
