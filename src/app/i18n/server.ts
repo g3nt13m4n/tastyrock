@@ -21,7 +21,7 @@ const initI18next = async (lang: LocaleTypes, ns: string) => {
 };
 
 // It will accept the locale and namespace for i18next to know what file to load
-export async function createTranslation(lang: LocaleTypes, ns: string) {
+export async function createTranslation(lang: LocaleTypes, ns: string = 'translation') {
   const i18nextInstance = await initI18next(lang, ns);
 
   return {
