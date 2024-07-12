@@ -1,5 +1,14 @@
 import { createTranslation } from "@/app/i18n/server";
 import { LocaleTypes } from "@/app/i18n/settings";
+import { generateMetadataByParams } from "@/features/generateMetadataByParams/generateMetadataByParams";
+import { IMetadata } from "@/shared/types/metadata";
+
+export async function generateMetadata({params}: IMetadata) {
+  const metadata = await generateMetadataByParams({lng: params.lng});
+  return {
+    ...metadata
+  }
+}
 
 const About = async ({
   params: { lng }
