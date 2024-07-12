@@ -1,4 +1,4 @@
-export const pages: Record<string, string> = {
-  '': 'store',
-  'about': 'about',
-}
+export const pages: string[] = [
+  'store',
+  'about'
+]
