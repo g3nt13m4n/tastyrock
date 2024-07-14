@@ -31,6 +31,6 @@ export const metadata: Metadata = {
 	},
 	description: 'TastyRock project, CS2, Counter Strike 2, Dota 2',
 	icons: {
-		icon: './favicon.png'
+		icon: '/favicon.png'
 	}
 }
