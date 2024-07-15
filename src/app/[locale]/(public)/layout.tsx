@@ -1,12 +1,12 @@
 import React from 'react'
 
-import Header from '@/shared/ui/Header/Header'
-import { Sidebar } from '@/shared/ui/Sidebar/Sidebar'
+import Header from '@/widgets/Header/Header'
+import { Sidebar } from '@/widgets/Sidebar/Sidebar'
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
 	return (
-		<div className='layout-main min-h-screen grid grid-cols-[120px_1fr]'>
-			<div className='layout-inner'>
+		<div className='layout-main'>
+			<div className='layout-inner min-h-screen grid grid-cols-[120px_1fr]'>
 				<Sidebar />
 				<div className='layout-content'>
 					<Header />
