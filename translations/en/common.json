@@ -1,6 +1,15 @@
 {
   "nav": {
     "store": "Store",
-    "about": "About"
+    "sell": "Sell",
+    "exchange": "Exchange",
+    "auction": "Auction",
+    "random": "Random Box",
+    "about": "About",
+    "faq": "FAQ",
+    "rules": "Rules",
+    "support": "Support",
+    "wiki": "Wiki",
+    "blog": "Blog"
   }
 }

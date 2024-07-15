@@ -1,6 +1,15 @@
 {
   "nav": {
     "store": "Магазин",
-    "about": "О нас"
+    "sell": "Продать",
+    "exchange": "Обмен",
+    "auction": "Аукцион",
+    "random": "Random box",
+    "about": "О нас",
+    "faq": "FAQ",
+    "rules": "Правила",
+    "support": "Поддержка",
+    "wiki": "Вики",
+    "blog": "Блог"
   }
 }
