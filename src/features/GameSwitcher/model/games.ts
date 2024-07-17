@@ -1,7 +1,8 @@
-import { Game, IGameItem } from "./types";
+import { IGameItem } from "./types";
 
 import IconDota from '@/shared/assets/icons/icon-dota.svg'
 import IconCS2 from '@/shared/assets/icons/icon-cs2.svg'
+import { Game } from "@/entities/Common/model/types";
 
 export const gameList: IGameItem[] = [
   {

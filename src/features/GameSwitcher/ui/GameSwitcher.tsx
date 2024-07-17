@@ -1,15 +1,18 @@
 'use client'
 
 import { gameList } from '../model/games'
-import { useGameStore } from '../model/store'
-import { Game, GameSwitcherProps } from '../model/types'
+import { GameSwitcherProps } from '../model/types'
 import clsx from 'clsx'
 import { RefreshCw } from 'lucide-react'
+
+import { useCommonStore } from '@/entities/Common/model/store'
+import { Game } from '@/entities/Common/model/types'
 
 import cls from './style.module.sass'
 
 const GameSwitcher = ({ className }: GameSwitcherProps) => {
-	const { game, setGame } = useGameStore()
+	const game = useCommonStore(state => state.game)
+	const setGame = useCommonStore(state => state.setGame)
 
 	const handleClick = (id: Game) => {
 		if (id !== game) {
