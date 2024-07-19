@@ -1,4 +1,4 @@
-import LangSwitcher from '../../shared/ui/LangSwitcher/LangSwitcher'
+import LangSwitcher from '../../features/LangSwitcher/ui/LangSwitcher'
 import Image from 'next/image'
 
 import GameSwitcher from '@/features/GameSwitcher/ui/GameSwitcher'
@@ -21,7 +21,9 @@ const Header = () => {
 					priority={true}
 				/>
 			</div>
-			<LangSwitcher />
+			<div className='flex items-center gap-6'>
+				<LangSwitcher />
+			</div>
 		</header>
 	)
 }
