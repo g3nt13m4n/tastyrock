@@ -1,4 +1,4 @@
-import { AppRoutes } from "@/shared/config/pages"
+import { AppRoutes } from "@/shared/const/pages"
 
 interface INavItem {
   title: string

@@ -1,4 +1,4 @@
-import { AppRoutes } from "@/shared/config/pages"
+import { AppRoutes } from "@/shared/const/pages"
 import { Gavel, Handshake, LucideProps, PackageOpen, ShoppingCart, Swords } from "lucide-react"
 
 interface ISidebaritem {
