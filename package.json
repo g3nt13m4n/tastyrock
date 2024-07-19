@@ -27,6 +27,7 @@
     "clsx": "^2.1.1",
     "eslint": "^8",
     "eslint-config-next": "^14.2.4",
+    "eslint-config-prettier": "^9.1.0",
     "postcss": "^8",
     "prettier": "^3.3.2",
     "sass": "^1.77.6",
