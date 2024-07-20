@@ -1,6 +1,7 @@
 import LangSwitcher from '../../features/LangSwitcher/ui/LangSwitcher'
 import Image from 'next/image'
 
+import CurrencySwitcher from '@/features/CurrencySwitcher/ui/CurrencySwitcher'
 import GameSwitcher from '@/features/GameSwitcher/ui/GameSwitcher'
 
 import { HeaderNavigation } from '@/shared/ui/HeaderNavigation/HeaderNavigation'
@@ -23,6 +24,7 @@ const Header = () => {
 			</div>
 			<div className='flex items-center gap-6'>
 				<LangSwitcher />
+				<CurrencySwitcher />
 			</div>
 		</header>
 	)

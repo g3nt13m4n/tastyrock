@@ -3,7 +3,6 @@
 import { languages } from '../model/items'
 import { ILanguageItem } from '../model/types'
 import { useLocale } from 'next-intl'
-import React, { MouseEvent } from 'react'
 
 import { LocaleType } from '@/shared/config/i18n/config'
 import { usePathname, useRouter } from '@/shared/config/i18n/navigation'

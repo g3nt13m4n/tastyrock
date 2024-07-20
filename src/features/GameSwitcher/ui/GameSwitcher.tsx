@@ -25,9 +25,7 @@ const GameSwitcher = ({ className }: GameSwitcherProps) => {
 			key={item.id}
 			className={clsx(
 				cls.item,
-				item.id === game
-					? `bg-transparent ${item.cls}`
-					: 'border-[#24222E] bg-[#24222E] text-[#4F4D5E]'
+				item.id === game ? `bg-transparent ${item.cls}` : 'border-[#24222E] bg-[#24222E] text-[#4F4D5E]'
 			)}
 			onClick={() => handleClick(item.id)}
 		>
@@ -42,9 +40,7 @@ const GameSwitcher = ({ className }: GameSwitcherProps) => {
 	))
 
 	return (
-		<div
-			className={clsx(className, cls.container, 'relative flex items-center')}
-		>
+		<div className={clsx(className, cls.container, 'relative flex items-center')}>
 			{games}
 			<div className={clsx(cls.toggle)}>
 				<RefreshCw
