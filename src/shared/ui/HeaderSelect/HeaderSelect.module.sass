@@ -16,6 +16,13 @@
   overflow: hidden
   border-radius: 10px
   background-color: #2A2734
+  opacity: 0
+  transform: translateY(-10%)
+  transition-duration: 200ms
+  transition-property: transform opacity
+  &_opening
+    opacity: 1
+    transform: translateY(0)
   .item
     transition: background-color 0.2s
     &_active
@@ -23,7 +30,7 @@
         color: #FFFFFF
     &_label
       transition: color 0.2s
-    &:hover
+    &:hover, &[data-highlighted]
       background-color: #363242
       .item_label
         color: #FFFFFF
