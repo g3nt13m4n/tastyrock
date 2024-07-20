@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
+import React from 'react'
 
 import '../styles/globals.sass'
 
@@ -16,9 +17,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 	return (
 		<html lang={params.locale}>
 			<body>
-				<NextIntlClientProvider messages={messages}>
-					{children}
-				</NextIntlClientProvider>
+				<NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
 			</body>
 		</html>
 	)
