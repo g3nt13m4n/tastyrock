@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Header from '@/widgets/Header/Header'
+import Header from '@/widgets/Header/ui/Header'
 import { Sidebar } from '@/widgets/Sidebar/Sidebar'
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
