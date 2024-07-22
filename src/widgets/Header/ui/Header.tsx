@@ -1,4 +1,4 @@
-import LangSwitcher from '../../features/LangSwitcher/ui/LangSwitcher'
+import LangSwitcher from '@/features/LangSwitcher/ui/LangSwitcher'
 import Image from 'next/image'
 
 import CurrencySwitcher from '@/features/CurrencySwitcher/ui/CurrencySwitcher'
