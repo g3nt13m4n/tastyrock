@@ -53,6 +53,9 @@ importers:
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
+      react-hydration-provider:
+        specifier: ^2.1.0
+        version: 2.1.0(react@18.3.1)
       react-i18next:
         specifier: ^14.1.2
         version: 14.1.2(i18next@23.11.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -4082,6 +4085,12 @@ packages:
 
   react-fast-compare@3.2.2:
     resolution: {integrity: sha512-nsO+KSNgo1SbJqJEYRE9ERzo7YtYbou/OqjSQKxV7jcKox7+usiUVZOAC+XnDOABXggQTno0Y1CpVnuWEc1boQ==}
+
+  react-hydration-provider@2.1.0:
+    resolution: {integrity: sha512-Bj0WHSbL9x/RP9XcA/uqmtktVN4RdgTRYma3RYvFFvOY1ljHk+DSjKjw6WH/ouF03fqVE+vmCZhGhv8Hvv8sYQ==}
+    engines: {node: '>=16.0.0'}
+    peerDependencies:
+      react: '>=16'
 
   react-i18next@14.1.2:
     resolution: {integrity: sha512-FSIcJy6oauJbGEXfhUgVeLzvWBhIBIS+/9c6Lj4niwKZyGaGb4V4vUbATXSlsHJDXXB+ociNxqFNiFuV1gmoqg==}
@@ -10066,6 +10075,10 @@ snapshots:
       scheduler: 0.23.2
 
   react-fast-compare@3.2.2: {}
+
+  react-hydration-provider@2.1.0(react@18.3.1):
+    dependencies:
+      react: 18.3.1
 
   react-i18next@14.1.2(i18next@23.11.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
