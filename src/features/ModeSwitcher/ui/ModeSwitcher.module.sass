@@ -1,0 +1,72 @@
+.base
+  position: relative
+
+.container
+  border-radius: 6px
+  height: 45px
+  padding-left: 13px
+  padding-right: 13px
+  display: flex
+  align-items: center
+  background-color: #25232E
+
+.front
+  position: relative
+  z-index: 2
+
+.back
+  position: absolute
+  top: 0
+  left: 0
+  opacity: 0.5
+  z-index: 1
+
+.sign
+  position: relative
+  border-radius: 6px
+  border-width: 1px
+  border-style: solid
+  width: 32px
+  height: 32px
+  display: flex
+  align-items: center
+  justify-content: center
+  &.red
+    border-color: #ef2d5b
+    .sign
+      &_label
+        color: #df2d57
+      &_icon
+        svg
+          stroke: #df2d57
+  &.purple
+    @apply border-primary
+    .sign
+      &_label
+        @apply text-primary
+      &_icon
+        svg
+          @apply stroke-primary
+  &_label
+    @apply font-primary-heavy
+    font-size: 17px
+    text-transform: uppercase
+  &_icon
+    position: absolute
+    z-index: 1
+    top: 50%
+    left: 0
+    transform: translate(-55%, -50%)
+    width: 18px
+    height: 18px
+    display: flex
+    align-items: center
+    justify-content: center
+    background-color: #25232E
+    svg
+      width: 14px
+      height: 14px
+
+.balance
+  @apply font-primary-bold
+  font-size: 14px
