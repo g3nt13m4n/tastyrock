@@ -1,1 +1,2 @@
+prettier --check
 pnpm run build
