@@ -2,7 +2,9 @@ import Image from 'next/image'
 
 import CurrencySwitcher from '@/features/CurrencySwitcher/ui/CurrencySwitcher'
 import GameSwitcher from '@/features/GameSwitcher/ui/GameSwitcher'
+import { HeaderProfile } from '@/features/HeaderProfile/ui/HeaderProfile'
 import LangSwitcher from '@/features/LangSwitcher/ui/LangSwitcher'
+import { ModeSwitcher } from '@/features/ModeSwitcher/ui/ModeSwitcher'
 
 import { socials } from '@/entities/Socials/model/items'
 
@@ -10,7 +12,7 @@ import { HeaderNavigation } from '@/shared/ui/HeaderNavigation/HeaderNavigation'
 
 const Header = () => {
 	return (
-		<header className='py-5 pr-12 flex flex-wrap items-center justify-between gap-2'>
+		<header className='py-5 pr-12 flex items-center justify-between gap-4'>
 			<div className='flex items-center gap-10'>
 				<GameSwitcher />
 				<HeaderNavigation />
@@ -25,8 +27,8 @@ const Header = () => {
 				/>
 			</div>
 			<div className='flex items-center gap-6'>
-				<LangSwitcher />
-				<CurrencySwitcher />
+				<LangSwitcher className='shrink-0' />
+				<CurrencySwitcher className='shrink-0' />
 				<div className='flex items-center gap-5'>
 					{socials.map(social => (
 						<a
@@ -35,10 +37,12 @@ const Header = () => {
 							target='_blank'
 							rel='noopener noreferrer'
 						>
-							<social.icon className='w-5 h-5 fill-[#75747d]' />
+							<social.icon className='w-5 h-5 fill-[#75747d] duration-200 hover:fill-white' />
 						</a>
 					))}
 				</div>
+				<ModeSwitcher />
+				<HeaderProfile />
 			</div>
 		</header>
 	)
