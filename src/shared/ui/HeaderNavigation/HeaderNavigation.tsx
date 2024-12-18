@@ -25,14 +25,5 @@ export const HeaderNavigation: FC<HeaderNavigationProps> = ({ className }) => {
 		</Link>
 	))
 
-	return (
-		<nav
-			className={clsx(
-				className,
-				'flex flex-wrap items-center gap-x-10 gap-y-3'
-			)}
-		>
-			{headerNavList}
-		</nav>
-	)
+	return <nav className={clsx(className, 'flex flex-wrap items-center gap-x-10 gap-y-2')}>{headerNavList}</nav>
 }
