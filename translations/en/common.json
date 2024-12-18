@@ -1,15 +1,23 @@
 {
-  "nav": {
-    "store": "Store",
-    "sell": "Sell",
-    "exchange": "Exchange",
-    "auction": "Auction",
-    "random": "Random Box",
-    "about": "About",
-    "faq": "FAQ",
-    "rules": "Rules",
-    "support": "Support",
-    "wiki": "Wiki",
-    "blog": "Blog"
-  }
+	"nav": {
+		"store": "Store",
+		"sell": "Sell",
+		"exchange": "Exchange",
+		"auction": "Auction",
+		"random": "Random Box",
+		"about": "About",
+		"faq": "FAQ",
+		"rules": "Rules",
+		"support": "Support",
+		"wiki": "Wiki",
+		"blog": "Blog",
+		"profile": "Profile",
+		"logout": "Logout"
+	},
+	"modals": {
+		"visual_settings": "Visual settings",
+		"item_status": "Item status",
+		"withdrawal": "Withdrawal",
+		"trade_bots": "Trade bots"
+	}
 }

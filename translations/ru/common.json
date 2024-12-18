@@ -1,15 +1,23 @@
 {
-  "nav": {
-    "store": "Магазин",
-    "sell": "Продать",
-    "exchange": "Обмен",
-    "auction": "Аукцион",
-    "random": "Random box",
-    "about": "О нас",
-    "faq": "FAQ",
-    "rules": "Правила",
-    "support": "Поддержка",
-    "wiki": "Вики",
-    "blog": "Блог"
-  }
+	"nav": {
+		"store": "Магазин",
+		"sell": "Продать",
+		"exchange": "Обмен",
+		"auction": "Аукцион",
+		"random": "Random box",
+		"about": "О нас",
+		"faq": "FAQ",
+		"rules": "Правила",
+		"support": "Поддержка",
+		"wiki": "Вики",
+		"blog": "Блог",
+		"profile": "Профиль",
+		"logout": "Выйти"
+	},
+	"modals": {
+		"visual_settings": "Визуальные настройки",
+		"item_status": "Статус предмета",
+		"withdrawal": "Вывод",
+		"trade_bots": "Трейд боты"
+	}
 }
