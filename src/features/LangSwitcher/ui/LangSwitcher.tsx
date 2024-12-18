@@ -3,12 +3,17 @@
 import { languages } from '../model/items'
 import { ILanguageItem } from '../model/types'
 import { useLocale } from 'next-intl'
+import { FC } from 'react'
 
 import { LocaleType } from '@/shared/config/i18n/config'
 import { usePathname, useRouter } from '@/shared/config/i18n/navigation'
 import HeaderSelect from '@/shared/ui/HeaderSelect/HeaderSelect'
 
-const LangSwitcher = () => {
+interface LangSwitcherProps {
+	className?: string
+}
+
+const LangSwitcher: FC<LangSwitcherProps> = ({ className }) => {
 	const router = useRouter()
 	const pathname = usePathname()
 
@@ -31,6 +36,7 @@ const LangSwitcher = () => {
 			value={getLanguageObject(locale)}
 			items={languages}
 			onChangeValue={handleLocaleChange}
+			className={className}
 		/>
 	)
 }

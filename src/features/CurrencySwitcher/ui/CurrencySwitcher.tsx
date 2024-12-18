@@ -2,6 +2,7 @@
 
 import { currencies } from '../model/items'
 import { ICurrencyItem } from '../model/types'
+import { FC } from 'react'
 
 import { useCommonStore } from '@/entities/Common/model/store'
 
@@ -9,7 +10,11 @@ import useStore from '@/shared/config/store/useStore'
 import { Currency } from '@/shared/const/currencies'
 import HeaderSelect from '@/shared/ui/HeaderSelect/HeaderSelect'
 
-const CurrencySwitcher = () => {
+interface CurrencySwitcherProps {
+	className?: string
+}
+
+const CurrencySwitcher: FC<CurrencySwitcherProps> = ({ className }) => {
 	const currency = useStore(useCommonStore, state => state.currency) || '...'
 	const setCurrency = useCommonStore(state => state.setCurrency)
 
@@ -26,6 +31,7 @@ const CurrencySwitcher = () => {
 			value={getCurrencyObject(currency)}
 			items={currencies}
 			onChangeValue={onChangeCurrency}
+			className={className}
 		/>
 	)
 }
