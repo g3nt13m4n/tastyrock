@@ -1,0 +1,75 @@
+'use client'
+
+import { ButtonProps as BaseButtonProps, Ripple, Spinner, useButton } from '@nextui-org/react'
+import clsx from 'clsx'
+import { forwardRef } from 'react'
+import React from 'react'
+import { type VariantProps, tv } from 'tailwind-variants'
+
+import { slotVariants } from '@/shared/config/ui/slotVariants'
+
+import cls from './Button.module.sass'
+
+const buttonVariants = tv({
+	...slotVariants
+})
+
+interface ClassnamesConfig {
+	base?: string | string[]
+}
+
+interface ButtonProps extends BaseButtonProps, VariantProps<typeof buttonVariants> {
+	classNames?: ClassnamesConfig
+}
+
+const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+	const {
+		domRef,
+		children,
+		spinnerSize,
+		spinner = (
+			<Spinner
+				color='current'
+				size={spinnerSize}
+			/>
+		),
+		spinnerPlacement,
+		startContent,
+		endContent,
+		isLoading,
+		disableRipple,
+		getButtonProps,
+		getRippleProps
+	} = useButton({
+		ref,
+		...props
+	})
+
+	const { ripples, onClear } = getRippleProps()
+
+	const { theme } = props
+
+	return (
+		<button
+			ref={domRef}
+			{...getButtonProps()}
+			className={clsx(buttonVariants(props), cls.base, cls[theme || ''], props?.classNames?.base)}
+		>
+			{startContent}
+			{isLoading && spinnerPlacement === 'start' && spinner}
+			{children}
+			{isLoading && spinnerPlacement === 'end' && spinner}
+			{endContent}
+			{!disableRipple && (
+				<Ripple
+					ripples={ripples}
+					onClear={onClear}
+				/>
+			)}
+		</button>
+	)
+})
+
+Button.displayName = 'Button'
+
+export default Button
