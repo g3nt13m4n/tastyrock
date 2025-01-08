@@ -1,3 +1,61 @@
+interface IQuality {
+	short: string
+	full: string
+}
+
+type QualityType = 'fn' | 'mw' | 'ft' | 'ww' | 'bs'
+export type RarityType =
+	| 'Consumer Grade'
+	| 'Base Grade'
+	| 'Industrial Grade'
+	| 'Mil-Spec Grade'
+	| 'High Grade'
+	| 'Restricted'
+	| 'Remarkable'
+	| 'Classified'
+	| 'Exotic'
+	| 'Covert'
+	| 'Extraordinary'
+
+export type RarityValue = 'common' | 'uncommon' | 'rare' | 'mythical' | 'legendary' | 'ancient'
+
+export const quality: Record<QualityType, IQuality> = {
+	fn: {
+		short: 'fn',
+		full: 'Factory New'
+	},
+	mw: {
+		short: 'mw',
+		full: 'Minimal Wear'
+	},
+	ft: {
+		short: 'ft',
+		full: 'Field-Tested'
+	},
+	ww: {
+		short: 'ww',
+		full: 'Well-Worn'
+	},
+	bs: {
+		short: 'bs',
+		full: 'Battle-Scarred'
+	}
+}
+
+export const rarity: Record<RarityType, RarityValue> = {
+	'Consumer Grade': 'common',
+	'Base Grade': 'common',
+	'Industrial Grade': 'uncommon',
+	'Mil-Spec Grade': 'rare',
+	'High Grade': 'rare',
+	Restricted: 'mythical',
+	Remarkable: 'mythical',
+	Classified: 'legendary',
+	Exotic: 'legendary',
+	Covert: 'ancient',
+	Extraordinary: 'ancient'
+}
+
 export interface IProductSticker {
 	collection: {
 		name: string | null
@@ -51,8 +109,8 @@ export interface IProductItem {
 		isOverstock?: boolean
 		isSouvenir: boolean
 		isStatTrak: boolean
-		quality?: string | null
-		rarity: string
+		quality?: QualityType | string | null
+		rarity: RarityType | string
 		pattern: number | null
 		type: number | null
 		caseName?: string
