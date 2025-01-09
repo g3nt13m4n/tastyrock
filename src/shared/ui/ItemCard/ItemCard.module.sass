@@ -1,0 +1,150 @@
+.base
+  --min-height: 190px
+  position: relative
+  border-radius: 4px
+  min-height: var(--min-height)
+  padding-top: calc(var(--min-height) / 2)
+  display: flex
+  flex-direction: column
+  justify-content: flex-end
+  background-color: #312F3A
+  transition-duration: 0.3s
+  transition-property: box-shadow
+  &:hover
+    box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
+
+.top
+  position: absolute
+  z-index: 1
+  top: 0
+  left: 0
+  width: 100%
+  max-height: 100%
+  overflow: hidden
+  padding-top: 10px
+  padding-left: 12px
+  padding-right: 6px
+  display: flex
+  align-items: flex-start
+  justify-content: space-between
+
+.tag
+  border-radius: 4px
+  height: auto
+  padding: 4px 5px
+  display: flex
+  align-items: center
+  gap: 3px
+  line-height: 1
+  &_list
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 4px
+  &_content
+    padding: 0
+    @apply font-primary-bold
+    font-size: 11px
+    line-height: 1
+  &_icon
+    flex-shrink: 0
+    width: 11px
+    height: 11px
+
+.attach
+  &_list
+    max-height: 60%
+    display: flex
+    flex-wrap: wrap
+    flex-direction: column
+    gap: 4px
+  &_sticker
+    aspect-ratio: 4 / 3
+    width: 28px
+
+.keychain
+  border-radius: 4px
+  width: 28px
+  height: 28px
+  display: flex
+  align-items: center
+  justify-content: center
+  background-color: #2A2832
+  img
+    width: 100%
+    aspect-ratio: 4 / 3
+  &_list
+    position: relative
+    z-index: 1
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 4px
+
+.image
+  position: absolute
+  top: 30px
+  left: 50%
+  transform: translateX(-50%)
+  width: calc(100% - 14px)
+  display: flex
+  align-items: center
+  justify-content: center
+  img
+    max-width: 100%
+    // aspect-ratio: auto 140 / 105
+    aspect-ratio: 4 / 3
+    filter: drop-shadow(4px 4px 4px #222)
+
+.inner
+  position: relative
+  z-index: 1
+
+.description
+  margin-bottom: 10px
+  padding-left: 12px
+  padding-right: 12px
+
+.details
+  @apply font-primary-med
+  font-size: 10px
+  color: #716e7e
+  &_item
+    &:not(:last-of-type)
+      &::after
+        content: ' / '
+  ._quality
+    text-transform: uppercase
+  ._souvenir
+    color: #ffd700
+  ._stattrak
+    color: #e5864e
+
+.name
+  @apply font-primary-med
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+  font-size: 12px
+  color: #9f9ea4
+
+.action
+  width: 100%
+  padding-left: 8px
+  padding-right: 8px
+  padding-bottom: 8px
+
+.btn
+  &_buy
+    border-radius: 6px
+    width: 100%
+    height: 32px
+    padding-left: 10px
+    padding-right: 10px
+    justify-content: space-between
+    @apply font-primary-med
+    font-size: 14px
+    &_icon
+      flex-shrink: 0
+      width: 20px
+      height: 20px
