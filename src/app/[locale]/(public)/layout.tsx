@@ -10,7 +10,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 				<Sidebar />
 				<div className='layout-content'>
 					<Header />
-					{children}
+					<div className='pr-[14px]'>{children}</div>
 				</div>
 			</div>
 			{/* <Footer /> */}
