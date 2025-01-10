@@ -3,7 +3,6 @@
   position: relative
   border-radius: 4px
   min-height: var(--min-height)
-  padding-top: calc(var(--min-height) / 2)
   display: flex
   flex-direction: column
   justify-content: flex-end
@@ -12,6 +11,8 @@
   transition-property: box-shadow
   &:hover
     box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
+    .btn_buy
+      @apply bg-primary
 
 .top
   position: absolute
@@ -74,8 +75,10 @@
     width: 100%
     aspect-ratio: 4 / 3
   &_list
-    position: relative
+    position: absolute
     z-index: 1
+    left: 12px
+    bottom: calc(100% + 4px)
     display: flex
     flex-wrap: wrap
     align-items: center
@@ -86,13 +89,14 @@
   top: 30px
   left: 50%
   transform: translateX(-50%)
-  width: calc(100% - 14px)
+  width: 100%
+  padding-left: 12px
+  padding-right: 12px
   display: flex
   align-items: center
   justify-content: center
   img
-    max-width: 100%
-    // aspect-ratio: auto 140 / 105
+    max-width: 120px
     aspect-ratio: 4 / 3
     filter: drop-shadow(4px 4px 4px #222)
 
@@ -144,6 +148,7 @@
     justify-content: space-between
     @apply font-primary-med
     font-size: 14px
+    transition: background-color 0.3s
     &_icon
       flex-shrink: 0
       width: 20px
