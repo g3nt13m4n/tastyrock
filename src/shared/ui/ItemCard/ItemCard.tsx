@@ -93,29 +93,29 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 			<div className={cls.image}>
 				{/* eslint-disable-next-line @next/next/no-img-element */}
 				<img
-					src={`${data.asset.images.steam}/140fx105f`}
+					src={`${data.asset.images.steam}/240fx180f`}
 					alt={data.asset.names.full || ''}
 				/>
 			</div>
 			<div className={cls.inner}>
+				{data.keychains && (
+					<div className={cls.keychain_list}>
+						{data.keychains.map((item, i) => (
+							<div
+								className={cls.keychain}
+								key={item.name + i}
+							>
+								{/* eslint-disable-next-line @next/next/no-img-element */}
+								<img
+									src={item.image}
+									alt={item.name}
+									loading='lazy'
+								/>
+							</div>
+						))}
+					</div>
+				)}
 				<div className={cls.description}>
-					{data.keychains && (
-						<div className={cls.keychain_list}>
-							{data.keychains.map((item, i) => (
-								<div
-									className={cls.keychain}
-									key={item.name + i}
-								>
-									{/* eslint-disable-next-line @next/next/no-img-element */}
-									<img
-										src={item.image}
-										alt={item.name}
-										loading='lazy'
-									/>
-								</div>
-							))}
-						</div>
-					)}
 					<div className={cls.details}>
 						{description.map(
 							item =>
