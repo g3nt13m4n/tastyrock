@@ -6,7 +6,8 @@ import { apiUrl } from '@/shared/const/api'
 import { IMetadata } from '@/shared/types/metadata'
 import { IProductItem } from '@/shared/types/product'
 
-import { PageMarketBuy } from '@/pages/market-buy/ui/market-buy'
+import PageMarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
+import MarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
 
 export async function generateMetadata({ params: { locale } }: IMetadata) {
 	const t = await getTranslations({ locale, namespace: 'Store' })

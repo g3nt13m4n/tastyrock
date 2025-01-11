@@ -11,6 +11,8 @@ interface PageMarketBuyProps {
 	products: IProductItem[]
 }
 
-export const PageMarketBuy: FC<PageMarketBuyProps> = ({ products }) => {
+const PageMarketBuy: FC<PageMarketBuyProps> = ({ products }) => {
 	return <MarketBuyList products={products} />
 }
+
+export default PageMarketBuy
