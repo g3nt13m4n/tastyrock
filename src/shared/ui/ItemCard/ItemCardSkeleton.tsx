@@ -10,21 +10,21 @@ interface ItemCardSkeletonProps {
 
 export const ItemCardSkeleton: FC<ItemCardSkeletonProps> = ({ className }) => {
 	return (
-		<div className={clsx(cls.skeleton, cls.skeleton_base, className)}>
+		<div className={clsx( cls.skeleton_base, className)}>
 			<div>
 				<div className='flex items-center justify-between'>
-					<div className='flex items-center gap-3'>
-						<Skeleton className={clsx(cls.skeleton, cls.skeleton_tag)} />
-						<Skeleton className={clsx(cls.skeleton, cls.skeleton_tag)} />
+					<div className='flex items-center gap-1'>
+						<div className={clsx(cls.skeleton, cls.skeleton_tag)}></div>
+						<div className={clsx(cls.skeleton, cls.skeleton_tag)}></div>
 					</div>
-					<Skeleton className={clsx(cls.skeleton, cls.skeleton_attach)} />
+					<div className={clsx(cls.skeleton, cls.skeleton_attach)}></div>
 				</div>
-				<Skeleton className={clsx(cls.skeleton, cls.skeleton_image)} />
+				<div className={clsx(cls.skeleton, cls.skeleton_image)}></div>
 			</div>
 			<div>
-				<Skeleton className={clsx(cls.skeleton, cls.skeleton_desc)} />
-				<Skeleton className={clsx(cls.skeleton, cls.skeleton_name)} />
-				<Skeleton className={clsx(cls.skeleton, cls.skeleton_btn)} />
+				<div className={clsx(cls.skeleton, cls.skeleton_desc)}></div>
+				<div className={clsx(cls.skeleton, cls.skeleton_name)}></div>
+				<div className={clsx(cls.skeleton, cls.skeleton_btn)}></div>
 			</div>
 		</div>
 	)
