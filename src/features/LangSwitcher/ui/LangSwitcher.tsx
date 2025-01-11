@@ -18,10 +18,8 @@ const LangSwitcher: FC<LangSwitcherProps> = ({ className }) => {
 	const pathname = usePathname()
 
 	const locale = useLocale()
-	console.log('locale: ', locale)
 
-	const handleLocaleChange = (value: string) => {
-		console.log(value)
+	const changeLocale = (value: string) => {
 		router.replace(pathname, { locale: value as LocaleType })
 	}
 
@@ -35,7 +33,7 @@ const LangSwitcher: FC<LangSwitcherProps> = ({ className }) => {
 		<HeaderSelect
 			value={getLanguageObject(locale)}
 			items={languages}
-			onChangeValue={handleLocaleChange}
+			onChangeValue={changeLocale}
 			className={className}
 		/>
 	)
