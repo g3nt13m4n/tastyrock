@@ -6,11 +6,11 @@ import { Sidebar } from '@/widgets/Sidebar/Sidebar'
 const Layout = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<div className='layout-main'>
-			<div className='layout-inner min-h-screen grid grid-cols-[120px_1fr]'>
+			<div className='layout-inner min-h-screen grid grid-cols-[120px_1fr] lg:grid-cols-1'>
 				<Sidebar />
 				<div className='layout-content'>
 					<Header />
-					<div className='pr-[14px]'>{children}</div>
+					<div className='pr-[14px] lg:px-[14px] lg:pt-[14px]'>{children}</div>
 				</div>
 			</div>
 			{/* <Footer /> */}

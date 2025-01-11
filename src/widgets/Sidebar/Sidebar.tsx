@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 import { Link, usePathname } from '@/shared/config/i18n/navigation'
+import { Media } from '@/shared/ui/Media/Media'
 
 import { sibebarList } from './config'
 
@@ -43,8 +44,10 @@ export const Sidebar: FC<SidebarProps> = ({ className }) => {
 	))
 
 	return (
-		<div className={clsx(className, 'py-6 px-2')}>
-			<div className='flex flex-col items-center gap-8'>{sidebarList}</div>
-		</div>
+		<Media greaterThanOrEqual='lg'>
+			<div className={clsx(className, 'py-6 px-2')}>
+				<div className='flex flex-col items-center gap-8'>{sidebarList}</div>
+			</div>
+		</Media>
 	)
 }
