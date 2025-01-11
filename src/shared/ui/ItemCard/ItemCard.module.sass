@@ -12,7 +12,8 @@
   &:hover
     box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
     .btn_buy
-      @apply bg-primary
+      &:not(._active)
+        @apply bg-primary
 
 .top
   position: absolute
@@ -105,6 +106,7 @@
   z-index: 1
 
 .description
+  position: relative
   margin-bottom: 10px
   padding-left: 12px
   padding-right: 12px
@@ -125,6 +127,7 @@
     color: #e5864e
 
 .name
+  max-width: calc(100% - 20px)
   @apply font-primary-med
   white-space: nowrap
   overflow: hidden
@@ -148,8 +151,36 @@
     justify-content: space-between
     @apply font-primary-med
     font-size: 14px
-    transition: background-color 0.3s
+    transition-duration: 0.3s
+    transition-property: background-color
+    &._active
+      @apply bg-[#e62949]/[0.14]
+      .btn_buy_icon
+        color: #f3526c
     &_icon
       flex-shrink: 0
       width: 20px
       height: 20px
+      transition-property: stroke, fill
+      transition-duration: 0.3s
+  &_favorite
+    position: absolute
+    bottom: 0
+    right: 12px
+    z-index: 1
+    width: 18px
+    height: 18px
+    transition: transform 0.2s
+    cursor: pointer
+    &:active
+      transform: scale(0.9)
+    &._active
+      svg
+        @apply fill-primary stroke-primary
+    svg
+      width: 100%
+      height: 100%
+      fill: transparent
+      stroke: #8D8D93
+      transition-duration: 0.2s
+      transition-property: stroke, fill
