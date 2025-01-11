@@ -4,6 +4,7 @@ import { FC } from 'react'
 
 import { IProductItem } from '@/shared/types/product'
 import { ItemCard } from '@/shared/ui/ItemCard/ItemCard'
+import { ItemCardSkeleton } from '@/shared/ui/ItemCard/ItemCardSkeleton'
 
 import cls from './MarketBuyList.module.sass'
 
@@ -16,6 +17,7 @@ export const MarketBuyList: FC<MarketBuyListProps> = ({ className, products }) =
 	const t = useTranslations()
 	return (
 		<div className={clsx(cls.grid, className)}>
+			<ItemCardSkeleton />
 			{products.map(item => (
 				<ItemCard
 					key={item.id}
