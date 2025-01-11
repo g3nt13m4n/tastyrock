@@ -2,11 +2,11 @@ import { useTranslations } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 
-import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
-
 import { apiUrl } from '@/shared/const/api'
 import { IMetadata } from '@/shared/types/metadata'
 import { IProductItem } from '@/shared/types/product'
+
+import { PageMarketBuy } from '@/pages/market-buy/ui/market-buy'
 
 export async function generateMetadata({ params: { locale } }: IMetadata) {
 	const t = await getTranslations({ locale, namespace: 'Store' })
@@ -19,15 +19,13 @@ export async function generateMetadata({ params: { locale } }: IMetadata) {
 	}
 }
 
+export const revalidate = 60
+
 export default async function Page() {
-	const data = await fetch(`${apiUrl}/market_buy`)
+	const data = await fetch(`${apiUrl}/market_buy`, {
+		next: { revalidate: revalidate }
+	})
 	const products = (await data.json()) as IProductItem[]
 
-	return (
-		<div>
-			<Suspense fallback={<div>Loading...</div>}>
-				<MarketBuyList products={products} />
-			</Suspense>
-		</div>
-	)
+	return <PageMarketBuy products={products} />
 }
