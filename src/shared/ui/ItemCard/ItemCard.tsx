@@ -1,11 +1,13 @@
+'use client'
+
 import Button from '../Button/Button'
 import { Chip } from '../Chip/Chip'
 import clsx from 'clsx'
-import { useTranslations } from 'next-intl'
-import Image from 'next/image'
-import { FC } from 'react'
+import { FC, useState } from 'react'
 
+import IconCartRemove from '@/shared/assets/icons/icon-cart-remove.svg'
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
+import IconHeart from '@/shared/assets/icons/icon-heart.svg'
 import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
 import { IProductItem, RarityType, rarity } from '@/shared/types/product'
 
@@ -22,6 +24,9 @@ interface DescriptionItem {
 }
 
 export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
+	const [isActive, setIsActive] = useState(false)
+	const [isFavorite, setIsFavorite] = useState(false)
+
 	const description: DescriptionItem[] = [
 		{
 			name: data.asset.isSouvenir ? 'Sv' : '',
@@ -116,6 +121,12 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 					</div>
 				)}
 				<div className={cls.description}>
+					<div
+						className={clsx(cls.btn_favorite, isFavorite && cls._active)}
+						onClick={() => setIsFavorite(!isFavorite)}
+					>
+						<IconHeart />
+					</div>
 					<div className={cls.details}>
 						{description.map(
 							item =>
@@ -134,10 +145,13 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 				<div className={cls.action}>
 					<Button
 						theme='secondary-2'
-						endContent={<IconCart className={cls.btn_buy_icon} />}
+						endContent={
+							isActive ? <IconCartRemove className={cls.btn_buy_icon} /> : <IconCart className={cls.btn_buy_icon} />
+						}
 						classNames={{
-							base: cls.btn_buy
+							base: clsx(cls.btn_buy, isActive && cls._active)
 						}}
+						onClick={() => setIsActive(!isActive)}
 					>
 						$ {data.pricing.computed}
 					</Button>
