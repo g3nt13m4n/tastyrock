@@ -17,7 +17,6 @@ export const MarketBuyList: FC<MarketBuyListProps> = ({ className, products }) =
 	const t = useTranslations()
 	return (
 		<div className={clsx(cls.grid, className)}>
-			<ItemCardSkeleton />
 			{products.map(item => (
 				<ItemCard
 					key={item.id}
