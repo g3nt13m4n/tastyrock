@@ -9,11 +9,14 @@
   background-color: #312F3A
   transition-duration: 0.3s
   transition-property: box-shadow
-  &:hover
-    box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
-    .btn_buy
-      &:not(._active)
-        @apply bg-primary
+
+@media ( min-width: 1200px )
+  .base
+    &:hover
+      box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
+      .btn_buy
+        &:not(._active)
+          @apply bg-primary
 
 .top
   position: absolute
