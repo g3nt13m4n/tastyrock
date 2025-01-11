@@ -1,18 +1,29 @@
-import clsx from 'clsx'
+'use client'
+
 import { FC } from 'react'
 
 import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
 
-import { IProductItem } from '@/shared/types/product'
+import { useQuery } from '@tanstack/react-query'
+import { marketApi } from '../services/market-api'
+import { MarketBuyListLoading } from '@/widgets/MarketBuyList/ui/MarketBuyListLoading'
 
-import cls from './market-buy.module.sass'
 
 interface PageMarketBuyProps {
-	products: IProductItem[]
+	// products: IProductItem[]
 }
 
-const PageMarketBuy: FC<PageMarketBuyProps> = ({ products }) => {
-	return <MarketBuyList products={products} />
+const PageMarketBuy: FC<PageMarketBuyProps> = () => {
+
+	const { data, error, isPending } = useQuery({queryKey: ['market', 'products'], queryFn: marketApi.getProducts})
+
+	if (isPending) return <MarketBuyListLoading />
+
+	if (error || !data) return <div>{JSON.stringify(error)}</div>
+
+	return (
+		<MarketBuyList products={data} />
+	)
 }
 
 export default PageMarketBuy

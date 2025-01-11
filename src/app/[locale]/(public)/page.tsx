@@ -1,13 +1,10 @@
-import { useTranslations } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
-import { Suspense } from 'react'
 
-import { apiUrl } from '@/shared/const/api'
 import { IMetadata } from '@/shared/types/metadata'
-import { IProductItem } from '@/shared/types/product'
 
 import PageMarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
-import MarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
+import { marketApi } from '@/page-wrappers/market-buy/services/market-api'
 
 export async function generateMetadata({ params: { locale } }: IMetadata) {
 	const t = await getTranslations({ locale, namespace: 'Store' })
@@ -23,10 +20,12 @@ export async function generateMetadata({ params: { locale } }: IMetadata) {
 export const revalidate = 60
 
 export default async function Page() {
-	const data = await fetch(`${apiUrl}/market_buy`, {
-		next: { revalidate: revalidate }
-	})
-	const products = (await data.json()) as IProductItem[]
+	const queryClient = new QueryClient()
 
-	return <PageMarketBuy products={products} />
+	await queryClient.prefetchQuery({
+		queryKey: ['market', 'products'],
+		queryFn: marketApi.getProducts,
+	})
+
+	return <HydrationBoundary state={dehydrate(queryClient)}><PageMarketBuy /></HydrationBoundary>
 }
