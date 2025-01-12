@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getLocale, getMessages } from 'next-intl/server'
+import { getLocale, getMessages, getTimeZone } from 'next-intl/server'
 import React from 'react'
 
 import { RootHead } from './head'
@@ -17,11 +17,21 @@ interface Props {
 export default async function LocaleLayout({ children, params }: Props) {
 	const messages = await getMessages()
 	const locale = await getLocale()
+	const timeZone = await getTimeZone()
+
 	return (
 		<html lang={locale}>
 			<RootHead />
 			<body>
-				<Providers messages={messages} locale={locale}>{children}</Providers>
+				<Providers
+					intl={{
+						timeZone,
+						messages,
+						locale
+					}}
+				>
+					{children}
+				</Providers>
 			</body>
 		</html>
 	)

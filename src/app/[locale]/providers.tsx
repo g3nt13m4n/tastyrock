@@ -1,8 +1,8 @@
 'use client'
 
 import { NextUIProvider } from '@nextui-org/react'
-import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import React from 'react'
 import { HydrationProvider } from 'react-hydration-provider'
 
@@ -12,15 +12,22 @@ import { MediaProvider } from './MediaProvider'
 
 interface Props {
 	children: React.ReactNode
-	messages: AbstractIntlMessages
-	locale: string
+	intl: {
+		timeZone: string
+		messages: AbstractIntlMessages
+		locale: string
+	}
 }
 
-export const Providers = ({ children, messages, locale }: Props) => {
+export const Providers = ({ children, intl }: Props) => {
 	return (
 		<AppQueryClientProvider>
 			<NextUIProvider>
-				<NextIntlClientProvider messages={messages} locale={locale}>
+				<NextIntlClientProvider
+					messages={intl.messages}
+					locale={intl.locale}
+					timeZone={intl.timeZone}
+				>
 					<MediaProvider>{children}</MediaProvider>
 				</NextIntlClientProvider>
 			</NextUIProvider>
