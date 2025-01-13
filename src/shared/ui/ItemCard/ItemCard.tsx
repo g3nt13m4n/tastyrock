@@ -2,6 +2,7 @@
 
 import Button from '../Button/Button'
 import { Chip } from '../Chip/Chip'
+import { Popover } from '../Popover/Popover'
 import clsx from 'clsx'
 import { FC, useState } from 'react'
 
@@ -45,7 +46,7 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 		}
 	]
 
-	data.asset.rarity
+	const name = data.asset.names.full?.includes('|') ? data.asset.names.full?.split('|')[1] : data.asset.names.full
 
 	return (
 		<div className={clsx(cls.base, `rarity_${rarity[data.asset.rarity as RarityType]}`, className)}>
@@ -140,7 +141,18 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 								)
 						)}
 					</div>
-					{data.asset.names.short && <div className={cls.name}>{data.asset.names.short}</div>}
+					{name && (
+						<Popover
+							theme='theme-1'
+							classNames={{
+								base: cls.name_popover,
+								content: cls.name_popover_content
+							}}
+							content={<div className={cls.name_full}>{data.asset.names.full}</div>}
+						>
+							<div className={cls.name}>{name}</div>
+						</Popover>
+					)}
 				</div>
 				<div className={cls.action}>
 					<Button
