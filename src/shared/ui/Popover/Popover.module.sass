@@ -1,0 +1,17 @@
+.base
+  &.theme
+    &_1
+      &::before
+        @apply bg-bg-2
+      .content
+        border-radius: 6px
+        @apply bg-bg-2
+
+.trigger
+  &[aria-expanded="true"]
+    transform: none
+    opacity: 1
+
+.content
+  @apply font-primary-med
+  font-size: 12px
