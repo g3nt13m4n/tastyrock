@@ -1,5 +1,5 @@
 .base
-  --min-height: 190px
+  --min-height: 200px
   position: relative
   border-radius: 4px
   min-height: var(--min-height)
@@ -10,13 +10,23 @@
   transition-duration: 0.3s
   transition-property: box-shadow
 
-@media ( min-width: 1200px )
+@media ( min-width: 1201px )
   .base
     &:hover
       box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
-      .btn_buy
-        &:not(._active)
-          @apply bg-primary
+      .btn
+        &_buy
+          &:not(._active)
+            @apply bg-primary
+        &_favorite
+          &:not(._active)
+            opacity: 1
+
+  .btn
+    &_favorite
+      &:not(._active)
+        opacity: 0
+        transition: opacity 0.2s
 
 .skeleton
   background-color: #36353e
@@ -59,6 +69,11 @@
     width: 100%
     height: 32px
 
+.popover
+  &_content
+    font-size: 10px
+    text-align: center
+
 .top
   position: absolute
   z-index: 1
@@ -96,6 +111,8 @@
     flex-shrink: 0
     width: 11px
     height: 11px
+  &_popover
+    max-width: 200px
 
 .attach
   &_list
@@ -171,7 +188,6 @@
     color: #e5864e
 
 .name
-  max-width: calc(100% - 20px)
   @apply font-primary-med
   white-space: nowrap
   overflow: hidden
@@ -179,10 +195,8 @@
   font-size: 12px
   color: #9f9ea4
   &_popover
-    max-width: 200px
-    &_content
-      font-size: 10px
-      text-align: center
+    max-width: 180px
+
 
 .action
   width: 100%
@@ -217,8 +231,12 @@
     bottom: 0
     right: 12px
     z-index: 1
-    width: 18px
-    height: 18px
+    border-radius: 4px
+    width: 24px
+    height: 24px
+    display: flex
+    align-items: center
+    justify-content: center
     transition: transform 0.2s
     cursor: pointer
     &:active
@@ -227,9 +245,31 @@
       svg
         @apply fill-primary stroke-primary
     svg
-      width: 100%
-      height: 100%
+      width: 18px
+      height: 18px
       fill: transparent
       stroke: #8D8D93
       transition-duration: 0.2s
       transition-property: stroke, fill
+
+@media ( max-width: 1200px )
+  .base
+    box-shadow: 0px 1px 0px 0px rgba(var(--rarity-color), 1)
+
+  .attach
+    &_sticker
+      width: 22px
+
+  .btn
+    &_favorite
+      bottom: 18px
+
+
+@media ( max-width: 768px )
+  .btn
+    &_favorite
+      width: 20px
+      height: 20px
+      svg
+        width: 16px
+        height: 16px
