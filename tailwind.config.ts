@@ -32,7 +32,8 @@ const config: Config = {
 				bg: '#1C1A24',
 				'bg-2': '#25232E',
 				primary: '#806CF5',
-				'secondary-1': '#312F3A'
+				'secondary-1': '#312F3A',
+				'secondary-2': '#25232E'
 			}
 		}
 	},
