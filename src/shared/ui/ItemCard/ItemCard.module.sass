@@ -6,9 +6,11 @@
   display: flex
   flex-direction: column
   justify-content: flex-end
-  background-color: #312F3A
   transition-duration: 0.3s
-  transition-property: box-shadow
+  transition-property: box-shadow, background-color
+  @apply bg-secondary-1
+  &._incart
+    @apply bg-bg-2
 
 @media ( min-width: 1201px )
   .base

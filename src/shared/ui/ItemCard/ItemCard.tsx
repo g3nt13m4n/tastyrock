@@ -26,7 +26,7 @@ interface DescriptionItem {
 }
 
 export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
-	const [isActive, setIsActive] = useState(false)
+	const [inCart, setInCart] = useState(false)
 	const [isFavorite, setIsFavorite] = useState(false)
 
 	const t = useTranslations()
@@ -52,7 +52,9 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 	const name = data.asset.names.full?.includes('|') ? data.asset.names.full?.split('|')[1] : data.asset.names.full
 
 	return (
-		<div className={clsx(cls.base, `rarity_${rarity[data.asset.rarity as RarityType]}`, className)}>
+		<div
+			className={clsx(cls.base, `rarity_${rarity[data.asset.rarity as RarityType]}`, inCart && cls._incart, className)}
+		>
 			<div className={cls.top}>
 				<div className={cls.tag_list}>
 					{Math.round(data.pricing.discount * 100) > 0 && (
@@ -199,12 +201,12 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 					<Button
 						theme='secondary-2'
 						endContent={
-							isActive ? <IconCartRemove className={cls.btn_buy_icon} /> : <IconCart className={cls.btn_buy_icon} />
+							inCart ? <IconCartRemove className={cls.btn_buy_icon} /> : <IconCart className={cls.btn_buy_icon} />
 						}
 						classNames={{
-							base: clsx(cls.btn_buy, isActive && cls._active)
+							base: clsx(cls.btn_buy, inCart && cls._active)
 						}}
-						onClick={() => setIsActive(!isActive)}
+						onClick={() => setInCart(!inCart)}
 					>
 						$ {data.pricing.computed}
 					</Button>
