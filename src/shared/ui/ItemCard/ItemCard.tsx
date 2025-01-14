@@ -162,12 +162,13 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 					</div>
 				)}
 				<div className={cls.description}>
-					<div
+					<Button
+						theme='secondary-2'
 						className={clsx(cls.btn_favorite, isFavorite && cls._active)}
 						onClick={() => setIsFavorite(!isFavorite)}
 					>
 						<IconHeart />
-					</div>
+					</Button>
 					<div className={cls.details}>
 						{description.map(
 							item =>
