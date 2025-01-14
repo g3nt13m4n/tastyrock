@@ -46,7 +46,7 @@ export const Sidebar: FC<SidebarProps> = ({ className }) => {
 	return (
 		<Media greaterThanOrEqual='lg'>
 			<div className={clsx(className, 'py-6 px-2')}>
-				<div className='flex flex-col items-center gap-8'>{sidebarList}</div>
+				<div className='flex flex-col items-center gap-4'>{sidebarList}</div>
 			</div>
 		</Media>
 	)
