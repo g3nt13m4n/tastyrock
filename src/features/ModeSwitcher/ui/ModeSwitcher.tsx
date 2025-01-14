@@ -15,10 +15,10 @@ export const ModeSwitcher: FC<ModeSwitcherProps> = ({ className }) => {
 	return (
 		<div className={clsx(cls.base, className, 'pl-9')}>
 			<div className={clsx(cls.container, cls.back)}>
-				<ModeSign type='market' />
+				<ModeSign type='trade' />
 			</div>
 			<div className={clsx(cls.container, cls.front, 'gap-3')}>
-				<ModeSign type='trade' />
+				<ModeSign type='market' />
 				<div className='flex items-center gap-5'>
 					<div className={cls.balance}>$85.07</div>
 				</div>

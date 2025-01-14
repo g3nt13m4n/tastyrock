@@ -16,8 +16,10 @@ export const ModeSign: FC<ModeSignProps> = ({ className, type }) => {
 	const Icon = Modes[type].icon
 	return (
 		<div className={clsx(cls.sign, className, cls[Modes[type].theme])}>
-			<div className={cls.sign_icon}>{Icon && <Icon />}</div>
-			<div className={cls.sign_label}>{Modes[type].label}</div>
+			<div className={cls.sign_inner}>
+				<div className={cls.sign_icon}>{Icon && <Icon />}</div>
+				<div className={cls.sign_label}>{Modes[type].label}</div>
+			</div>
 		</div>
 	)
 }
