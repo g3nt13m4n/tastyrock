@@ -1,7 +1,7 @@
 import { OverlayPlacement } from '@nextui-org/aria-utils'
 import { Button, Popover as NPopover, PopoverContent, PopoverTrigger } from '@nextui-org/react'
 import clsx from 'clsx'
-import { FC, ReactNode } from 'react'
+import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
 import cls from './Popover.module.sass'
@@ -26,20 +26,39 @@ interface PopoverProps extends VariantProps<typeof popoverVariants> {
 	content: ReactNode
 	placement?: OverlayPlacement
 	offset?: number
+	action?: 'click' | 'hover'
+	triggerScaleOnOpen?: boolean
 }
 
-export const Popover: FC<PopoverProps> = ({ children, content, ...props }) => {
+export const Popover: FC<PopoverProps> = ({
+	children,
+	content,
+	action = 'hover',
+	triggerScaleOnOpen = false,
+	...props
+}) => {
+	const [isOpen, setIsOpen] = useState(false)
+
 	return (
 		<NPopover
+			isOpen={isOpen}
+			onOpenChange={isOpen => setIsOpen(isOpen)}
 			placement={props.placement}
 			offset={props.offset}
 			showArrow={true}
+			triggerScaleOnOpen={triggerScaleOnOpen}
 			classNames={{
 				base: [cls.base, popoverVariants(props), props.classNames?.base],
 				content: [cls.content, props.classNames?.content]
 			}}
 		>
-			<PopoverTrigger className={clsx(cls.trigger, props.classNames?.trigger)}>{children}</PopoverTrigger>
+			<PopoverTrigger
+				onMouseEnter={() => action === 'hover' && setIsOpen(true)}
+				onMouseLeave={() => action === 'hover' && setIsOpen(false)}
+				className={clsx(cls.trigger, props.classNames?.trigger)}
+			>
+				{children}
+			</PopoverTrigger>
 			<PopoverContent>{content}</PopoverContent>
 		</NPopover>
 	)
