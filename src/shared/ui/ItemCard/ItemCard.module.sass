@@ -125,7 +125,7 @@
     gap: 4px
   &_sticker
     aspect-ratio: 4 / 3
-    width: 28px
+    width: 22px
 
 .keychain
   border-radius: 4px
@@ -171,8 +171,8 @@
 .description
   position: relative
   margin-bottom: 10px
-  padding-left: 12px
-  padding-right: 12px
+  padding-left: 6px
+  padding-right: 6px
 
 .details
   @apply font-primary-med
@@ -229,16 +229,11 @@
       transition-property: stroke, fill
       transition-duration: 0.3s
   &_favorite
+    user-select: none
     position: absolute
-    bottom: 0
-    right: 12px
+    bottom: 18px
+    right: 10px
     z-index: 1
-    border-radius: 4px
-    width: 24px
-    height: 24px
-    display: flex
-    align-items: center
-    justify-content: center
     transition: transform 0.2s
     cursor: pointer
     &:active
@@ -249,7 +244,7 @@
     svg
       width: 18px
       height: 18px
-      fill: transparent
+      fill: #8D8D93
       stroke: #8D8D93
       transition-duration: 0.2s
       transition-property: stroke, fill
