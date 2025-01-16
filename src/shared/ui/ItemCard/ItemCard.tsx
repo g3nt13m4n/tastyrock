@@ -49,7 +49,11 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 		}
 	]
 
-	const name = data.asset.names.full?.includes('|') ? data.asset.names.full?.split('|')[1] : data.asset.names.full
+	const name = data.asset.names.full?.includes('|')
+		? data.asset.names.full?.split('|')[1].split('(')[0]
+		: data.asset.names.full
+
+	console.log(name, data.asset.names.full?.split('('))
 
 	return (
 		<div
@@ -164,13 +168,12 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 					</div>
 				)}
 				<div className={cls.description}>
-					<Button
-						theme='secondary-2'
+					<div
 						className={clsx(cls.btn_favorite, isFavorite && cls._active)}
 						onClick={() => setIsFavorite(!isFavorite)}
 					>
 						<IconHeart />
-					</Button>
+					</div>
 					<div className={cls.details}>
 						{description.map(
 							item =>
