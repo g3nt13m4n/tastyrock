@@ -57,7 +57,13 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 
 	return (
 		<div
-			className={clsx(cls.base, `rarity_${rarity[data.asset.rarity as RarityType]}`, inCart && cls._incart, className)}
+			className={clsx(
+				cls.base,
+				`rarity_${rarity[data.asset.rarity as RarityType]}`,
+				inCart && cls._incart,
+				isFavorite && cls._favorite,
+				className
+			)}
 		>
 			<div className={cls.top}>
 				<div className={cls.tag_list}>

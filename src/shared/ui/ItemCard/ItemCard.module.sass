@@ -11,11 +11,16 @@
   @apply bg-secondary-1
   &._incart
     @apply bg-bg-2
+  &._favorite
+    .name
+      max-width: calc(100% - 22px)
 
 @media ( min-width: 1201px )
   .base
     &:hover
       box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
+      .name
+        max-width: calc(100% - 22px)
       .btn
         &_buy
           &:not(._active)
@@ -125,7 +130,7 @@
     gap: 4px
   &_sticker
     aspect-ratio: 4 / 3
-    width: 22px
+    width: 28px
 
 .keychain
   border-radius: 4px
@@ -141,7 +146,7 @@
   &_list
     position: absolute
     z-index: 1
-    left: 12px
+    left: 8px
     bottom: calc(100% + 4px)
     display: flex
     flex-wrap: wrap
@@ -170,11 +175,14 @@
 
 .description
   position: relative
+  display: flex
+  flex-direction: column
   margin-bottom: 10px
-  padding-left: 6px
-  padding-right: 6px
+  padding-left: 8px
+  padding-right: 8px
 
 .details
+  min-height: 15px
   @apply font-primary-med
   font-size: 10px
   color: #716e7e
@@ -190,6 +198,10 @@
     color: #e5864e
 
 .name
+  align-self: flex-start
+  max-width: 100%
+  min-height: 18px
+  line-height: 18px
   @apply font-primary-med
   white-space: nowrap
   overflow: hidden
@@ -231,7 +243,7 @@
   &_favorite
     user-select: none
     position: absolute
-    bottom: 18px
+    bottom: 3px
     right: 10px
     z-index: 1
     transition: transform 0.2s
@@ -251,22 +263,11 @@
 
 @media ( max-width: 1200px )
   .base
-    box-shadow: 0px 1px 0px 0px rgba(var(--rarity-color), 1)
+    border-bottom: 1px solid rgba(var(--rarity-color), 1)
 
   .attach
     &_sticker
       width: 22px
 
-  .btn
-    &_favorite
-      bottom: 18px
-
-
-@media ( max-width: 768px )
-  .btn
-    &_favorite
-      width: 20px
-      height: 20px
-      svg
-        width: 16px
-        height: 16px
+  .name
+    max-width: calc(100% - 22px)
