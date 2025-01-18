@@ -53,12 +53,11 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 		? data.asset.names.full?.split('|')[1].split('(')[0]
 		: data.asset.names.full
 
-	console.log(name, data.asset.names.full?.split('('))
-
 	return (
 		<div
 			className={clsx(
 				cls.base,
+				cls.card,
 				`rarity_${rarity[data.asset.rarity as RarityType]}`,
 				inCart && cls._incart,
 				isFavorite && cls._favorite,

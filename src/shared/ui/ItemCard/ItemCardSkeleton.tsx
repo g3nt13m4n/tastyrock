@@ -10,7 +10,7 @@ interface ItemCardSkeletonProps {
 
 export const ItemCardSkeleton: FC<ItemCardSkeletonProps> = ({ className }) => {
 	return (
-		<div className={clsx( cls.skeleton_base, className)}>
+		<div className={clsx(cls.base, cls.skeleton_base, className)}>
 			<div>
 				<div className='flex items-center justify-between'>
 					<div className='flex items-center gap-1'>
