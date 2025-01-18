@@ -1,0 +1,24 @@
+.base
+  --animation-delay: 500ms
+  width: 24px
+  height: 24px
+  @apply text-[#75747D]
+  transform: rotate(0deg)
+  transition-duration: var(--animation-delay)
+  transition-property: transform, color
+  &._active
+    animation: round var(--animation-delay) ease-in-out 0s 1 normal forwards
+  svg
+    width: 100%
+    height: 100%
+
+@media ( min-width: 1201px )
+  .base
+    &:hover
+      @apply text-primary
+
+@keyframes round
+  0%
+    transform: rotate(0deg)
+  100%
+    transform: rotate(360deg)
