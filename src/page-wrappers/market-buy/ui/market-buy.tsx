@@ -6,23 +6,33 @@ import { FC } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
 import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
-import { MarketBuyListLoading } from '@/widgets/MarketBuyList/ui/MarketBuyListLoading'
 
 interface PageMarketBuyProps {
 	// products: IProductItem[]
 }
 
 const PageMarketBuy: FC<PageMarketBuyProps> = () => {
-	const { data, error, isPending } = useQuery({ queryKey: ['market', 'products'], queryFn: marketApi.getProducts })
+	const { data, error, isFetching, isLoading, refetch } = useQuery({
+		queryKey: ['market', 'products'],
+		queryFn: marketApi.getProducts
+	})
 
-	if (isPending) return <MarketBuyListLoading />
+	const handleRefetch = () => {
+		refetch({ cancelRefetch: true })
+	}
 
 	if (error || !data) return <div>{JSON.stringify(error)}</div>
 
 	return (
 		<>
-			<MarketBuyHeader className='mb-[14px]' />
-			<MarketBuyList products={data} />
+			<MarketBuyHeader
+				onRefetch={handleRefetch}
+				className='mb-[14px]'
+			/>
+			<MarketBuyList
+				products={data}
+				isFetching={isFetching || isLoading}
+			/>
 		</>
 	)
 }
