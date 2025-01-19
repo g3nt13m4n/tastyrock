@@ -1,35 +1,40 @@
 {
-	"nav": {
-		"store": "Магазин",
-		"sell": "Продать",
-		"exchange": "Обмен",
-		"auction": "Аукцион",
-		"random": "Random box",
-		"about": "О нас",
-		"faq": "FAQ",
-		"rules": "Правила",
-		"support": "Поддержка",
-		"wiki": "Вики",
-		"blog": "Блог",
-		"profile": "Профиль",
-		"logout": "Выйти"
-	},
-	"modals": {
-		"visual_settings": "Визуальные настройки",
-		"item_status": "Статус предмета",
-		"withdrawal": "Вывод",
-		"trade_bots": "Трейд боты"
-	},
-	"product": {
-		"delivery": {
-			"instant": "Получайте предметы с этим тегом мгновенно в Steam",
-			"fast": "Этот продавец обычно доставляет товары в течении этого времени"
-		},
-		"discount": "Цена этого предмета ниже обычной"
-	},
-	"units": {
-		"minute": {
-			"shortest": "{value}м"
-		}
-	}
+  "nav": {
+    "store": "Магазин",
+    "sell": "Продать",
+    "exchange": "Обмен",
+    "auction": "Аукцион",
+    "random": "Random box",
+    "about": "О нас",
+    "faq": "FAQ",
+    "rules": "Правила",
+    "support": "Поддержка",
+    "wiki": "Вики",
+    "blog": "Блог",
+    "profile": "Профиль",
+    "logout": "Выйти"
+  },
+  "modals": {
+    "visual_settings": "Визуальные настройки",
+    "item_status": "Статус предмета",
+    "withdrawal": "Вывод",
+    "trade_bots": "Трейд боты"
+  },
+  "product": {
+    "delivery": {
+      "instant": "Получайте предметы с этим тегом мгновенно в Steam",
+      "fast": "Этот продавец обычно доставляет товары в течении этого времени"
+    },
+    "discount": "Цена этого предмета ниже обычной"
+  },
+  "units": {
+    "minute": {
+      "shortest": "{value}м"
+    }
+  },
+  "labels": {
+    "search": {
+      "placeholder": "Быстрый поиск"
+    }
+  }
 }

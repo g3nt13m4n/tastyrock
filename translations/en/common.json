@@ -31,5 +31,10 @@
     "minute": {
       "shortest": "{value}m"
     }
+  },
+  "labels": {
+    "search": {
+      "placeholder": "Fast search"
+    }
   }
 }
