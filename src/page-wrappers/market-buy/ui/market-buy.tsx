@@ -2,24 +2,21 @@
 
 import { marketApi } from '../services/market-api'
 import { useQuery } from '@tanstack/react-query'
-import { FC } from 'react'
+import { FC, Suspense, useCallback } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
 import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
+import { MarketBuyListLoading } from '@/widgets/MarketBuyList/ui/MarketBuyListLoading'
 
-interface PageMarketBuyProps {
-	// products: IProductItem[]
-}
-
-const PageMarketBuy: FC<PageMarketBuyProps> = () => {
+const PageMarketBuy: FC = () => {
 	const { data, error, isFetching, isLoading, refetch } = useQuery({
 		queryKey: ['market', 'products'],
 		queryFn: marketApi.getProducts
 	})
 
-	const handleRefetch = () => {
-		refetch({ cancelRefetch: true })
-	}
+	const handleRefetch = useCallback(() => {
+		refetch()
+	}, [refetch])
 
 	if (error || !data) return <div>{JSON.stringify(error)}</div>
 
