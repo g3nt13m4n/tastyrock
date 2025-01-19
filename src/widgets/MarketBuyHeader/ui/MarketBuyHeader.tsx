@@ -1,7 +1,10 @@
+'use client'
+
 import clsx from 'clsx'
-import { FC, useState } from 'react'
+import { FC, memo } from 'react'
 
 import { RefreshButton } from '@/entities/RefreshButton/ui/RefreshButton'
+import { SearchInput } from '@/entities/SearchInput/ui/SearchInput'
 
 import cls from './MarketBuyHeader.module.sass'
 
@@ -10,15 +13,15 @@ interface MarketBuyHeaderProps {
 	onRefetch?: () => void
 }
 
-export const MarketBuyHeader: FC<MarketBuyHeaderProps> = ({ className, onRefetch }) => {
-	const [active, setActive] = useState(false)
-
+export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRefetch }) => {
 	return (
-		<div
-			className={clsx(cls.base, className)}
-			onClick={() => setActive(!active)}
-		>
-			<RefreshButton onClick={onRefetch} />
+		<div className={clsx(cls.base, className)}>
+			<div className='flex items-center gap-4'>
+				<SearchInput className={cls.search} />
+				<RefreshButton onClick={onRefetch} />
+			</div>
 		</div>
 	)
-}
+})
+
+MarketBuyHeader.displayName = 'MarketBuyHeader'
