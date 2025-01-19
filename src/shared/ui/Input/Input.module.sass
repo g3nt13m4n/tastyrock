@@ -1,0 +1,58 @@
+.base
+  flex-direction: column
+  align-items: flex-start
+  &[data-has-helper="true"]
+    .label
+      padding: 0
+  &:not(&[data-readonly="true"])
+    .input
+      &_wrapper
+        transition-property: filter, background-color
+        transition-duration: 0.3s
+        &[data-focus-visible="true"]
+          box-shadow: 0 0 0 2px #fff
+
+.input
+  height: 100%
+  line-height: 1
+  &[data-has-start-content="true"], &[data-has-end-content="true"]
+    padding: 0
+  &_wrapper
+    min-height: auto
+    flex-basis: auto
+
+.main
+  &_wrapper
+    width: 100%
+
+.inner
+  &_wrapper
+    gap: 8px
+
+.label
+  margin-bottom: 6px
+  padding: 0
+
+.theme-1
+  --nextui-danger: 0 60% 52%
+  .input_wrapper
+    @apply bg-bg
+  &[data-invalid="true"]
+    .input_wrapper
+      border: 1px solid #f12647
+      background-color: #1c1a24 !important
+      .input
+        color: #ffffff !important
+  &[data-hover="true"], &[data-focus="true"]
+    .input_wrapper
+      @apply bg-bg/80
+  &[data-has-value="true"]
+    .input
+      color: #ffffff
+      &_wrapper
+        color: #ffffff
+  .label
+    color: #49526D
+  .input
+    &::placeholder
+      color: #75747d
