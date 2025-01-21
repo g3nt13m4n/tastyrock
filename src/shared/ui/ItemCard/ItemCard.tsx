@@ -2,7 +2,7 @@
 
 import Button from '../Button/Button'
 import { Chip } from '../Chip/Chip'
-import { Popover } from '../Popover/Popover'
+import { Tooltip } from '../Tooltip/Tooltip'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC, useState } from 'react'
@@ -67,7 +67,7 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 			<div className={cls.top}>
 				<div className={cls.tag_list}>
 					{Math.round(data.pricing.discount * 100) > 0 && (
-						<Popover
+						<Tooltip
 							theme='theme-1'
 							placement='bottom'
 							classNames={{
@@ -76,18 +76,16 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 							}}
 							content={t('product.discount')}
 						>
-							<div>
-								<Chip
-									theme='green'
-									classNames={{ base: cls.tag, content: cls.tag_content }}
-								>
-									-{Math.round(data.pricing.discount * 100)}%
-								</Chip>
-							</div>
-						</Popover>
+							<Chip
+								theme='green'
+								classNames={{ base: cls.tag, content: cls.tag_content }}
+							>
+								-{Math.round(data.pricing.discount * 100)}%
+							</Chip>
+						</Tooltip>
 					)}
 					{data.seller.delivery.speed === 'fast' && (
-						<Popover
+						<Tooltip
 							theme='theme-1'
 							placement='bottom'
 							classNames={{
@@ -96,20 +94,18 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 							}}
 							content={t('product.delivery.fast')}
 						>
-							<div>
-								<Chip
-									theme='purple'
-									classNames={{ base: cls.tag, content: cls.tag_content }}
-									startContent={<IconLightning className={cls.tag_icon} />}
-								>
-									{data.seller.delivery.medianTime &&
-										t('units.minute.shortest', { value: Math.ceil(data.seller.delivery.medianTime) })}
-								</Chip>
-							</div>
-						</Popover>
+							<Chip
+								theme='purple'
+								classNames={{ base: cls.tag, content: cls.tag_content }}
+								startContent={<IconLightning className={cls.tag_icon} />}
+							>
+								{data.seller.delivery.medianTime &&
+									t('units.minute.shortest', { value: Math.ceil(data.seller.delivery.medianTime) })}
+							</Chip>
+						</Tooltip>
 					)}
 					{data.seller.delivery.speed === 'instant' && (
-						<Popover
+						<Tooltip
 							theme='theme-1'
 							placement='bottom'
 							classNames={{
@@ -118,16 +114,14 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 							}}
 							content={t('product.delivery.instant')}
 						>
-							<div>
-								<Chip
-									theme='purple-2'
-									classNames={{ base: cls.tag, content: cls.tag_content }}
-									startContent={<IconLightning className={cls.tag_icon} />}
-								>
-									{t('units.minute.shortest', { value: 1 })}
-								</Chip>
-							</div>
-						</Popover>
+							<Chip
+								theme='purple-2'
+								classNames={{ base: cls.tag, content: cls.tag_content }}
+								startContent={<IconLightning className={cls.tag_icon} />}
+							>
+								{t('units.minute.shortest', { value: 1 })}
+							</Chip>
+						</Tooltip>
 					)}
 				</div>
 				<div className={cls.attach_list}>
@@ -193,16 +187,17 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 						)}
 					</div>
 					{name && (
-						<Popover
+						<Tooltip
 							theme='theme-1'
 							classNames={{
 								base: cls.name_popover,
-								content: cls.popover_content
+								content: cls.popover_content,
+								trigger: cls.name_popover_trigger
 							}}
-							content={<div className={cls.name_full}>{data.asset.names.full}</div>}
+							content={data.asset.names.full}
 						>
 							<div className={cls.name}>{name}</div>
-						</Popover>
+						</Tooltip>
 					)}
 				</div>
 				<div className={cls.action}>
