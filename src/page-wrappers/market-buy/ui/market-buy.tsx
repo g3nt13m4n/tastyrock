@@ -2,11 +2,13 @@
 
 import { marketApi } from '../services/market-api'
 import { useQuery } from '@tanstack/react-query'
-import { FC, Suspense, useCallback } from 'react'
+import clsx from 'clsx'
+import { FC, useCallback } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
 import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
-import { MarketBuyListLoading } from '@/widgets/MarketBuyList/ui/MarketBuyListLoading'
+
+import cls from './Market.module.sass'
 
 const PageMarketBuy: FC = () => {
 	const { data, error, isFetching, isLoading, refetch } = useQuery({
@@ -21,16 +23,19 @@ const PageMarketBuy: FC = () => {
 	if (error || !data) return <div>{JSON.stringify(error)}</div>
 
 	return (
-		<>
+		<div className={clsx(cls.page, 'screen-container')}>
 			<MarketBuyHeader
 				onRefetch={handleRefetch}
-				className='mb-[14px]'
+				className={cls.header}
 			/>
-			<MarketBuyList
-				products={data}
-				isFetching={isFetching || isLoading}
-			/>
-		</>
+			<div className={cls.filters}></div>
+			<div className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}>
+				<MarketBuyList
+					products={data}
+					isFetching={isFetching || isLoading}
+				/>
+			</div>
+		</div>
 	)
 }
 

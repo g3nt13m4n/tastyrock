@@ -17,7 +17,7 @@ export const MarketBuyList: FC<MarketBuyListProps> = ({ className, products, isF
 	if (isFetching) return <MarketBuyListLoading />
 
 	return (
-		<div className={clsx(cls.grid, className)}>
+		<div className={clsx(cls.grid, 'scrollbar-1', className)}>
 			{products.map(item => (
 				<ItemCard
 					key={item.id}

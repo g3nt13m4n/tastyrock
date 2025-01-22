@@ -16,3 +16,18 @@ body
     --rarity-color: 217, 84, 203
   &_ancient
     --rarity-color: 243, 68, 97
+
+.screen-container
+  height: calc(100vh - 85px - 10px)
+
+.scrollbar
+  &-1
+    &::-webkit-scrollbar
+      width: 5px
+      height: 5px
+    &::-webkit-scrollbar-track
+      border-radius: 5px
+      background: #18161F
+    &::-webkit-scrollbar-thumb
+      border-radius: 5px
+      @apply bg-primary
