@@ -1,0 +1,36 @@
+.base
+  display: flex
+  flex-direction: column
+  gap: 1px
+
+.box
+  @apply bg-bg-2
+  width: 100%
+
+.header
+  border-top-left-radius: 6px
+  border-top-right-radius: 6px
+  padding: 16px 22px
+  .title
+    @apply font-primary-bold
+
+.acrd
+  padding-left: 0
+  padding-right: 0
+  overflow-y: auto
+  &_trigger
+    padding: 16px 16px 16px 22px
+  &_indicator
+    &[data-open="true"]
+      transform: scale(1, -1)
+    svg
+      width: 16px
+      height: 16px
+      fill: #4F4B60
+  &_content
+    padding: 0 22px 16px 22px
+
+.title
+  @apply font-primary-med
+  font-size: 14px
+  color: #FFFFFF

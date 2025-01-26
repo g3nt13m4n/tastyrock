@@ -7,6 +7,7 @@ import { FC, useCallback } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
 import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
+import { ProductFilters } from '@/widgets/ProductFilters/ui/ProductFilters'
 
 import cls from './Market.module.sass'
 
@@ -28,7 +29,7 @@ const PageMarketBuy: FC = () => {
 				onRefetch={handleRefetch}
 				className={cls.header}
 			/>
-			<div className={cls.filters}></div>
+			<ProductFilters className={cls.filters} />
 			<div className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}>
 				<MarketBuyList
 					products={data}
