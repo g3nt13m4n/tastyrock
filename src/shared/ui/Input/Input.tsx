@@ -14,7 +14,7 @@ const inputVariants = tv({
 		}
 	},
 	defaultVariants: {
-		outline: true,
+		outline: false,
 		theme: 'theme-1'
 	}
 })
@@ -76,7 +76,6 @@ export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
 		isReadOnly,
 		isDisabled,
 		classNames,
-		theme = 'theme-1'
 	} = props
 
 	return (
@@ -97,10 +96,10 @@ export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
 			isReadOnly={isReadOnly}
 			isDisabled={isDisabled}
 			classNames={{
-				base: [cls.base, cls[theme], cls[labelPlacement], classNames?.base],
+				base: [cls.base, inputVariants(props), cls[labelPlacement], classNames?.base],
 				mainWrapper: [cls.main_wrapper, classNames?.mainWrapper],
 				innerWrapper: [cls.inner_wrapper, classNames?.innerWrapper],
-				inputWrapper: [cls.input_wrapper, inputVariants(props), classNames?.inputWrapper],
+				inputWrapper: [cls.input_wrapper, classNames?.inputWrapper],
 				input: [cls.input, classNames?.input],
 				label: [cls.label, classNames?.label],
 				description: [cls.description, classNames?.description],
