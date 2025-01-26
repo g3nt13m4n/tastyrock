@@ -3,7 +3,7 @@ interface IQuality {
 	full: string
 }
 
-type QualityType = 'fn' | 'mw' | 'ft' | 'ww' | 'bs'
+export type QualityType = 'fn' | 'mw' | 'ft' | 'ww' | 'bs'
 export type RarityType =
 	| 'Consumer Grade'
 	| 'Base Grade'
