@@ -36,5 +36,9 @@
     "search": {
       "placeholder": "Быстрый поиск"
     }
+  },
+  "filters": {
+    "title": "Фильтры",
+    "price": "Цена"
   }
 }

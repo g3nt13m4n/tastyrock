@@ -36,5 +36,9 @@
     "search": {
       "placeholder": "Fast search"
     }
+  },
+  "filters": {
+    "title": "Filters",
+    "price": "Price"
   }
 }
