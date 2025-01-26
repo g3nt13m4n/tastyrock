@@ -6,6 +6,7 @@ import { FC } from 'react'
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 
 import cls from './ProductFilters.module.sass'
+import { FilterPrice } from './FilterPrice'
 
 interface ProductFiltersProps {
 	className?: string
@@ -28,7 +29,7 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 					base: cls.box,
 					trigger: cls.acrd_trigger,
 					indicator: cls.acrd_indicator,
-					content: cls.acrd_conten
+					content: cls.acrd_content
 				}}
 			>
 				<AccordionItem
@@ -37,7 +38,7 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 					aria-label={t('filters.price')}
 					title={t('filters.price')}
 				>
-					Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sit, reprehenderit.
+					<FilterPrice />
 				</AccordionItem>
 			</Accordion>
 		</div>
