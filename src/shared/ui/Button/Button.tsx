@@ -7,6 +7,7 @@ import React from 'react'
 import { type VariantProps, tv } from 'tailwind-variants'
 
 import { slotVariants } from '@/shared/config/ui/slotVariants'
+import { ClassnamesConfig } from '@/shared/types/utility'
 
 import cls from './Button.module.sass'
 
@@ -14,12 +15,10 @@ const buttonVariants = tv({
 	...slotVariants
 })
 
-interface ClassnamesConfig {
-	base?: string | string[]
-}
+type ClassnamesKeys = 'base'
 
 interface ButtonProps extends BaseButtonProps, VariantProps<typeof buttonVariants> {
-	classNames?: ClassnamesConfig
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {

@@ -2,6 +2,8 @@ import { Chip as NChip } from '@nextui-org/react'
 import { FC, ReactNode } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
+import { ClassnamesConfig } from '@/shared/types/utility'
+
 import cls from './Chip.module.sass'
 
 const chipVariants = tv({
@@ -14,13 +16,10 @@ const chipVariants = tv({
 	}
 })
 
-interface ClassnamesConfig {
-	base?: string | string[]
-	content?: string | string[]
-}
+type ClassnamesKeys = 'base' | 'content'
 
 interface ChipProps extends VariantProps<typeof chipVariants> {
-	classNames?: ClassnamesConfig
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 	startContent?: ReactNode
 	endContent?: ReactNode
 	children?: ReactNode

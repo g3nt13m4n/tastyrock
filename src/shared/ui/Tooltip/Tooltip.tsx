@@ -4,6 +4,8 @@ import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
+import { ClassnamesConfig } from '@/shared/types/utility'
+
 import cls from './Tooltip.module.sass'
 
 const popoverVariants = tv({
@@ -14,14 +16,10 @@ const popoverVariants = tv({
 	}
 })
 
-interface ClassnamesConfig {
-	base?: string | string[]
-	content?: string | string[]
-	trigger?: string | string[]
-}
+type ClassnamesKeys = 'base' | 'content' | 'trigger'
 
 interface TooltipProps extends VariantProps<typeof popoverVariants> {
-	classNames?: ClassnamesConfig
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 	children: ReactNode
 	content: ReactNode
 	placement?: OverlayPlacement

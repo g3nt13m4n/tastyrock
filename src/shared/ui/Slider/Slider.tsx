@@ -2,16 +2,18 @@ import { Slider as NextSlider, SliderValue } from '@nextui-org/react'
 import { FC, ReactNode } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
+import { ClassnamesConfig } from '@/shared/types/utility'
+
 import cls from './Slider.module.sass'
 
 const sliderVariants = tv({
 	variants: {
 		theme: {
-			primary: cls.theme_primary,
-		},
+			primary: cls.theme_primary
+		}
 	},
 	defaultVariants: {
-		theme: 'primary',
+		theme: 'primary'
 	}
 })
 
@@ -20,21 +22,20 @@ type SliderStepMark = {
 	label: string
 }
 
-interface ClassnamesConfig {
-	base?: string
-	filler?: string
-	labelWrapper?: string
-	label?: string
-	value?: string
-	thumb?: string
-	step?: string
-	mark?: string
-	track?: string
-	trackWrapper?: string
-	tooltipBase?: string
-	tooltipContent?: string
-	tooltipArrow?: string
-}
+type ClassnamesKeys =
+	| 'base'
+	| 'filler'
+	| 'labelWrapper'
+	| 'label'
+	| 'value'
+	| 'thumb'
+	| 'step'
+	| 'mark'
+	| 'track'
+	| 'trackWrapper'
+	| 'tooltipBase'
+	| 'tooltipContent'
+	| 'tooltipArrow'
 
 interface TooltipProps {
 	isTooltipOpen?: boolean
@@ -53,7 +54,7 @@ interface SliderProps extends VariantProps<typeof sliderVariants> {
 	showTooltip?: boolean
 	tooltipProps?: TooltipProps
 	steps?: number
-	classNames?: ClassnamesConfig
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 	formatOptions?: Intl.NumberFormatOptions
 	tooltipValueFormatOptions?: Intl.NumberFormatOptions
 	ariaLabel?: string

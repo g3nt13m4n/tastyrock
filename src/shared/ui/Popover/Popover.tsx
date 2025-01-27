@@ -1,8 +1,10 @@
 import { OverlayPlacement } from '@nextui-org/aria-utils'
-import { Button, Popover as NPopover, PopoverContent, PopoverTrigger } from '@nextui-org/react'
+import { Popover as NPopover, PopoverContent, PopoverTrigger } from '@nextui-org/react'
 import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
+
+import { ClassnamesConfig } from '@/shared/types/utility'
 
 import cls from './Popover.module.sass'
 
@@ -14,14 +16,10 @@ const popoverVariants = tv({
 	}
 })
 
-interface ClassnamesConfig {
-	base?: string | string[]
-	content?: string | string[]
-	trigger?: string | string[]
-}
+type ClassnamesKeys = 'base' | 'content' | 'trigger'
 
 interface PopoverProps extends VariantProps<typeof popoverVariants> {
-	classNames?: ClassnamesConfig
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 	children: ReactNode
 	content: ReactNode
 	placement?: OverlayPlacement

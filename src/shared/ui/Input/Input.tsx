@@ -2,6 +2,8 @@ import { Input as NextInput } from '@nextui-org/react'
 import { ReactNode, forwardRef } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
+import { ClassnamesConfig } from '@/shared/types/utility'
+
 import cls from './Input.module.sass'
 
 const inputVariants = tv({
@@ -27,19 +29,16 @@ interface ValidationResult {
 	validationDetails: ValidityState
 }
 
-type Classname = string | (string | undefined)[] | undefined
-
-interface ClassnamesConfig {
-	base?: Classname
-	mainWrapper?: Classname
-	innerWrapper?: Classname
-	inputWrapper?: Classname
-	input?: Classname
-	label?: Classname
-	description?: Classname
-	errorMessage?: Classname
-	helperWrapper?: Classname
-}
+type ClassnamesKeys =
+	| 'base'
+	| 'mainWrapper'
+	| 'innerWrapper'
+	| 'inputWrapper'
+	| 'input'
+	| 'label'
+	| 'description'
+	| 'errorMessage'
+	| 'helperWrapper'
 
 interface InputProps extends VariantProps<typeof inputVariants> {
 	type?: string
@@ -56,7 +55,7 @@ interface InputProps extends VariantProps<typeof inputVariants> {
 	endContent?: ReactNode
 	isReadOnly?: boolean
 	isDisabled?: boolean
-	classNames?: ClassnamesConfig
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 }
 
 export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
@@ -75,7 +74,7 @@ export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
 		endContent,
 		isReadOnly,
 		isDisabled,
-		classNames,
+		classNames
 	} = props
 
 	return (
