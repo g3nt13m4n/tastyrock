@@ -38,8 +38,24 @@
 .input
   @apply font-primary-bold
   font-size: 13px
+  &_base
+    .input_label
+      @apply font-primary-med
+      font-size: 13px
+      color: #fff
   &_wrapper
     border-radius: 6px
     height: 38px
     padding-left: 16px
     padding-right: 16px
+
+.checkbox
+  &_base
+    &[data-selected="true"]
+      .checkbox_label
+        filter: brightness(2)
+  &_label
+    transition: filter 200ms
+    @apply font-primary-med
+    font-size: 13px
+    color: #a0a5b8
