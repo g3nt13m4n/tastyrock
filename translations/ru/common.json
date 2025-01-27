@@ -39,6 +39,9 @@
   },
   "filters": {
     "title": "Фильтры",
-    "price": "Цена"
+    "price": "Цена",
+    "priceFrom": "Цена от",
+    "priceTo": "Цена до",
+    "withDiscount": "Дешевле, чем в Steam"
   }
 }

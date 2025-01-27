@@ -39,6 +39,9 @@
   },
   "filters": {
     "title": "Filters",
-    "price": "Price"
+    "price": "Price",
+    "priceFrom": "From",
+    "priceTo": "To",
+    "withDiscount": "Cheaper than Steam"
   }
 }
