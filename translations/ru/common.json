@@ -65,6 +65,28 @@
 		"phase": {
 			"title": "Фаза"
 		},
+		"type": {
+			"title": "Тип",
+			"knives": "Ножи",
+			"gloves": "Перчатки",
+			"pistols": "Пистолеты",
+			"smg": "ПП",
+			"assault_rifles": "Штурмовые винтовки",
+			"sniper_rifles": "Снайперские винтовки",
+			"shotguns": "Дробовики",
+			"rifles": "Винтовки",
+			"machine_guns": "Пулемёты",
+			"keys": "Ключи",
+			"charms": "Брелки",
+			"stickers": "Стикеры",
+			"cases": "Кейсы",
+			"graffiti": "Граффити",
+			"music_kits": "Наборы музыки",
+			"pins": "Значки",
+			"agents": "Агенты",
+			"patches": "Патчи",
+			"zues": "Zues"
+		},
 		"float": {
 			"title": "Float"
 		}

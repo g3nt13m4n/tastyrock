@@ -65,6 +65,28 @@
 		"phase": {
 			"title": "Phase"
 		},
+		"type": {
+			"title": "Type",
+			"knives": "Knives",
+			"gloves": "Gloves",
+			"pistols": "Pistols",
+			"smg": "SMG",
+			"assault_rifles": "Assault Rifles",
+			"sniper_rifles": "Sniper Rifles",
+			"shotguns": "Shotguns",
+			"rifles": "Rifles",
+			"machine_guns": "Machine Guns",
+			"keys": "Keys",
+			"charms": "Charms",
+			"stickers": "Stickers",
+			"cases": "Cases",
+			"graffiti": "Graffiti",
+			"music_kits": "Music Kits",
+			"pins": "Pins",
+			"agents": "Agents",
+			"patches": "Patches",
+			"zues": "Zues"
+		},
 		"float": {
 			"title": "Float"
 		}
