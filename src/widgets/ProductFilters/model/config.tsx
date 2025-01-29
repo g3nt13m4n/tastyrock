@@ -1,8 +1,10 @@
+import { QualityType } from '@/shared/types/product'
 import { FilterFloat } from '../ui/FilterFloat'
 import { FilterPrice } from '../ui/FilterPrice'
-import { FilterQuality } from '../ui/FilterQuality'
 
-import { IFilterConfig, IFilterQuality } from './types'
+import { IFilterConfig, IRarityConfig } from './types'
+import { FilterQuality } from '../ui/FilterQuality'
+import { FilterRarity } from '../ui/FilterRarity'
 
 export const filtersConfig: IFilterConfig[] = [
 	{
@@ -13,7 +15,12 @@ export const filtersConfig: IFilterConfig[] = [
 	{
 		key: 'quality',
 		titleKey: 'filters.quality.title',
-		component: <></>
+		component: <FilterQuality />
+	},
+	{
+		key: 'rarity',
+		titleKey: 'filters.rarity.title',
+		component: <FilterRarity />
 	},
 	{
 		key: 'float',
@@ -22,4 +29,30 @@ export const filtersConfig: IFilterConfig[] = [
 	}
 ]
 
-// export const qualityConfig: IFilterQuality =
+export const qualityConfig: QualityType[] = ['fn', 'mw', 'ft', 'ww', 'bs']
+export const rarityConfig: IRarityConfig[] = [
+	{
+		key: 'common',
+		value: 'Consumer Grade'
+	},
+	{
+		key: 'uncommon',
+		value: 'Industrial Grade'
+	},
+	{
+		key: 'rare',
+		value: 'Mil-Spec Grade'
+	},
+	{
+		key: 'mythical',
+		value: 'Restricted'
+	},
+	{
+		key: 'legendary',
+		value: 'Classified'
+	},
+	{
+		key: 'ancient',
+		value: 'Covert'
+	}
+]
