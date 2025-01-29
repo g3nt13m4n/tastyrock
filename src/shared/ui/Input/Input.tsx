@@ -1,4 +1,4 @@
-import { Input as NextInput } from '@nextui-org/react'
+import { Input as NextInput, InputProps as NextInputProps } from '@nextui-org/react'
 import { ReactNode, forwardRef } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
@@ -40,7 +40,7 @@ type ClassnamesKeys =
 	| 'errorMessage'
 	| 'helperWrapper'
 
-interface InputProps extends VariantProps<typeof inputVariants> {
+export interface InputProps extends VariantProps<typeof inputVariants>, Omit<NextInputProps, 'onChange'> {
 	type?: string
 	label?: ReactNode
 	labelPlacement?: 'inside' | 'outside' | 'outside-left'
