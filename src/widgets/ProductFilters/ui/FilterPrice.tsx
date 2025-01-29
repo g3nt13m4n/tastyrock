@@ -20,37 +20,39 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 	const withDiscount = useFilterStore(state => state.withDiscount)
 	const setWithDiscount = useFilterStore(state => state.setWithDiscount)
 	return (
-		<div className={clsx(cls.base, className)}>
-			<div className='mb-6 flex items-center gap-2'>
+		<div className={className}>
+			<div className='flex items-center gap-2'>
 				<FilterInput
-					label={t('filters.priceFrom')}
-					value={price[0].toString()}
-					onChange={value => setPrice([Number(value), price[1]])}
+					type='number'
+					label={t('filters.price.priceFrom')}
+					placeholder='0.00'
+					value={price[0]?.toString() || ''}
+					onChange={value => setPrice([value, price[1]])}
+					startContent={<div className={cls.input_prefix}>$</div>}
 				/>
 				<div className='w-2 h-[1px] bg-[#302E3C] self-end -translate-y-[19px]'></div>
 				<FilterInput
-					label={t('filters.priceTo')}
-					value={price[1].toString()}
-					onChange={value => setPrice([price[0], Number(value)])}
+					type='number'
+					label={t('filters.price.priceTo')}
+					placeholder='0.00'
+					value={price[1]?.toString() || ''}
+					onChange={value => setPrice([price[0], value])}
+					startContent={<div className={cls.input_prefix}>$</div>}
 				/>
 			</div>
-			<Slider
-				minValue={0}
-				maxValue={10000}
-				value={price}
-				onChange={value => setPrice(value as [number, number])}
-			/>
-			<Checkbox
-				isSelected={withDiscount}
-				label={t('filters.withDiscount')}
-				onChange={setWithDiscount}
-				classNames={{
-					base: [cls.checkbox_base, 'mt-5'],
-					label: [cls.checkbox_label]
-				}}
-			>
-				{t('filters.withDiscount')}
-			</Checkbox>
+			<div className='mt-5'>
+				<Checkbox
+					isSelected={withDiscount}
+					label={t('filters.withDiscount')}
+					onChange={setWithDiscount}
+					classNames={{
+						base: [cls.checkbox_base],
+						label: [cls.checkbox_label]
+					}}
+				>
+					{t('filters.withDiscount')}
+				</Checkbox>
+			</div>
 		</div>
 	)
 }
