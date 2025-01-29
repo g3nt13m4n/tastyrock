@@ -39,6 +39,9 @@
   @apply font-primary-bold
   font-size: 13px
   &_base
+    &[data-focus="true"]
+      .input_prefix
+        color: #ffffff
     .input_label
       @apply font-primary-med
       font-size: 13px
@@ -48,6 +51,12 @@
     height: 38px
     padding-left: 16px
     padding-right: 16px
+  &_prefix
+    @apply font-primary-bold
+    font-size: 13px
+    color: #75747d
+    line-height: 1
+
 
 .checkbox
   &_base
