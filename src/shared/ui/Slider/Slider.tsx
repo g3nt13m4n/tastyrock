@@ -53,7 +53,8 @@ interface SliderProps extends VariantProps<typeof sliderVariants> {
 	disableThumbScale?: boolean
 	showTooltip?: boolean
 	tooltipProps?: TooltipProps
-	steps?: number
+	step?: number
+	showSteps?: boolean
 	classNames?: ClassnamesConfig<ClassnamesKeys>
 	formatOptions?: Intl.NumberFormatOptions
 	tooltipValueFormatOptions?: Intl.NumberFormatOptions
@@ -75,7 +76,8 @@ export const Slider: FC<SliderProps> = props => {
 		disableThumbScale,
 		showTooltip,
 		tooltipProps,
-		steps,
+		step,
+		showSteps,
 		classNames,
 		formatOptions,
 		tooltipValueFormatOptions,
@@ -98,8 +100,8 @@ export const Slider: FC<SliderProps> = props => {
 			onChangeEnd={onChangeEnd}
 			getValue={getValue}
 			hideValue={hideValue}
-			step={steps}
-			showSteps={!!steps}
+			step={step}
+			showSteps={showSteps}
 			showTooltip={showTooltip}
 			disableThumbScale={disableThumbScale}
 			formatOptions={formatOptions}
