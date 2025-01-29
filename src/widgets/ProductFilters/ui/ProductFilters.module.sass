@@ -20,6 +20,9 @@
   overflow-y: auto
   &_trigger
     padding: 16px 16px 16px 22px
+    &[data-focus-visible="true"]
+      outline: none
+      background-color: rgba(255, 255, 255, 0.1)
   &_indicator
     &[data-open="true"]
       transform: scale(1, -1)
@@ -60,11 +63,16 @@
 
 .checkbox
   &_base
-    &[data-selected="true"]
-      .checkbox_label
-        filter: brightness(2)
+    &._selected
+      &[data-selected="true"]
+        .checkbox_label
+          color: #FFFFFF
   &_label
     transition: filter 200ms
     @apply font-primary-med
     font-size: 13px
     color: #a0a5b8
+
+.rarity
+  &_label
+    color: rgba(var(--rarity-color), 1)
