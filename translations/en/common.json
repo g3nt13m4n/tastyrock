@@ -1,47 +1,60 @@
 {
-  "nav": {
-    "store": "Store",
-    "sell": "Sell",
-    "exchange": "Exchange",
-    "auction": "Auction",
-    "random": "Random Box",
-    "about": "About",
-    "faq": "FAQ",
-    "rules": "Rules",
-    "support": "Support",
-    "wiki": "Wiki",
-    "blog": "Blog",
-    "profile": "Profile",
-    "logout": "Logout"
-  },
-  "modals": {
-    "visual_settings": "Visual settings",
-    "item_status": "Item status",
-    "withdrawal": "Withdrawal",
-    "trade_bots": "Trade bots"
-  },
-  "product": {
-    "delivery": {
-      "instant": "Get items with this tag instantly on Steam",
-      "fast": "This seller usually delivers items within this time"
-    },
-    "discount": "The price of this item is lower than usual"
-  },
-  "units": {
-    "minute": {
-      "shortest": "{value}m"
-    }
-  },
-  "labels": {
-    "search": {
-      "placeholder": "Fast search"
-    }
-  },
-  "filters": {
-    "title": "Filters",
-    "price": "Price",
-    "priceFrom": "From",
-    "priceTo": "To",
-    "withDiscount": "Cheaper than Steam"
-  }
+	"nav": {
+		"store": "Store",
+		"sell": "Sell",
+		"exchange": "Exchange",
+		"auction": "Auction",
+		"random": "Random Box",
+		"about": "About",
+		"faq": "FAQ",
+		"rules": "Rules",
+		"support": "Support",
+		"wiki": "Wiki",
+		"blog": "Blog",
+		"profile": "Profile",
+		"logout": "Logout"
+	},
+	"modals": {
+		"visual_settings": "Visual settings",
+		"item_status": "Item status",
+		"withdrawal": "Withdrawal",
+		"trade_bots": "Trade bots"
+	},
+	"product": {
+		"delivery": {
+			"instant": "Get items with this tag instantly on Steam",
+			"fast": "This seller usually delivers items within this time"
+		},
+		"discount": "The price of this item is lower than usual"
+	},
+	"units": {
+		"minute": {
+			"shortest": "{value}m"
+		}
+	},
+	"labels": {
+		"search": {
+			"placeholder": "Fast search"
+		}
+	},
+	"filters": {
+		"title": "Filters",
+		"price": {
+			"title": "Price",
+			"priceFrom": "From",
+			"priceTo": "To"
+		},
+		"withDiscount": "Cheaper than Steam",
+		"quality": {
+			"title": "Exterior",
+			"fn": "Factory New",
+			"mw": "Minimal Wear",
+			"ft": "Field-Tested",
+			"ww": "Well-Worn",
+			"bs": "Battle-Scarred"
+		},
+		"float": {
+			"title": "Float"
+		}
+	}
 }
