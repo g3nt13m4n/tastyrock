@@ -53,6 +53,15 @@
 			"ww": "Well-Worn",
 			"bs": "Battle-Scarred"
 		},
+		"rarity": {
+			"title": "Rarity",
+			"common": "Consumer Grade",
+			"uncommon": "Industrial Grade",
+			"rare": "Mil-Spec Grade",
+			"mythical": "Restricted",
+			"legendary": "Classified",
+			"ancient": "Covert"
+		},
 		"float": {
 			"title": "Float"
 		}
