@@ -23,13 +23,13 @@ interface CheckboxProps extends VariantProps<typeof checkboxVariants> {
 	children?: ReactNode
 	label: string
 	value?: string
-	isSelected: boolean
+	isSelected?: boolean
 	isRequired?: boolean
 	isDisabled?: boolean
 	isReadOnly?: boolean
 	isInvalid?: boolean
 	classNames?: ClassnamesConfig<ClassnamesKeys>
-	onChange: (isSelected: boolean) => void
+	onChange?: (isSelected: boolean) => void
 }
 
 export const Checkbox: FC<CheckboxProps> = props => {
