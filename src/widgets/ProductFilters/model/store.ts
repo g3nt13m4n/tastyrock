@@ -3,10 +3,12 @@
 import { create } from 'zustand'
 import { devtools, persist } from 'zustand/middleware'
 
+import { QualityType } from '@/shared/types/product'
+
 import { IActions, IState } from './types'
 
 export const initialState: IState = {
-	price: [0, 10000],
+	price: ['', ''],
 	withDiscount: false,
 	quality: [],
 	rarity: [],
@@ -20,6 +22,7 @@ export const initialState: IState = {
 	phase: [],
 	capsule: []
 }
+
 export const useFilterStore = create<IState & IActions>()(
 	devtools(
 		set => ({
@@ -29,7 +32,16 @@ export const useFilterStore = create<IState & IActions>()(
 			setQuality: quality => set({ quality }, undefined, 'SET_QUALITY'),
 			setRarity: rarity => set({ rarity }, undefined, 'SET_RARITY'),
 			setType: type => set({ type }, undefined, 'SET_TYPE'),
-			setFloat: float => set({ float }, undefined, 'SET_FLOAT'),
+			setFloat: float =>
+				set(
+					state => {
+						return {
+							float: [float[0] >= 0 && float[0] <= 1 ? float[0] : 0, float[1] >= 0 && float[1] <= 1 ? float[1] : 1]
+						}
+					},
+					undefined,
+					'SET_FLOAT'
+				),
 			setIsStatTrak: isStatTrak => set({ isStatTrak }, undefined, 'SET_IS_STAT_TRAK'),
 			setIsSouvenir: isSouvenir => set({ isSouvenir }, undefined, 'SET_IS_SOUVENIR'),
 			setHasStickers: hasStickers => set({ hasStickers }, undefined, 'SET_HAS_STICKERS'),
