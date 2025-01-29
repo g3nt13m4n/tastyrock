@@ -62,6 +62,9 @@
 			"legendary": "Classified",
 			"ancient": "Covert"
 		},
+		"phase": {
+			"title": "Phase"
+		},
 		"float": {
 			"title": "Float"
 		}
