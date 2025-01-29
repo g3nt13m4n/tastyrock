@@ -1,24 +1,21 @@
-import { FC, ReactNode } from 'react'
+import { FC } from 'react'
 
-import { Input } from '@/shared/ui/Input/Input'
+import { Input, InputProps } from '@/shared/ui/Input/Input'
 
 import cls from './ProductFilters.module.sass'
 
-interface FilterPriceProps {
-	className?: string
-	value: string
-	onChange: (value: string) => void
-	label?: ReactNode
-}
+interface FilterPriceProps extends InputProps {}
 
-export const FilterInput: FC<FilterPriceProps> = ({ label, value, onChange }) => {
+export const FilterInput: FC<FilterPriceProps> = ({ type, label, value, onChange, ...props }) => {
 	return (
 		<Input
+			type={type}
 			theme='theme-1'
 			label={label}
 			outline
 			value={value}
 			onChange={onChange}
+			{...props}
 			classNames={{
 				base: cls.input_base,
 				inputWrapper: cls.input_wrapper,
