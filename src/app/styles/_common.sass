@@ -3,6 +3,15 @@ body
   background: #1C1A24
   color: #FFFFFF
 
+input
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button
+    -webkit-appearance: none
+    margin: 0
+
+input[type=number]
+    -moz-appearance: textfield
+
 .rarity
   &_common
     --rarity-color: 176, 175, 178
