@@ -5,6 +5,7 @@ import { FilterPrice } from '../ui/FilterPrice'
 import { IFilterConfig, IRarityConfig } from './types'
 import { FilterQuality } from '../ui/FilterQuality'
 import { FilterRarity } from '../ui/FilterRarity'
+import { FilterPhase } from '../ui/FilterPhase'
 
 export const filtersConfig: IFilterConfig[] = [
 	{
@@ -26,6 +27,11 @@ export const filtersConfig: IFilterConfig[] = [
 		key: 'float',
 		titleKey: 'filters.float.title',
 		component: <FilterFloat />
+	},
+	{
+		key: 'phase',
+		titleKey: 'filters.phase.title',
+		component: <FilterPhase />
 	}
 ]
 
@@ -56,3 +62,5 @@ export const rarityConfig: IRarityConfig[] = [
 		value: 'Covert'
 	}
 ]
+
+export const phaseConfig: string[] = ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'Emerald', 'Sapphire', 'Ruby', 'Back Pearl']
