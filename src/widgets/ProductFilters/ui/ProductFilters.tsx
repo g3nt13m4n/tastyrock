@@ -1,3 +1,4 @@
+import { filtersConfig } from '../model/config'
 import { Accordion, AccordionItem } from '@nextui-org/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
@@ -5,8 +6,8 @@ import { FC } from 'react'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 
-import cls from './ProductFilters.module.sass'
 import { FilterPrice } from './FilterPrice'
+import cls from './ProductFilters.module.sass'
 
 interface ProductFiltersProps {
 	className?: string
@@ -32,14 +33,16 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 					content: cls.acrd_content
 				}}
 			>
-				<AccordionItem
-					indicator={<IconTriangleDown />}
-					key='price'
-					aria-label={t('filters.price')}
-					title={t('filters.price')}
-				>
-					<FilterPrice />
-				</AccordionItem>
+				{filtersConfig.map(item => (
+					<AccordionItem
+						indicator={<IconTriangleDown />}
+						key={item.key}
+						aria-label={t(item.titleKey)}
+						title={t(item.titleKey)}
+					>
+						{item.component}
+					</AccordionItem>
+				))}
 			</Accordion>
 		</div>
 	)
