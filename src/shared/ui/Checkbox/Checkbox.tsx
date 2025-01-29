@@ -22,6 +22,7 @@ type ClassnamesKeys = 'base' | 'label' | 'wrapper' | 'icon'
 interface CheckboxProps extends VariantProps<typeof checkboxVariants> {
 	children?: ReactNode
 	label: string
+	value?: string
 	isSelected: boolean
 	isRequired?: boolean
 	isDisabled?: boolean
@@ -32,17 +33,18 @@ interface CheckboxProps extends VariantProps<typeof checkboxVariants> {
 }
 
 export const Checkbox: FC<CheckboxProps> = props => {
-	const { children, label, isSelected, onChange, classNames } = props
+	const { children, label, value, isSelected, onChange, classNames } = props
 	return (
 		<NCheckbox
 			aria-label={label}
 			isSelected={isSelected}
 			onValueChange={onChange}
+			value={value}
 			classNames={{
-				base: [cls.base, classNames?.base, checkboxVariants(props), 'BASE'],
-				label: [cls.label, classNames?.label, 'LABEL'],
-				wrapper: [cls.wrapper, classNames?.wrapper, 'WRAPPER'],
-				icon: [cls.icon, classNames?.icon, 'ICON']
+				base: [cls.base, classNames?.base, checkboxVariants(props)],
+				label: [cls.label, classNames?.label],
+				wrapper: [cls.wrapper, classNames?.wrapper],
+				icon: [cls.icon, classNames?.icon]
 			}}
 		>
 			{children}
