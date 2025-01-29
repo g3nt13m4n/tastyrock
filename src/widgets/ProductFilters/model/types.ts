@@ -10,7 +10,7 @@ export interface IState {
 	withDiscount: boolean
 	quality: QualityType[]
 	rarity: FilterRarityType[]
-	type: number[]
+	type: string[]
 	float: [number, number]
 	isStatTrak: boolean
 	isSouvenir: boolean
@@ -26,7 +26,7 @@ export interface IActions {
 	setWithDiscount: (withDiscount: boolean) => void
 	setQuality: (quality: QualityType[]) => void
 	setRarity: (rarity: FilterRarityType[]) => void
-	setType: (type: number[]) => void
+	setType: (type: string[]) => void
 	setFloat: (float: [number, number]) => void
 	setIsStatTrak: (isStatTrak: boolean) => void
 	setIsSouvenir: (isSouvenir: boolean) => void
@@ -43,11 +43,12 @@ export interface IFilterConfig {
 	component: ReactNode
 }
 
-export type IFilterQuality<K extends string> = {
-	[key in K]?: QualityType
-}
-
 export interface IRarityConfig {
 	key: RarityValue
 	value: FilterRarityType
+}
+
+export interface ITypeConfig {
+	key: string
+	value: string
 }
