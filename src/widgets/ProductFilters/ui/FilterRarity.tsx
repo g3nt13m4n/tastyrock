@@ -1,5 +1,4 @@
 import { useFilterStore } from '../model/store'
-import clsx from 'clsx'
 import { FC } from 'react'
 
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
