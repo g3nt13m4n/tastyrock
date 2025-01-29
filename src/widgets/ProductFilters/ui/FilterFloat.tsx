@@ -1,11 +1,9 @@
 import { useFilterStore } from '../model/store'
 import { FC } from 'react'
 
-import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 import { Slider } from '@/shared/ui/Slider/Slider'
 
 import { FilterInput } from './FilterInput'
-import cls from './ProductFilters.module.sass'
 
 interface FilterFloatProps {
 	className?: string

@@ -1,11 +1,11 @@
-import { QualityType } from '@/shared/types/product'
 import { FilterFloat } from '../ui/FilterFloat'
 import { FilterPrice } from '../ui/FilterPrice'
 
-import { IFilterConfig, IRarityConfig } from './types'
+import { IFilterConfig } from './types'
 import { FilterQuality } from '../ui/FilterQuality'
 import { FilterRarity } from '../ui/FilterRarity'
 import { FilterPhase } from '../ui/FilterPhase'
+import { FilterType } from '../ui/FilterType'
 
 export const filtersConfig: IFilterConfig[] = [
 	{
@@ -32,35 +32,10 @@ export const filtersConfig: IFilterConfig[] = [
 		key: 'phase',
 		titleKey: 'filters.phase.title',
 		component: <FilterPhase />
-	}
+	},
+	{
+		key: 'type',
+		titleKey: 'filters.type.title',
+		component: <FilterType />
+	},
 ]
-
-export const qualityConfig: QualityType[] = ['fn', 'mw', 'ft', 'ww', 'bs']
-export const rarityConfig: IRarityConfig[] = [
-	{
-		key: 'common',
-		value: 'Consumer Grade'
-	},
-	{
-		key: 'uncommon',
-		value: 'Industrial Grade'
-	},
-	{
-		key: 'rare',
-		value: 'Mil-Spec Grade'
-	},
-	{
-		key: 'mythical',
-		value: 'Restricted'
-	},
-	{
-		key: 'legendary',
-		value: 'Classified'
-	},
-	{
-		key: 'ancient',
-		value: 'Covert'
-	}
-]
-
-export const phaseConfig: string[] = ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'Emerald', 'Sapphire', 'Ruby', 'Back Pearl']

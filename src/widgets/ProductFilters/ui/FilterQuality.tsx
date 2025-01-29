@@ -5,9 +5,9 @@ import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
 import { CheckboxGroup } from '@nextui-org/react'
-import { qualityConfig } from '../model/config'
 import { QualityType } from '@/shared/types/product'
 import { useTranslations } from 'next-intl'
+import { qualityConfig } from '../model/data'
 
 interface FilterQualityProps {
 	className?: string

@@ -5,9 +5,9 @@ import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
 import { CheckboxGroup } from '@nextui-org/react'
-import { rarityConfig } from '../model/config'
 import { useTranslations } from 'next-intl'
 import { FilterRarityType } from '../model/types'
+import { rarityConfig } from '../model/data'
 
 interface FilterRarityProps {
 	className?: string
