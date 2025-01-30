@@ -44,7 +44,7 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 				<Checkbox
 					isSelected={withDiscount}
 					label={t('filters.withDiscount')}
-					onChange={setWithDiscount}
+					onValueChange={setWithDiscount}
 					classNames={{
 						base: [cls.checkbox_base, cls._selected],
 						label: [cls.checkbox_label]

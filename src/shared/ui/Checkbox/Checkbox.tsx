@@ -1,4 +1,4 @@
-import { Checkbox as NCheckbox } from '@nextui-org/react'
+import { Checkbox as NCheckbox, CheckboxProps as NCheckboxProps } from '@nextui-org/react'
 import { FC, ReactNode } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
@@ -19,26 +19,21 @@ export const checkboxVariants = tv({
 
 type ClassnamesKeys = 'base' | 'label' | 'wrapper' | 'icon'
 
-interface CheckboxProps extends VariantProps<typeof checkboxVariants> {
+interface CheckboxProps extends VariantProps<typeof checkboxVariants>, Omit<NCheckboxProps, 'onChange'> {
 	children?: ReactNode
 	label: string
-	value?: string
 	isSelected?: boolean
-	isRequired?: boolean
-	isDisabled?: boolean
-	isReadOnly?: boolean
-	isInvalid?: boolean
 	classNames?: ClassnamesConfig<ClassnamesKeys>
-	onChange?: (isSelected: boolean) => void
 }
 
 export const Checkbox: FC<CheckboxProps> = props => {
-	const { children, label, value, isSelected, onChange, classNames } = props
+	const { children, label, value, isSelected, onValueChange, classNames } = props
 	return (
 		<NCheckbox
+			{...props}
 			aria-label={label}
 			isSelected={isSelected}
-			onValueChange={onChange}
+			onValueChange={onValueChange}
 			value={value}
 			classNames={{
 				base: [cls.base, classNames?.base, checkboxVariants(props)],
