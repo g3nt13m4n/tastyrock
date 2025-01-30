@@ -85,7 +85,8 @@
 			"pins": "Pins",
 			"agents": "Agents",
 			"patches": "Patches",
-			"zues": "Zues"
+			"zues": "Zues",
+			"other": "Other"
 		},
 		"float": {
 			"title": "Float"

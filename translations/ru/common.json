@@ -85,7 +85,8 @@
 			"pins": "Значки",
 			"agents": "Агенты",
 			"patches": "Патчи",
-			"zues": "Zues"
+			"zues": "Zues",
+			"others": "Другое"
 		},
 		"float": {
 			"title": "Float"
