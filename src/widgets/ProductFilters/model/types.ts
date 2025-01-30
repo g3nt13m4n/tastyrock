@@ -3,7 +3,10 @@ import { ReactNode } from 'react'
 import { QualityType, RarityType, RarityValue } from '@/shared/types/product'
 
 type Price = [number | string, number | string]
-export type FilterRarityType = Exclude<RarityType, 'Base Grade' | 'High Grade' | 'Remarkable' | 'Exotic' | 'Extraordinary'>
+export type FilterRarityType = Exclude<
+	RarityType,
+	'Base Grade' | 'High Grade' | 'Remarkable' | 'Exotic' | 'Extraordinary'
+>
 
 export interface IState {
 	price: Price
@@ -51,4 +54,5 @@ export interface IRarityConfig {
 export interface ITypeConfig {
 	key: string
 	value: string
+	isMultiple?: boolean
 }

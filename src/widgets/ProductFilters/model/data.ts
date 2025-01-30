@@ -1,5 +1,6 @@
-import { QualityType } from "@/shared/types/product"
-import { IRarityConfig, ITypeConfig } from "./types"
+import { QualityType } from '@/shared/types/product'
+
+import { IRarityConfig, ITypeConfig } from './types'
 
 export const qualityConfig: QualityType[] = ['fn', 'mw', 'ft', 'ww', 'bs']
 export const rarityConfig: IRarityConfig[] = [
@@ -29,7 +30,16 @@ export const rarityConfig: IRarityConfig[] = [
 	}
 ]
 
-export const phaseConfig: string[] = ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'Emerald', 'Sapphire', 'Ruby', 'Back Pearl']
+export const phaseConfig: string[] = [
+	'Phase 1',
+	'Phase 2',
+	'Phase 3',
+	'Phase 4',
+	'Emerald',
+	'Sapphire',
+	'Ruby',
+	'Back Pearl'
+]
 
 export const typesConfig: ITypeConfig[] = [
 	{
@@ -73,36 +83,9 @@ export const typesConfig: ITypeConfig[] = [
 		value: '21'
 	},
 	{
-		key: 'stickers',
-		value: '10'
-	},
-	{
-		key: 'cases',
-		value: '12'
-	},
-	{
-		key: 'graffiti',
-		value: '14'
-	},
-	{
-		key: 'music_kits',
-		value: '11'
-	},
-	{
-		key: 'pins',
-		value: '9'
-	},
-	{
-		key: 'agents',
-		value: '18'
-	},
-	{
-		key: 'patches',
-		value: '19'
-	},
-	{
-		key: 'zues',
-		value: '20'
-	},
+		key: 'other',
+		value: '10,12,14,11,9,18,19,20',
+		isMultiple: true
+	}
 ]
 // TODO: add subtypes

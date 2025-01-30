@@ -3,8 +3,6 @@
 import { create } from 'zustand'
 import { devtools, persist } from 'zustand/middleware'
 
-import { QualityType } from '@/shared/types/product'
-
 import { IActions, IState } from './types'
 
 export const initialState: IState = {
