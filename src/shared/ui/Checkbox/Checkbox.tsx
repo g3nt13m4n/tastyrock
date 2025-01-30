@@ -9,6 +9,7 @@ import cls from './Checkbox.module.sass'
 export const checkboxVariants = tv({
 	variants: {
 		theme: {
+			['empty']: cls.theme_empty,
 			['theme-1']: cls.theme_1
 		}
 	},

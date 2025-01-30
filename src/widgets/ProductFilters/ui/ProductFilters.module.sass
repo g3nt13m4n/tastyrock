@@ -67,6 +67,15 @@
       &[data-selected="true"]
         .checkbox_label
           color: #FFFFFF
+    &.checkbox_badge
+      border-radius: 4px
+      padding: 4px 6px
+      transition: 0.2s background-color
+      background-color: #3E3C46
+      &[data-selected="true"]
+        @apply bg-primary
+        .checkbox_label
+          color: #FFFFFF
   &_label
     transition: filter 200ms
     @apply font-primary-med

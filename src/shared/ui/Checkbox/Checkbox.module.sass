@@ -2,6 +2,9 @@
   margin: 0
   padding: 0
   &.theme
+    &_empty
+      .wrapper
+        display: none
     &_1
       &[data-selected="true"]
         .wrapper
@@ -36,6 +39,9 @@
 @media ( min-width: 1200px )
   .base
     &.theme
+      &_badge
+        .wrapper
+          display: none
       &_1
         &[data-hover="true"]
           .wrapper
