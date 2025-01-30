@@ -86,7 +86,7 @@
 			"agents": "Агенты",
 			"patches": "Патчи",
 			"zues": "Zues",
-			"others": "Другое"
+			"other": "Другое"
 		},
 		"float": {
 			"title": "Float"
