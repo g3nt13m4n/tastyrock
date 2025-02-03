@@ -35,11 +35,11 @@ export const useFilterStore = create<IState & IActions>()(
 					state => {
 						const updatedSubtypes = { ...state.subtypes }
 						Object.keys(updatedSubtypes).forEach(type => {
-							if (!type.includes(type)) {
+							if (!types.includes(type)) {
 								delete updatedSubtypes[type]
 							}
 						})
-
+						console.log("SUBTYPES: ", state.subtypes);
 						return { types: types, subtypes: updatedSubtypes }
 					},
 					undefined,
