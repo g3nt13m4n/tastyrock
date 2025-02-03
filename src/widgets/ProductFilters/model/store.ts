@@ -10,7 +10,8 @@ export const initialState: IState = {
 	withDiscount: false,
 	quality: [],
 	rarity: [],
-	type: [],
+	types: [],
+	subtypes: {},
 	float: [0, 1],
 	isStatTrak: false,
 	isSouvenir: false,
@@ -29,7 +30,32 @@ export const useFilterStore = create<IState & IActions>()(
 			setWithDiscount: withDiscount => set({ withDiscount }, undefined, 'SET_WITH_DISCOUNT'),
 			setQuality: quality => set({ quality }, undefined, 'SET_QUALITY'),
 			setRarity: rarity => set({ rarity }, undefined, 'SET_RARITY'),
-			setType: type => set({ type }, undefined, 'SET_TYPE'),
+			setTypes: types =>
+				set(
+					state => {
+						const updatedSubtypes = { ...state.subtypes }
+						Object.keys(updatedSubtypes).forEach(type => {
+							if (!type.includes(type)) {
+								delete updatedSubtypes[type]
+							}
+						})
+
+						return { types: types, subtypes: updatedSubtypes }
+					},
+					undefined,
+					'SET_TYPE'
+				),
+			setSubtypes: (type, subtypes) =>
+				set(
+					state => ({
+						subtypes: {
+							...state.subtypes,
+							[type]: subtypes.length > 0 ? subtypes : []
+						}
+					}),
+					undefined,
+					'SET_SUBTYPES'
+				),
 			setFloat: float =>
 				set(
 					state => {

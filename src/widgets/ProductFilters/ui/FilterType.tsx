@@ -14,13 +14,15 @@ interface FilterTypeProps {
 
 export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 	const t = useTranslations()
-	const type = useFilterStore(state => state.type)
-	const setType = useFilterStore(state => state.setType)
+	const types = useFilterStore(state => state.types)
+	const setTypes = useFilterStore(state => state.setTypes)
+	const subtypes = useFilterStore(state => state.subtypes)
+	const setSubtypes = useFilterStore(state => state.setSubtypes)
 
 	return (
 		<CheckboxGroup
-			value={type}
-			onChange={value => setType(value)}
+			value={types}
+			onChange={setTypes}
 		>
 			{typesConfig.map(item => {
 				return (
@@ -34,6 +36,27 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 						}}
 					>
 						{t('filters.type.' + item.key)}
+						{item.subtype && (
+							<CheckboxGroup
+								value={subtypes[item.value] || []}
+								onChange={subtypes => setSubtypes(item.value, subtypes)}
+							>
+								{item.subtype.map(subtype => (
+									<Checkbox
+										key={subtype}
+										value={subtype}
+										theme='empty'
+										label={subtype}
+										classNames={{
+											base: [cls.checkbox_base, cls.checkbox_badge],
+											label: [cls.checkbox_label]
+										}}
+									>
+										{subtype}
+									</Checkbox>
+								))}
+							</CheckboxGroup>
+						)}
 					</Checkbox>
 				)
 			})}

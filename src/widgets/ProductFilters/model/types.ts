@@ -8,12 +8,15 @@ export type FilterRarityType = Exclude<
 	'Base Grade' | 'High Grade' | 'Remarkable' | 'Exotic' | 'Extraordinary'
 >
 
+type Subtype = Record<string, string[]>
+
 export interface IState {
 	price: Price
 	withDiscount: boolean
 	quality: QualityType[]
 	rarity: FilterRarityType[]
-	type: string[]
+	types: string[]
+	subtypes: Subtype
 	float: [number, number]
 	isStatTrak: boolean
 	isSouvenir: boolean
@@ -29,7 +32,8 @@ export interface IActions {
 	setWithDiscount: (withDiscount: boolean) => void
 	setQuality: (quality: QualityType[]) => void
 	setRarity: (rarity: FilterRarityType[]) => void
-	setType: (type: string[]) => void
+	setTypes: (types: string[]) => void
+	setSubtypes: (type: string, subtypes: string[]) => void
 	setFloat: (float: [number, number]) => void
 	setIsStatTrak: (isStatTrak: boolean) => void
 	setIsSouvenir: (isSouvenir: boolean) => void
@@ -54,5 +58,6 @@ export interface IRarityConfig {
 export interface ITypeConfig {
 	key: string
 	value: string
-	isMultiple?: boolean
+	subtype?: string[]
+	by?: 'title' | 'type'
 }
