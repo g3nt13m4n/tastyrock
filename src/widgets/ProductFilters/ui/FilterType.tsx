@@ -2,7 +2,7 @@ import { typesConfig } from '../model/data'
 import { useFilterStore } from '../model/store'
 import { CheckboxGroup } from '@nextui-org/react'
 import { useTranslations } from 'next-intl'
-import { FC } from 'react'
+import { FC, Fragment } from 'react'
 
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
@@ -26,20 +26,26 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 		>
 			{typesConfig.map(item => {
 				return (
-					<Checkbox
+					<Fragment
 						key={item.key}
-						value={item.value}
-						label={t('filters.type.' + item.key)}
-						classNames={{
-							base: [cls.checkbox_base, cls._selected],
-							label: [cls.checkbox_label]
-						}}
 					>
-						{t('filters.type.' + item.key)}
-						{item.subtype && (
+						<Checkbox
+							value={item.value}
+							label={t('filters.type.' + item.key)}
+							classNames={{
+								base: [cls.checkbox_base, cls._selected],
+								label: [cls.checkbox_label]
+							}}
+						>
+							{t('filters.type.' + item.key)}
+						</Checkbox>
+						{item.subtype && types.includes(item.value) && (
 							<CheckboxGroup
 								value={subtypes[item.value] || []}
-								onChange={subtypes => setSubtypes(item.value, subtypes)}
+								onChange={subtypes => setSubtypes(item.value, subtypes, item.parameter)}
+								classNames={{
+									wrapper: 'flex items-center flex-wrap flex-row gap-1'
+								}}
 							>
 								{item.subtype.map(subtype => (
 									<Checkbox
@@ -57,7 +63,7 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 								))}
 							</CheckboxGroup>
 						)}
-					</Checkbox>
+					</Fragment>
 				)
 			})}
 		</CheckboxGroup>

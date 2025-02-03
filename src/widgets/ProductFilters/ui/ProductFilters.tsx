@@ -30,11 +30,13 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 					base: cls.box,
 					trigger: cls.acrd_trigger,
 					indicator: cls.acrd_indicator,
-					content: cls.acrd_content
 				}}
 			>
 				{filtersConfig.map(item => (
 					<AccordionItem
+						classNames={{
+							content: [cls.acrd_content, item?.isOverflow && [cls.acrd_content_overflow, 'scrollbar-2']],
+						}}
 						indicator={<IconTriangleDown />}
 						key={item.key}
 						aria-label={t(item.titleKey)}
