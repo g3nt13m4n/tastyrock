@@ -36,6 +36,7 @@ export const filtersConfig: IFilterConfig[] = [
 	{
 		key: 'type',
 		titleKey: 'filters.type.title',
-		component: <FilterType />
+		component: <FilterType />,
+		isOverflow: true
 	},
 ]
