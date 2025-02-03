@@ -9,6 +9,7 @@ export type FilterRarityType = Exclude<
 >
 
 type Subtype = Record<string, string[]>
+type SubtypeParameter = 'title' | 'type'
 
 export interface IState {
 	price: Price
@@ -33,7 +34,7 @@ export interface IActions {
 	setQuality: (quality: QualityType[]) => void
 	setRarity: (rarity: FilterRarityType[]) => void
 	setTypes: (types: string[]) => void
-	setSubtypes: (type: string, subtypes: string[]) => void
+	setSubtypes: (type: string, subtypes: string[], parameter?: SubtypeParameter) => void
 	setFloat: (float: [number, number]) => void
 	setIsStatTrak: (isStatTrak: boolean) => void
 	setIsSouvenir: (isSouvenir: boolean) => void
@@ -48,6 +49,7 @@ export interface IFilterConfig {
 	key: string
 	titleKey: string
 	component: ReactNode
+	isOverflow?: boolean
 }
 
 export interface IRarityConfig {
@@ -59,5 +61,5 @@ export interface ITypeConfig {
 	key: string
 	value: string
 	subtype?: string[]
-	by?: 'title' | 'type'
+	parameter?: SubtypeParameter
 }
