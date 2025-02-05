@@ -4,7 +4,6 @@ import { NextUIProvider } from '@nextui-org/react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import React from 'react'
-import { HydrationProvider } from 'react-hydration-provider'
 
 import AppQueryClientProvider from '@/shared/config/api/queryClient'
 

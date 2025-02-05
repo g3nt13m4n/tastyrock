@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { FC, ReactNode } from 'react'
+import { FC } from 'react'
 
 import IconPlus from '@/shared/assets/icons/icon-plus.svg'
 import Button from '@/shared/ui/Button/Button'
