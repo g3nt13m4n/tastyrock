@@ -1,10 +1,9 @@
-import { useFilterStore } from '../model/store'
-import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
+import { useFilterStore } from '@/entities/Filters/model/store'
+
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
-import { Slider } from '@/shared/ui/Slider/Slider'
 
 import { FilterInput } from './FilterInput'
 import cls from './ProductFilters.module.sass'

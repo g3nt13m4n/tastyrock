@@ -1,6 +1,6 @@
-import { QualityType } from '@/shared/types/product'
+import { IRarityConfig, ITypeConfig } from '@/entities/Filters/model/types'
 
-import { IRarityConfig, ITypeConfig } from './types'
+import { QualityType } from '@/shared/types/product'
 
 export const qualityConfig: QualityType[] = ['fn', 'mw', 'ft', 'ww', 'bs']
 export const rarityConfig: IRarityConfig[] = [

@@ -1,5 +1,6 @@
-import { useFilterStore } from '../model/store'
 import { FC } from 'react'
+
+import { useFilterStore } from '@/entities/Filters/model/store'
 
 import { Slider } from '@/shared/ui/Slider/Slider'
 

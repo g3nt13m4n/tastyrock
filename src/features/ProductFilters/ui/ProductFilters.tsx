@@ -6,7 +6,6 @@ import { FC } from 'react'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 
-import { FilterPrice } from './FilterPrice'
 import cls from './ProductFilters.module.sass'
 
 interface ProductFiltersProps {
@@ -29,13 +28,13 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 					title: cls.title,
 					base: cls.box,
 					trigger: cls.acrd_trigger,
-					indicator: cls.acrd_indicator,
+					indicator: cls.acrd_indicator
 				}}
 			>
 				{filtersConfig.map(item => (
 					<AccordionItem
 						classNames={{
-							content: [cls.acrd_content, item?.isOverflow && [cls.acrd_content_overflow, 'scrollbar-2']],
+							content: [cls.acrd_content, item?.isOverflow && [cls.acrd_content_overflow, 'scrollbar-2']]
 						}}
 						indicator={<IconTriangleDown />}
 						key={item.key}

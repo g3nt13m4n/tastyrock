@@ -1,7 +1,7 @@
 'use client'
 
 import { create } from 'zustand'
-import { devtools, persist } from 'zustand/middleware'
+import { devtools } from 'zustand/middleware'
 
 import { IActions, IState } from './types'
 
@@ -39,7 +39,7 @@ export const useFilterStore = create<IState & IActions>()(
 								delete updatedSubtypes[type]
 							}
 						})
-						console.log("SUBTYPES: ", state.subtypes);
+						console.log('SUBTYPES: ', state.subtypes)
 						return { types: types, subtypes: updatedSubtypes }
 					},
 					undefined,

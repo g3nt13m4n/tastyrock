@@ -1,27 +1,31 @@
-import { useFilterStore } from '../model/store'
+import { qualityConfig } from '../model/data'
+import { CheckboxGroup } from '@nextui-org/react'
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
+import { useFilterStore } from '@/entities/Filters/model/store'
+
+import { QualityType } from '@/shared/types/product'
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
-import { CheckboxGroup } from '@nextui-org/react'
-import { QualityType } from '@/shared/types/product'
-import { useTranslations } from 'next-intl'
-import { qualityConfig } from '../model/data'
 
 interface FilterQualityProps {
 	className?: string
 }
 
 export const FilterQuality: FC<FilterQualityProps> = ({ className }) => {
-
 	const t = useTranslations()
 
 	const quality = useFilterStore(state => state.quality)
 	const setQuality = useFilterStore(state => state.setQuality)
 
-	return <CheckboxGroup value={quality as string[]} onChange={(value: string[]) => setQuality(value as QualityType[])}>
-		{qualityConfig.map(item => (
+	return (
+		<CheckboxGroup
+			value={quality as string[]}
+			onChange={(value: string[]) => setQuality(value as QualityType[])}
+		>
+			{qualityConfig.map(item => (
 				<Checkbox
 					key={item}
 					value={item}
@@ -33,6 +37,7 @@ export const FilterQuality: FC<FilterQualityProps> = ({ className }) => {
 				>
 					{t('filters.quality.' + item)}
 				</Checkbox>
-		))}
-	</CheckboxGroup>
+			))}
+		</CheckboxGroup>
+	)
 }

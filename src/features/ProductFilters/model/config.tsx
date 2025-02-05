@@ -1,11 +1,11 @@
 import { FilterFloat } from '../ui/FilterFloat'
+import { FilterPhase } from '../ui/FilterPhase'
 import { FilterPrice } from '../ui/FilterPrice'
-
-import { IFilterConfig } from './types'
 import { FilterQuality } from '../ui/FilterQuality'
 import { FilterRarity } from '../ui/FilterRarity'
-import { FilterPhase } from '../ui/FilterPhase'
 import { FilterType } from '../ui/FilterType'
+
+import { IFilterConfig } from '@/entities/Filters/model/types'
 
 export const filtersConfig: IFilterConfig[] = [
 	{
@@ -38,5 +38,5 @@ export const filtersConfig: IFilterConfig[] = [
 		titleKey: 'filters.type.title',
 		component: <FilterType />,
 		isOverflow: true
-	},
+	}
 ]

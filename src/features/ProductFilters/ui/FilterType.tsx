@@ -1,8 +1,9 @@
 import { typesConfig } from '../model/data'
-import { useFilterStore } from '../model/store'
 import { CheckboxGroup } from '@nextui-org/react'
 import { useTranslations } from 'next-intl'
 import { FC, Fragment } from 'react'
+
+import { useFilterStore } from '@/entities/Filters/model/store'
 
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
@@ -26,9 +27,7 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 		>
 			{typesConfig.map(item => {
 				return (
-					<Fragment
-						key={item.key}
-					>
+					<Fragment key={item.key}>
 						<Checkbox
 							value={item.value}
 							label={t('filters.type.' + item.key)}

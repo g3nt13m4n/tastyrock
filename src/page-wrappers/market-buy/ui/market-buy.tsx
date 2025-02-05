@@ -7,7 +7,8 @@ import { FC, useCallback } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
 import { MarketBuyList } from '@/widgets/MarketBuyList/ui/MarketBuyList'
-import { ProductFilters } from '@/widgets/ProductFilters/ui/ProductFilters'
+
+import { ProductFilters } from '@/features/ProductFilters/ui/ProductFilters'
 
 import cls from './Market.module.sass'
 
