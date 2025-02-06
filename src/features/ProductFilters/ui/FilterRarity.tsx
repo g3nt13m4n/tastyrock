@@ -9,6 +9,7 @@ import { FilterRarityType } from '@/entities/Filters/model/types'
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterRarityProps {
 	className?: string
@@ -19,11 +20,12 @@ export const FilterRarity: FC<FilterRarityProps> = ({ className }) => {
 
 	const raritry = useFilterStore(state => state.rarity)
 	const setRarity = useFilterStore(state => state.setRarity)
+	const [state, handleChange] = useDebounceStore<FilterRarityType[]>(raritry, setRarity)
 
 	return (
 		<CheckboxGroup
-			value={raritry as string[]}
-			onChange={(value: string[]) => setRarity(value as FilterRarityType[])}
+			value={state as string[]}
+			onChange={(value: string[]) => handleChange(value as FilterRarityType[])}
 		>
 			{rarityConfig.map(item => (
 				<Checkbox

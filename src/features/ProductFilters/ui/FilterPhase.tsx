@@ -1,6 +1,5 @@
 import { phaseConfig } from '../model/data'
 import { CheckboxGroup } from '@nextui-org/react'
-import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 import { useFilterStore } from '@/entities/Filters/model/store'
@@ -9,21 +8,23 @@ import { QualityType } from '@/shared/types/product'
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterPhaseProps {
 	className?: string
 }
 
 export const FilterPhase: FC<FilterPhaseProps> = ({ className }) => {
-	const t = useTranslations()
 
 	const phase = useFilterStore(state => state.phase)
 	const setPhase = useFilterStore(state => state.setPhase)
+	const [state, handleChange] = useDebounceStore<string[]>(phase, setPhase)
+
 
 	return (
 		<CheckboxGroup
-			value={phase as string[]}
-			onChange={(value: string[]) => setPhase(value as QualityType[])}
+			value={state}
+			onChange={(value: string[]) => handleChange(value as QualityType[])}
 		>
 			{phaseConfig.map(item => (
 				<Checkbox

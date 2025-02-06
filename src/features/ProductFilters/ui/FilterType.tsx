@@ -8,6 +8,7 @@ import { useFilterStore } from '@/entities/Filters/model/store'
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterTypeProps {
 	className?: string
@@ -17,13 +18,14 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 	const t = useTranslations()
 	const types = useFilterStore(state => state.types)
 	const setTypes = useFilterStore(state => state.setTypes)
+	const [typesState, setTypesState] = useDebounceStore(types, setTypes)
 	const subtypes = useFilterStore(state => state.subtypes)
 	const setSubtypes = useFilterStore(state => state.setSubtypes)
 
 	return (
 		<CheckboxGroup
-			value={types}
-			onChange={setTypes}
+			value={typesState}
+			onChange={setTypesState}
 		>
 			{typesConfig.map(item => {
 				return (
@@ -38,10 +40,10 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 						>
 							{t('filters.type.' + item.key)}
 						</Checkbox>
-						{item.subtype && types.includes(item.value) && (
+						{item.subtype && typesState.includes(item.value) && (
 							<CheckboxGroup
 								value={subtypes[item.value] || []}
-								onChange={subtypes => setSubtypes(item.value, subtypes, item.parameter)}
+								onChange={subtypes => setSubtypes(subtypes, item.value, item.parameter)}
 								classNames={{
 									wrapper: 'flex items-center flex-wrap flex-row gap-1'
 								}}

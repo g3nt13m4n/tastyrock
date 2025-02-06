@@ -5,6 +5,7 @@ import { useFilterStore } from '@/entities/Filters/model/store'
 import { Slider } from '@/shared/ui/Slider/Slider'
 
 import { FilterInput } from './FilterInput'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterFloatProps {
 	className?: string
@@ -13,29 +14,31 @@ interface FilterFloatProps {
 export const FilterFloat: FC<FilterFloatProps> = ({ className }) => {
 	const float = useFilterStore(state => state.float)
 	const setFloat = useFilterStore(state => state.setFloat)
+	const [state, handleChange] = useDebounceStore<[number, number]>(float, setFloat)
+
 	return (
 		<div className={className}>
 			<div className='mb-6 flex items-center gap-2'>
 				<FilterInput
 					type='number'
 					placeholder='0.0000'
-					value={float[0]?.toString() || ''}
-					onChange={value => setFloat([Number(value), float[1]])}
+					value={state[0]?.toString() || ''}
+					onChange={value => handleChange([Number(value), float[1]])}
 				/>
 				<div className='w-2 h-[1px] bg-[#302E3C] self-end -translate-y-[19px]'></div>
 				<FilterInput
 					type='number'
 					placeholder='0.0001'
-					value={float[1]?.toString() || ''}
-					onChange={value => setFloat([float[0], Number(value)])}
+					value={state[1]?.toString() || ''}
+					onChange={value => handleChange([float[0], Number(value)])}
 				/>
 			</div>
 			<Slider
 				step={0.0001}
 				minValue={0}
 				maxValue={1}
-				value={float}
-				onChange={value => setFloat(value as [number, number])}
+				value={state}
+				onChange={value => handleChange(value as [number, number])}
 			/>
 		</div>
 	)

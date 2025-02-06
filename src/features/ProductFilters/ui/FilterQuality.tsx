@@ -9,6 +9,7 @@ import { QualityType } from '@/shared/types/product'
 import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import cls from './ProductFilters.module.sass'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterQualityProps {
 	className?: string
@@ -19,11 +20,12 @@ export const FilterQuality: FC<FilterQualityProps> = ({ className }) => {
 
 	const quality = useFilterStore(state => state.quality)
 	const setQuality = useFilterStore(state => state.setQuality)
+	const [state, handleChange] = useDebounceStore<QualityType[]>(quality, setQuality)
 
 	return (
 		<CheckboxGroup
-			value={quality as string[]}
-			onChange={(value: string[]) => setQuality(value as QualityType[])}
+			value={state as string[]}
+			onChange={(value: string[]) => handleChange(value as QualityType[])}
 		>
 			{qualityConfig.map(item => (
 				<Checkbox

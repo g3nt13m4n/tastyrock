@@ -7,6 +7,8 @@ import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
 
 import { FilterInput } from './FilterInput'
 import cls from './ProductFilters.module.sass'
+import { FilterPriceType } from '@/entities/Filters/model/types'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterPriceProps {
 	className?: string
@@ -16,8 +18,11 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 	const t = useTranslations()
 	const price = useFilterStore(state => state.price)
 	const setPrice = useFilterStore(state => state.setPrice)
+	const [state, handleChange] = useDebounceStore<FilterPriceType>(price, setPrice)
 	const withDiscount = useFilterStore(state => state.withDiscount)
 	const setWithDiscount = useFilterStore(state => state.setWithDiscount)
+	const [stateWithDiscount, handleChangeWithDiscount] = useDebounceStore<boolean>(withDiscount, setWithDiscount)
+
 	return (
 		<div className={className}>
 			<div className='flex items-center gap-2'>
@@ -25,8 +30,8 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 					type='number'
 					label={t('filters.price.priceFrom')}
 					placeholder='0.00'
-					value={price[0]?.toString() || ''}
-					onChange={value => setPrice([value, price[1]])}
+					value={state[0]?.toString() || ''}
+					onChange={value => handleChange([value, price[1]])}
 					startContent={<div className={cls.input_prefix}>$</div>}
 				/>
 				<div className='w-2 h-[1px] bg-[#302E3C] self-end -translate-y-[19px]'></div>
@@ -34,16 +39,16 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 					type='number'
 					label={t('filters.price.priceTo')}
 					placeholder='0.00'
-					value={price[1]?.toString() || ''}
-					onChange={value => setPrice([price[0], value])}
+					value={state[1]?.toString() || ''}
+					onChange={value => handleChange([price[0], value])}
 					startContent={<div className={cls.input_prefix}>$</div>}
 				/>
 			</div>
 			<div className='mt-5'>
 				<Checkbox
-					isSelected={withDiscount}
+					isSelected={stateWithDiscount}
 					label={t('filters.withDiscount')}
-					onValueChange={setWithDiscount}
+					onValueChange={handleChangeWithDiscount}
 					classNames={{
 						base: [cls.checkbox_base, cls._selected],
 						label: [cls.checkbox_label]

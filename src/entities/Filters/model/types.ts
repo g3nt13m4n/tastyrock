@@ -2,17 +2,17 @@ import { ReactNode } from 'react'
 
 import { QualityType, RarityType, RarityValue } from '@/shared/types/product'
 
-type Price = [number | string, number | string]
+export type FilterPriceType = [number | string, number | string]
 export type FilterRarityType = Exclude<
 	RarityType,
 	'Base Grade' | 'High Grade' | 'Remarkable' | 'Exotic' | 'Extraordinary'
 >
 
-type Subtype = Record<string, string[]>
+export type Subtype = Record<string, string[]>
 type SubtypeParameter = 'title' | 'type'
 
 export interface IState {
-	price: Price
+	price: FilterPriceType
 	withDiscount: boolean
 	quality: QualityType[]
 	rarity: FilterRarityType[]
@@ -29,12 +29,12 @@ export interface IState {
 }
 
 export interface IActions {
-	setPrice: (price: Price) => void
+	setPrice: (price: FilterPriceType) => void
 	setWithDiscount: (withDiscount: boolean) => void
 	setQuality: (quality: QualityType[]) => void
 	setRarity: (rarity: FilterRarityType[]) => void
 	setTypes: (types: string[]) => void
-	setSubtypes: (type: string, subtypes: string[], parameter?: SubtypeParameter) => void
+	setSubtypes: (subtypes: string[], type: string, parameter?: SubtypeParameter) => void
 	setFloat: (float: [number, number]) => void
 	setIsStatTrak: (isStatTrak: boolean) => void
 	setIsSouvenir: (isSouvenir: boolean) => void
