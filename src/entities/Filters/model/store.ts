@@ -39,7 +39,6 @@ export const useFilterStore = create<IState & IActions>()(
 								delete updatedSubtypes[type]
 							}
 						})
-						console.log('SUBTYPES: ', state.subtypes)
 						return { types: types, subtypes: updatedSubtypes }
 					},
 					undefined,
