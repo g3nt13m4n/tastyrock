@@ -90,6 +90,9 @@
 		},
 		"float": {
 			"title": "Float"
+		},
+		"collection": {
+			"title": "Коллекция"
 		}
 	}
 }
