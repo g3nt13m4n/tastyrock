@@ -93,6 +93,13 @@
 		},
 		"collection": {
 			"title": "Collection"
+		},
+		"other": {
+			"title": "Other",
+			"stattrak": "StatTrak",
+			"stickers": "Stickers",
+			"souvenir": "Souvenir",
+			"charms": "Charms"
 		}
 	}
 }

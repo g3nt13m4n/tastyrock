@@ -93,6 +93,13 @@
 		},
 		"collection": {
 			"title": "Коллекция"
+		},
+		"other": {
+			"title": "Другое",
+			"stattrak": "Stat Track",
+			"stickers": "Стикеры",
+			"souvenir": "Сувенирное",
+			"charms": "Брелки"
 		}
 	}
 }
