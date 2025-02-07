@@ -1,4 +1,6 @@
+import { FilterCollection } from '../ui/FilterCollection'
 import { FilterFloat } from '../ui/FilterFloat'
+import { FilterOther } from '../ui/FilterOther'
 import { FilterPhase } from '../ui/FilterPhase'
 import { FilterPrice } from '../ui/FilterPrice'
 import { FilterQuality } from '../ui/FilterQuality'
@@ -24,11 +26,6 @@ export const filtersConfig: IFilterConfig[] = [
 		component: <FilterRarity />
 	},
 	{
-		key: 'float',
-		titleKey: 'filters.float.title',
-		component: <FilterFloat />
-	},
-	{
 		key: 'phase',
 		titleKey: 'filters.phase.title',
 		component: <FilterPhase />
@@ -37,6 +34,22 @@ export const filtersConfig: IFilterConfig[] = [
 		key: 'type',
 		titleKey: 'filters.type.title',
 		component: <FilterType />,
+		isOverflow: true
+	},
+	{
+		key: 'float',
+		titleKey: 'filters.float.title',
+		component: <FilterFloat />
+	},
+	{
+		key: 'other',
+		titleKey: 'filters.other.title',
+		component: <FilterOther />
+	},
+	{
+		key: 'collection',
+		titleKey: 'filters.collection.title',
+		component: <FilterCollection />,
 		isOverflow: true
 	}
 ]
