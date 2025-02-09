@@ -3,6 +3,9 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 
 import { useFilterStore } from '@/entities/Filters/model/store'
 
+import { ProductDto } from '@/shared/types/product'
+import { PaginatedResponse } from '@/shared/types/react-query'
+
 import { productsApi } from './api'
 
 export const useInfinityProducts = () => {
@@ -12,8 +15,14 @@ export const useInfinityProducts = () => {
 
 	return useInfiniteQuery({
 		queryKey: [productsApi.baseKey, filterParams],
-		queryFn: meta => productsApi.getProducts({ filters: filterParams, pageParam: meta.pageParam, signal: meta.signal }),
+		queryFn: ({ pageParam = 1, signal }) =>
+			productsApi.getProducts<PaginatedResponse<ProductDto[]>>({
+				filters: filterParams,
+				pageParam: pageParam,
+				signal
+			}),
 		initialPageParam: 1,
-		getNextPageParam: lastPage => lastPage.nextPage ?? undefined
+		getNextPageParam: result => result.next ?? undefined,
+		select: result => result.pages.flatMap(page => page.data)
 	})
 }

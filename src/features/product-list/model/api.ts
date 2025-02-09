@@ -2,7 +2,7 @@ import { axiosInstance } from '@/shared/api/axios-instance'
 
 export const productsApi = {
 	baseKey: 'products',
-	getProducts: async ({
+	getProducts: async <T>({
 		pageParam = 1,
 		filters,
 		sort,
@@ -12,8 +12,8 @@ export const productsApi = {
 		filters?: string
 		sort?: string
 		signal?: AbortSignal
-	}) => {
-		const { data } = await axiosInstance.get('/market_buy', {
+	}): Promise<T> => {
+		const { data } = await axiosInstance.get<T>('/market_buy', {
 			params: {
 				page: pageParam,
 				filters,
