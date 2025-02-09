@@ -8,7 +8,7 @@ export function getProductsParams(filters: IState) {
 	const mappingFilters = {
 		price_gte: filters.price[0] ? `pricing.computed_gte=${filters.price[0]}` : '',
 		price_lte: filters.price[1] ? `pricing.computed_lte=${filters.price[1]}` : '',
-		discount: filters.withDiscount ? 'pricing.discount_lte=0' : '',
+		discount: filters.withDiscount ? 'pricing.discount_gte=0' : '',
 		quality: getParamsFromArray(filters.quality, 'asset.quality'),
 		rarity: getParamsFromArray(filters.rarity, 'asset.rarity'),
 		float_gte: filters.float[0] !== 0 ? `asset.float_gte=${filters.float[0]}` : '',
@@ -16,22 +16,22 @@ export function getProductsParams(filters: IState) {
 		phase: getParamsFromArray(filters.phase, 'asset.names.full_like'),
 		types: getParamsFromArray(filters.types, 'asset.type'),
 		subtypes: Object.values(filters.subtypes)
-			.map(value => getParamsFromArray(value, `asset.names.full`))
+			.map(value => getParamsFromArray(value, `asset.names.full_like`))
 			.join('&'),
 		isStatTrack: filters.isStatTrak ? 'asset.isStatTrak=true' : '',
 		hasStickers: filters.hasStickers ? 'stickers_like=.' : '',
 		hasCharms: filters.hasCharms ? 'keychains_like=.' : '',
 		isSouvenir: filters.isSouvenir ? 'asset.isSouvenir=true' : '',
-		collections: getParamsFromArray(filters.collections, 'asset.collection.name')
+		collections: getParamsFromArray(filters.collections, 'asset.collection.name_like')
 	}
 
 	const params = Object.values(mappingFilters)
-		.map((value, index) => {
-			if (!value) return ''
-			return value
-		})
-		.filter(Boolean)
-		.join('&')
+	.map((value, index) => {
+		if (!value) return ''
+		return value
+	})
+	.filter(Boolean)
+	.join('&')
 
-	return params.length ? `?${params}` : ''
+	return params
 }
