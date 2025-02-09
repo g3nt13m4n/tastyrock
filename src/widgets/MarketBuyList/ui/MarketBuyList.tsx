@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 
-import { IProductItem } from '@/shared/types/product'
+import { ProductDto } from '@/shared/types/product'
 import { ItemCard } from '@/shared/ui/ItemCard/ItemCard'
 
 import cls from './MarketBuyList.module.sass'
@@ -9,7 +9,7 @@ import { MarketBuyListLoading } from './MarketBuyListLoading'
 
 interface MarketBuyListProps {
 	className?: string
-	products: IProductItem[]
+	products: ProductDto[]
 	isFetching?: boolean
 }
 

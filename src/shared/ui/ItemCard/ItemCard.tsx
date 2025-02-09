@@ -11,13 +11,13 @@ import IconCartRemove from '@/shared/assets/icons/icon-cart-remove.svg'
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
 import IconHeart from '@/shared/assets/icons/icon-heart.svg'
 import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
-import { IProductItem, RarityType, rarity } from '@/shared/types/product'
+import { ProductDto, RarityType, rarity } from '@/shared/types/product'
 
 import cls from './ItemCard.module.sass'
 
 interface ItemCardProps {
 	className?: string
-	data: IProductItem
+	data: ProductDto
 }
 
 interface DescriptionItem {

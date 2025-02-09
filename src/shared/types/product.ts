@@ -81,7 +81,7 @@ export interface IProductKeychain {
 	keychainPattern: number
 }
 
-export interface IProductItem {
+export interface ProductDto {
 	id: number
 	appId: number
 	seller: {
