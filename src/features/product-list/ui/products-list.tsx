@@ -1,7 +1,11 @@
-import clsx from 'clsx'
-import { FC } from 'react'
+'use client'
 
-import { ProductDto } from '@/shared/types/product'
+import { useInfinityProducts } from '../model/use-infinity-products'
+import { Spinner } from '@nextui-org/react'
+import { useInViewport } from 'ahooks'
+import clsx from 'clsx'
+import { FC, useEffect, useRef } from 'react'
+
 import { ItemCard } from '@/shared/ui/ItemCard/ItemCard'
 
 import { ProductsListSkeletons } from './products-list-skeletons'
@@ -9,26 +13,50 @@ import cls from './products-list.module.sass'
 
 interface ProductsListProps {
 	className?: string
-	data?: ProductDto[]
-	isLoading: boolean
-	error?: any
 }
 
-export const ProductsList: FC<ProductsListProps> = ({ className, data, isLoading, error }) => {
-	if (isLoading) return <ProductsListSkeletons />
+export const ProductsList: FC<ProductsListProps> = ({ className }) => {
+	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts()
+	const containerRef = useRef<HTMLDivElement>(null)
+	const triggerRef = useRef<HTMLDivElement>(null)
+
+	const [inViewport] = useInViewport(triggerRef, {
+		root: containerRef.current
+	})
+
+	useEffect(() => {
+		if (inViewport && hasNextPage) fetchNextPage()
+	}, [inViewport, hasNextPage, fetchNextPage])
+
+	const isSkeletonVisible = isLoading || (isFetching && !isFetchingNextPage)
+
+	if (isSkeletonVisible) return <ProductsListSkeletons />
 
 	if (!data) return <h1>There are no products</h1>
 
 	return (
-		<div className={clsx(cls.grid, 'scrollbar-1', className)}>
-			{data.map(
-				item =>
-					item && (
-						<ItemCard
-							key={item.id}
-							data={item}
-						/>
-					)
+		<div
+			ref={containerRef}
+			className={className}
+		>
+			<div className={clsx(cls.grid)}>
+				{data.map(
+					item =>
+						item && (
+							<ItemCard
+								key={item.id}
+								data={item}
+							/>
+						)
+				)}
+			</div>
+			{hasNextPage && (
+				<div
+					ref={triggerRef}
+					className='mt-4 flex justify-center h-8'
+				>
+					{isFetchingNextPage && <Spinner />}
+				</div>
 			)}
 		</div>
 	)
