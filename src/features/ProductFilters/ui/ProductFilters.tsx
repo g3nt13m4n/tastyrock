@@ -1,3 +1,5 @@
+'use client'
+
 import { filtersConfig } from '../model/config'
 import { Accordion, AccordionItem } from '@nextui-org/react'
 import clsx from 'clsx'
