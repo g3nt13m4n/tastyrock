@@ -39,6 +39,7 @@
 	},
 	"filters": {
 		"title": "Фильтры",
+		"reset": "Сбросить фильтры",
 		"price": {
 			"title": "Цена",
 			"priceFrom": "Цена от",
@@ -100,6 +101,12 @@
 			"stickers": "Стикеры",
 			"souvenir": "Сувенирное",
 			"charms": "Брелки"
+		}
+	},
+	"system_messages": {
+		"products_not_found": {
+			"title": "Ничего не найдено",
+			"description": "Попробуйте сбросить фильтры или изменить поисковый запрос"
 		}
 	}
 }

@@ -39,6 +39,7 @@
 	},
 	"filters": {
 		"title": "Filters",
+		"reset": "Reset filters",
 		"price": {
 			"title": "Price",
 			"priceFrom": "From",
@@ -100,6 +101,12 @@
 			"stickers": "Stickers",
 			"souvenir": "Souvenir",
 			"charms": "Charms"
+		}
+	},
+	"system_messages": {
+		"products_not_found": {
+			"title": "Nothing was found",
+			"description": "Try to reset filters or change search request"
 		}
 	}
 }
