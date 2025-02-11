@@ -10,6 +10,7 @@ import { ItemCard } from '@/shared/ui/ItemCard/ItemCard'
 
 import { ProductsListSkeletons } from './products-list-skeletons'
 import cls from './products-list.module.sass'
+import { ProductsNotFound } from './products-not-found'
 
 interface ProductsListProps {
 	className?: string
@@ -32,7 +33,7 @@ export const ProductsList: FC<ProductsListProps> = ({ className }) => {
 
 	if (isSkeletonVisible) return <ProductsListSkeletons />
 
-	if (!data) return <h1>There are no products</h1>
+	if (!data?.length) return <ProductsNotFound />
 
 	return (
 		<div
