@@ -28,7 +28,7 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 			<div className='flex items-center gap-2'>
 				<FilterInput
 					type='number'
-					label={t('filters.price.priceFrom')}
+					label={<div className={cls.input_label}>{t('filters.price.priceFrom')}</div>}
 					placeholder='0.00'
 					value={state[0]?.toString() || ''}
 					onChange={value => handleChange([value, price[1]])}
@@ -37,7 +37,7 @@ export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
 				<div className='w-2 h-[1px] bg-[#302E3C] self-end -translate-y-[19px]'></div>
 				<FilterInput
 					type='number'
-					label={t('filters.price.priceTo')}
+					label={<div className={cls.input_label}>{t('filters.price.priceTo')}</div>}
 					placeholder='0.00'
 					value={state[1]?.toString() || ''}
 					onChange={value => handleChange([price[0], value])}
