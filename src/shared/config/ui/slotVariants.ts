@@ -3,6 +3,7 @@ export const slotVariants = {
 	variants: {
 		theme: {
 			['primary']: 'primary',
+			['primary-outline']: 'primary-outline',
 			['secondary-1']: 'secondary-1',
 			['secondary-2']: 'secondary-2'
 		}
