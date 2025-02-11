@@ -1,7 +1,7 @@
 'use client'
 
 import { useDebounceFn } from 'ahooks'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 type Options = {
 	wait: number
@@ -27,6 +27,8 @@ export const useDebounceStore = <S, A extends any[] = []>(
 		},
 		[debouncedUpdate]
 	)
+
+	useEffect(() => setState(store), [store])
 
 	return [state, handleChange]
 }
