@@ -43,6 +43,7 @@ export interface IActions {
 	setCollections: (collections: string[]) => void
 	setPhase: (phase: string[]) => void
 	setCapsule: (capsule: string[]) => void
+	resetFilters: () => void
 }
 
 export interface IFilterConfig {

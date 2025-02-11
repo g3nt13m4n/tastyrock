@@ -71,7 +71,8 @@ export const useFilterStore = create<IState & IActions>()(
 			setHasCharms: hasCharms => set({ hasCharms }, undefined, 'SET_HAS_CHARMS'),
 			setCollections: collections => set({ collections }, undefined, 'SET_COLLECTIONS'),
 			setPhase: phase => set({ phase }, undefined, 'SET_PHASE'),
-			setCapsule: capsule => set({ capsule }, undefined, 'SET_CAPSULE')
+			setCapsule: capsule => set({ capsule }, undefined, 'SET_CAPSULE'),
+			resetFilters: () => set(initialState, undefined, 'RESET_FILTERS')
 		}),
 		{
 			name: 'filter'
