@@ -19,6 +19,8 @@ export type RarityType =
 
 export type RarityValue = 'common' | 'uncommon' | 'rare' | 'mythical' | 'legendary' | 'ancient'
 
+export type ProductDeliverySpeed = 'instant' | 'fast' | 'slow' | null
+
 export const quality: Record<QualityType, IQuality> = {
 	fn: {
 		short: 'fn',
@@ -88,7 +90,7 @@ export interface ProductDto {
 		steamId64: string
 		botId: number | null
 		delivery: {
-			speed: 'instant' | 'fast' | 'slow' | null
+			speed: ProductDeliverySpeed
 			medianTime: number | null
 			successRate: number | null
 		}
