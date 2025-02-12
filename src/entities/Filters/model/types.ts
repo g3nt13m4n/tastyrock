@@ -46,6 +46,8 @@ export interface IActions {
 	resetFilters: () => void
 }
 
+export type Selector<T = IState> = (state: T) => Partial<T>
+
 export interface IFilterConfig {
 	key: string
 	titleKey: string
