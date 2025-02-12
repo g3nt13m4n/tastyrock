@@ -5,7 +5,8 @@ export const slotVariants = {
 			['primary']: 'primary',
 			['primary-outline']: 'primary-outline',
 			['secondary-1']: 'secondary-1',
-			['secondary-2']: 'secondary-2'
+			['secondary-2']: 'secondary-2',
+			['secondary-3']: 'secondary-3'
 		}
 	}
 }
