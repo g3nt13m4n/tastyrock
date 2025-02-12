@@ -6,7 +6,7 @@
   justify-content: center
   gap: 8px
   transition-duration: 0.4s
-  transition-property: filter, background-color, color, fill, stroke
+  transition-property: filter, background-color, color, fill, stroke, opacity
   &[data-disabled], &:disabled
     opacity: 0.5
     pointer-events: none
@@ -22,3 +22,7 @@
   &.secondary
     &-1
       fill: #ffffff
+  &.content
+    &_danger
+      &_1
+        @apply text-danger-1

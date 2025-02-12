@@ -12,7 +12,13 @@ import { ClassnamesConfig } from '@/shared/types/utility'
 import cls from './Button.module.sass'
 
 const buttonVariants = tv({
-	...slotVariants
+	base: slotVariants.base,
+	variants: {
+		...slotVariants.variants,
+		contentTheme: {
+			['danger-1']: cls.content_danger_1
+		}
+	}
 })
 
 type ClassnamesKeys = 'base'
