@@ -1,12 +1,14 @@
-import clsx from 'clsx'
+import { FC } from 'react'
 
 import { ItemCardSkeleton } from '@/shared/ui/ItemCard/ItemCardSkeleton'
 
-import cls from './products-list.module.sass'
+interface ProductsListSkeletonsProps {
+	className?: string
+}
 
-export const ProductsListSkeletons = () => {
+export const ProductsListSkeletons: FC<ProductsListSkeletonsProps> = ({ className }) => {
 	return (
-		<div className={clsx(cls.grid)}>
+		<div className={className}>
 			{Array(50)
 				.fill('')
 				.map((_, index) => (

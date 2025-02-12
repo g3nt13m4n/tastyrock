@@ -32,7 +32,7 @@ export const ProductsList: FC<ProductsListProps> = ({ className }) => {
 
 	const isSkeletonVisible = isLoading || (isFetching && !isFetchingNextPage)
 
-	if (isSkeletonVisible) return <ProductsListSkeletons />
+	if (isSkeletonVisible) return <ProductsListSkeletons className={clsx(cls.grid, className)} />
 
 	if (!data?.length) return <ProductsNotFound />
 
