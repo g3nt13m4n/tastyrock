@@ -105,6 +105,11 @@
 			"stickers": "Stickers",
 			"souvenir": "Souvenir",
 			"charms": "Charms"
+		},
+		"delivery_speed": {
+			"title": "Delivery speed",
+			"instant": "Instant",
+			"fast": "~ 15 minutes"
 		}
 	},
 	"system_messages": {

@@ -105,6 +105,11 @@
 			"stickers": "Стикеры",
 			"souvenir": "Сувенирное",
 			"charms": "Брелки"
+		},
+		"delivery_speed": {
+			"title": "Скорость доставки",
+			"instant": "Моментально",
+			"fast": "Около 15 минут"
 		}
 	},
 	"system_messages": {
