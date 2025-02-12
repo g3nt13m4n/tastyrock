@@ -8,6 +8,7 @@ import { FC, useEffect, useRef } from 'react'
 
 import { ItemCard } from '@/shared/ui/ItemCard/ItemCard'
 
+import { ProductsError } from './products-error'
 import { ProductsListSkeletons } from './products-list-skeletons'
 import cls from './products-list.module.sass'
 import { ProductsNotFound } from './products-not-found'
@@ -34,6 +35,8 @@ export const ProductsList: FC<ProductsListProps> = ({ className }) => {
 	if (isSkeletonVisible) return <ProductsListSkeletons />
 
 	if (!data?.length) return <ProductsNotFound />
+
+	if (error) return <ProductsError error={error} />
 
 	return (
 		<div
