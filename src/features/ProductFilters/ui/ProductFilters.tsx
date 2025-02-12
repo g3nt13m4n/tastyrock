@@ -6,7 +6,11 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
+import { useFilterStore } from '@/entities/Filters/model/store'
+import { useIsDefaultFilters } from '@/entities/Filters/model/use-is-default-filters'
+
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
+import Button from '@/shared/ui/Button/Button'
 
 import cls from './ProductFilters.module.sass'
 
@@ -16,6 +20,10 @@ interface ProductFiltersProps {
 
 export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 	const t = useTranslations()
+
+	const resetFilters = useFilterStore(state => state.resetFilters)
+	const isDefault = useIsDefaultFilters()
+
 	return (
 		<div className={clsx(cls.base, 'overflow-y-auto', className)}>
 			<div className={clsx(cls.header, cls.box)}>
@@ -47,6 +55,19 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 					</AccordionItem>
 				))}
 			</Accordion>
+			<div className={clsx(cls.footer, cls.box)}>
+				<Button
+					theme='secondary-3'
+					contentTheme='danger-1'
+					classNames={{
+						base: [cls.btn, 'w-full']
+					}}
+					isDisabled={isDefault}
+					onClick={resetFilters}
+				>
+					{t('filters.reset.short')}
+				</Button>
+			</div>
 		</div>
 	)
 }
