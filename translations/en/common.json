@@ -40,7 +40,10 @@
 	},
 	"filters": {
 		"title": "Filters",
-		"reset": "Reset filters",
+		"reset": {
+			"full": "Reset filters",
+			"short": "Reset"
+		},
 		"price": {
 			"title": "Price",
 			"priceFrom": "From",
