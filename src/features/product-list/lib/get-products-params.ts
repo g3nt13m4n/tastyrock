@@ -22,16 +22,17 @@ export function getProductsParams(filters: IState) {
 		hasStickers: filters.hasStickers ? 'stickers_like=.' : '',
 		hasCharms: filters.hasCharms ? 'keychains_like=.' : '',
 		isSouvenir: filters.isSouvenir ? 'asset.isSouvenir=true' : '',
-		collections: getParamsFromArray(filters.collections, 'asset.collection.name_like')
+		collections: getParamsFromArray(filters.collections, 'asset.collection.name_like'),
+		deliverySpeed: getParamsFromArray(filters.deliverySpeed, 'seller.delivery.speed')
 	}
 
 	const params = Object.values(mappingFilters)
-	.map((value, index) => {
-		if (!value) return ''
-		return value
-	})
-	.filter(Boolean)
-	.join('&')
+		.map((value, index) => {
+			if (!value) return ''
+			return value
+		})
+		.filter(Boolean)
+		.join('&')
 
 	return params
 }

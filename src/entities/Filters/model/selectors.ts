@@ -14,5 +14,6 @@ export const selectFilters: Selector = state => ({
 	rarity: state.rarity,
 	subtypes: state.subtypes,
 	types: state.types,
-	withDiscount: state.withDiscount
+	withDiscount: state.withDiscount,
+	deliverySpeed: state.deliverySpeed
 })

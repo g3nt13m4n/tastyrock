@@ -1,4 +1,4 @@
-import { IRarityConfig, ITypeConfig } from '@/entities/Filters/model/types'
+import { IDeliverySpeedConfig, IRarityConfig, ITypeConfig } from '@/entities/Filters/model/types'
 
 import { QualityType } from '@/shared/types/product'
 
@@ -137,6 +137,17 @@ export const typesConfig: ITypeConfig[] = [
 		value: '10,12,14,11,9,18,19,20',
 		subtype: ['Stickers', 'Cases', 'Graffiti', 'Music Kits', 'Pins', 'Agents', 'Patches', 'Zeus'],
 		parameter: 'title'
+	}
+]
+
+export const deliverySpeedConfig: IDeliverySpeedConfig[] = [
+	{
+		key: 'instant',
+		value: 'instant'
+	},
+	{
+		key: 'fast',
+		value: 'fast'
 	}
 ]
 

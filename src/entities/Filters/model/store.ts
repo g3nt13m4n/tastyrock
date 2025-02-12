@@ -19,7 +19,8 @@ export const initialState: IState = {
 	hasCharms: false,
 	collections: [],
 	phase: [],
-	capsule: []
+	capsule: [],
+	deliverySpeed: []
 }
 
 export const useFilterStore = create<IState & IActions>()(
@@ -72,10 +73,11 @@ export const useFilterStore = create<IState & IActions>()(
 			setCollections: collections => set({ collections }, undefined, 'SET_COLLECTIONS'),
 			setPhase: phase => set({ phase }, undefined, 'SET_PHASE'),
 			setCapsule: capsule => set({ capsule }, undefined, 'SET_CAPSULE'),
+			setDeliverySpeed: deliverySpeed => set({ deliverySpeed }, undefined, 'SET_DELIVERY_SPEED'),
 			resetFilters: () => set(initialState, undefined, 'RESET_FILTERS')
 		}),
 		{
 			name: 'filter'
 		}
-		)
 	)
+)

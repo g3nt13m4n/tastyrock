@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 
-import { QualityType, RarityType, RarityValue } from '@/shared/types/product'
+import { ProductDeliverySpeed, QualityType, RarityType, RarityValue } from '@/shared/types/product'
 
 export type FilterPriceType = [number | string, number | string]
 export type FilterRarityType = Exclude<
@@ -10,6 +10,8 @@ export type FilterRarityType = Exclude<
 
 export type Subtype = Record<string, string[]>
 type SubtypeParameter = 'title' | 'type'
+
+export type DeliverySpeedType = Exclude<ProductDeliverySpeed, null>
 
 export interface IState {
 	price: FilterPriceType
@@ -26,6 +28,7 @@ export interface IState {
 	collections: string[]
 	phase: string[]
 	capsule: string[]
+	deliverySpeed: DeliverySpeedType[]
 }
 
 export interface IActions {
@@ -43,6 +46,7 @@ export interface IActions {
 	setCollections: (collections: string[]) => void
 	setPhase: (phase: string[]) => void
 	setCapsule: (capsule: string[]) => void
+	setDeliverySpeed: (deliverySpeed: DeliverySpeedType[]) => void
 	resetFilters: () => void
 }
 
@@ -65,4 +69,9 @@ export interface ITypeConfig {
 	value: string
 	subtype?: string[]
 	parameter?: SubtypeParameter
+}
+
+export interface IDeliverySpeedConfig {
+	key: string
+	value: DeliverySpeedType
 }

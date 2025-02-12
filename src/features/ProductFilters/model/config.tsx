@@ -5,6 +5,7 @@ import { FilterPhase } from '../ui/FilterPhase'
 import { FilterPrice } from '../ui/FilterPrice'
 import { FilterQuality } from '../ui/FilterQuality'
 import { FilterRarity } from '../ui/FilterRarity'
+import { FilterSpeed } from '../ui/FilterSpeed'
 import { FilterType } from '../ui/FilterType'
 
 import { IFilterConfig } from '@/entities/Filters/model/types'
@@ -45,6 +46,11 @@ export const filtersConfig: IFilterConfig[] = [
 		key: 'other',
 		titleKey: 'filters.other.title',
 		component: <FilterOther />
+	},
+	{
+		key: 'delivery_speed',
+		titleKey: 'filters.delivery_speed.title',
+		component: <FilterSpeed />
 	},
 	{
 		key: 'collection',
