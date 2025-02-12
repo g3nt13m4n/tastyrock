@@ -35,7 +35,8 @@
 	"labels": {
 		"search": {
 			"placeholder": "Fast search"
-		}
+		},
+		"refresh_page": "Refresh page"
 	},
 	"filters": {
 		"title": "Filters",
@@ -107,6 +108,10 @@
 		"products_not_found": {
 			"title": "Nothing was found",
 			"description": "Try to reset filters or change search request"
+		},
+		"error": {
+			"title": "Unknown error",
+			"description": "Refresh the site page or change the request"
 		}
 	}
 }
