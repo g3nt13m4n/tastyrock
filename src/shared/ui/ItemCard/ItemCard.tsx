@@ -146,6 +146,7 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 				<img
 					src={`${data.asset.images.steam}/240fx180f`}
 					alt={data.asset.names.full || ''}
+					loading='lazy'
 				/>
 			</div>
 			<div className={cls.inner}>
