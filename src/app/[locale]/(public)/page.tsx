@@ -1,10 +1,11 @@
+import { HydrationBoundary, QueryClient, dehydrate } from '@tanstack/react-query'
 import { getTranslations } from 'next-intl/server'
+
+import { productsApi } from '@/entities/Product/model/api'
 
 import { IMetadata } from '@/shared/types/metadata'
 
 import PageMarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
-import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
-import { productsApi } from '@/features/product-list/model/api'
 
 export async function generateMetadata({ params: { locale } }: IMetadata) {
 	const t = await getTranslations({ locale, namespace: 'Store' })
@@ -26,5 +27,9 @@ export default async function Page() {
 		...productsApi.getProductsQueryOptionsOnServer()
 	})
 
-	return <HydrationBoundary state={dehydrate(queryClient)}><PageMarketBuy /></HydrationBoundary>
+	return (
+		<HydrationBoundary state={dehydrate(queryClient)}>
+			<PageMarketBuy />
+		</HydrationBoundary>
+	)
 }

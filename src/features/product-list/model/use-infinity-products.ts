@@ -2,10 +2,9 @@ import { getProductsParams } from '../lib/get-products-params'
 import { QueryClient, useInfiniteQuery } from '@tanstack/react-query'
 
 import { useFilterStore } from '@/entities/Filters/model/store'
+import { productsApi } from '@/entities/Product/model/api'
 
 import { resetInfiniteQueryPages } from '@/shared/lib/reset-infinite-query-pages'
-
-import { productsApi } from './api'
 
 export const useInfinityProducts = () => {
 	const filters = useFilterStore(state => state)
