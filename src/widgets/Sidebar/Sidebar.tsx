@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 import { Link, usePathname } from '@/shared/config/i18n/navigation'
-import { Media } from '@/shared/ui/Media/Media'
+import { Media } from '@/shared/ui/media/media'
 
 import { sibebarList } from './config'
 

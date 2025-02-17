@@ -6,10 +6,10 @@ import { FC } from 'react'
 import { useFilterStore } from '@/entities/Filters/model/store'
 import { FilterRarityType } from '@/entities/Filters/model/types'
 
-import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
+import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
 import cls from './ProductFilters.module.sass'
-import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterRarityProps {
 	className?: string

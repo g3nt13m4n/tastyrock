@@ -4,7 +4,7 @@ import React from 'react'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 
-import cls from './HeaderSelect.module.sass'
+import cls from './header-select.module.sass'
 
 export interface HeaderSelectItem {
 	value: string

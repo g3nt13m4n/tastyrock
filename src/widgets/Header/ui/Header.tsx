@@ -10,8 +10,8 @@ import { ModeSwitcher } from '@/features/ModeSwitcher/ui/ModeSwitcher'
 
 import { socials } from '@/entities/Socials/model/items'
 
-import { HeaderNavigation } from '@/shared/ui/HeaderNavigation/HeaderNavigation'
-import { Media } from '@/shared/ui/Media/Media'
+import { HeaderNavigation } from '@/shared/ui/header-navigation/header-navigation'
+import { Media } from '@/shared/ui/media/media'
 
 const Header = () => {
 	return (

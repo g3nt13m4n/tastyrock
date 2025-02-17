@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { FC } from 'react'
 
 import IconPlus from '@/shared/assets/icons/icon-plus.svg'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button/button'
 
 import { ModeSign } from './ModeSign'
 import cls from './ModeSwitcher.module.sass'

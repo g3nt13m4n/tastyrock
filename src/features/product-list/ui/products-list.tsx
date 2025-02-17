@@ -6,7 +6,7 @@ import { useInViewport } from 'ahooks'
 import clsx from 'clsx'
 import { FC, useEffect, useRef } from 'react'
 
-import { ItemCard } from '@/shared/ui/ItemCard/ItemCard'
+import { ItemCard } from '@/shared/ui/item-card/item-card'
 
 import { ProductsError } from './products-error'
 import { ProductsListSkeletons } from './products-list-skeletons'

@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { FC, useState } from 'react'
 
 import IconRefresh from '@/shared/assets/icons/icon-refresh.svg'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button/button'
 
 import cls from './RefreshButton.module.sass'
 

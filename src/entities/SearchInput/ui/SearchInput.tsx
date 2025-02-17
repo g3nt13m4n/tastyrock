@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import { FC, useState } from 'react'
 
 import IconSearch from '@/shared/assets/icons/icon-search.svg'
-import { Input } from '@/shared/ui/Input/Input'
+import { Input } from '@/shared/ui/input/input'
 
 import cls from './SearchInput.module.sass'
 

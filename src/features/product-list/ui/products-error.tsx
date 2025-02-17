@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 import IconError from '@/shared/assets/icons/icon-error.svg'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button/button'
 import { ScreenMessage } from '@/shared/ui/screen-message/screen-message'
 
 import cls from './products-list.module.sass'

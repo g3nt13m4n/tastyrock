@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import { useFilterStore } from '@/entities/Filters/model/store'
 
 import IconNotFound from '@/shared/assets/icons/icon-not-found.svg'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button/button'
 import { ScreenMessage } from '@/shared/ui/screen-message/screen-message'
 
 import cls from './products-list.module.sass'

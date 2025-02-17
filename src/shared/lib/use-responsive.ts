@@ -1,6 +1,6 @@
 'use client'
 
-import { responsiveBreakpoints } from '../config/responsiveBreakpoints'
+import { responsiveBreakpoints } from '../config/responsive-breakpoints'
 import { useResponsive } from 'ahooks'
 import { configResponsive } from 'ahooks/es/useResponsive'
 import { useMemo } from 'react'

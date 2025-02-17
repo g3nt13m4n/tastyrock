@@ -4,7 +4,7 @@ import { VariantProps, tv } from 'tailwind-variants'
 
 import { ClassnamesConfig } from '@/shared/types/utility'
 
-import cls from './Slider.module.sass'
+import cls from './slider.module.sass'
 
 const sliderVariants = tv({
 	variants: {

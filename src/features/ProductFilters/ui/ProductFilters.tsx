@@ -10,7 +10,7 @@ import { useFilterStore } from '@/entities/Filters/model/store'
 import { useIsDefaultFilters } from '@/entities/Filters/model/use-is-default-filters'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button/button'
 
 import cls from './ProductFilters.module.sass'
 

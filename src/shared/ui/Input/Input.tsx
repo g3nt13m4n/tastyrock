@@ -4,7 +4,7 @@ import { VariantProps, tv } from 'tailwind-variants'
 
 import { ClassnamesConfig } from '@/shared/types/utility'
 
-import cls from './Input.module.sass'
+import cls from './input.module.sass'
 
 const inputVariants = tv({
 	variants: {

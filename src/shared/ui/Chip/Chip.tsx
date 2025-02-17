@@ -4,7 +4,7 @@ import { VariantProps, tv } from 'tailwind-variants'
 
 import { ClassnamesConfig } from '@/shared/types/utility'
 
-import cls from './Chip.module.sass'
+import cls from './chip.module.sass'
 
 const chipVariants = tv({
 	variants: {

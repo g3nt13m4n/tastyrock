@@ -5,10 +5,10 @@ import { FC, Fragment } from 'react'
 
 import { useFilterStore } from '@/entities/Filters/model/store'
 
-import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
+import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
 import cls from './ProductFilters.module.sass'
-import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterTypeProps {
 	className?: string

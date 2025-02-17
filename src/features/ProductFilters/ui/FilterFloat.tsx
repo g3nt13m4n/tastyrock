@@ -2,10 +2,10 @@ import { FC } from 'react'
 
 import { useFilterStore } from '@/entities/Filters/model/store'
 
-import { Slider } from '@/shared/ui/Slider/Slider'
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
+import { Slider } from '@/shared/ui/slider/slider'
 
 import { FilterInput } from './FilterInput'
-import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterFloatProps {
 	className?: string

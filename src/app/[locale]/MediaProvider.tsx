@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { MediaContextProvider } from '@/shared/ui/Media/Media'
+import { MediaContextProvider } from '@/shared/ui/media/media'
 
 interface Props {
 	children: React.ReactNode

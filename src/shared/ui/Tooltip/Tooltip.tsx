@@ -6,7 +6,7 @@ import { VariantProps, tv } from 'tailwind-variants'
 
 import { ClassnamesConfig } from '@/shared/types/utility'
 
-import cls from './Tooltip.module.sass'
+import cls from './tooltip.module.sass'
 
 const popoverVariants = tv({
 	variants: {

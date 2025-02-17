@@ -4,22 +4,20 @@ import { FC } from 'react'
 
 import { useFilterStore } from '@/entities/Filters/model/store'
 
+import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { QualityType } from '@/shared/types/product'
-import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
+import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
 import cls from './ProductFilters.module.sass'
-import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 
 interface FilterPhaseProps {
 	className?: string
 }
 
 export const FilterPhase: FC<FilterPhaseProps> = ({ className }) => {
-
 	const phase = useFilterStore(state => state.phase)
 	const setPhase = useFilterStore(state => state.setPhase)
 	const [state, handleChange] = useDebounceStore<string[]>(phase, setPhase)
-
 
 	return (
 		<CheckboxGroup

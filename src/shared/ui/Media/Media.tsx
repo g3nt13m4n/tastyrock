@@ -1,6 +1,6 @@
 import { createMedia } from '@artsy/fresnel'
 
-import { responsiveBreakpoints } from '@/shared/config/responsiveBreakpoints'
+import { responsiveBreakpoints } from '@/shared/config/responsive-breakpoints'
 
 const ExampleAppMedia = createMedia({
 	breakpoints: responsiveBreakpoints,

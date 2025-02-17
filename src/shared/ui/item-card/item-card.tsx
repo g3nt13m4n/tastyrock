@@ -1,8 +1,8 @@
 'use client'
 
-import Button from '../Button/Button'
-import { Chip } from '../Chip/Chip'
-import { Tooltip } from '../Tooltip/Tooltip'
+import Button from '../button/button'
+import { Chip } from '../chip/chip'
+import { Tooltip } from '../tooltip/tooltip'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC, useState } from 'react'
@@ -13,7 +13,7 @@ import IconHeart from '@/shared/assets/icons/icon-heart.svg'
 import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
 import { ProductDto, RarityType, rarity } from '@/shared/types/product'
 
-import cls from './ItemCard.module.sass'
+import cls from './item-card.module.sass'
 
 interface ItemCardProps {
 	className?: string

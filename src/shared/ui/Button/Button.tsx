@@ -6,10 +6,10 @@ import { forwardRef } from 'react'
 import React from 'react'
 import { type VariantProps, tv } from 'tailwind-variants'
 
-import { slotVariants } from '@/shared/config/ui/slotVariants'
+import { slotVariants } from '@/shared/config/ui/slot-variants'
 import { ClassnamesConfig } from '@/shared/types/utility'
 
-import cls from './Button.module.sass'
+import cls from './button.module.sass'
 
 const buttonVariants = tv({
 	base: slotVariants.base,

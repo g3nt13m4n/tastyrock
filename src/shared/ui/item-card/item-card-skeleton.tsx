@@ -1,8 +1,7 @@
-import { Skeleton } from '@nextui-org/react'
 import clsx from 'clsx'
 import { FC } from 'react'
 
-import cls from './ItemCard.module.sass'
+import cls from './item-card.module.sass'
 
 interface ItemCardSkeletonProps {
 	className?: string

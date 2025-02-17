@@ -4,7 +4,7 @@ import { VariantProps, tv } from 'tailwind-variants'
 
 import { ClassnamesConfig } from '@/shared/types/utility'
 
-import cls from './Checkbox.module.sass'
+import cls from './checkbox.module.sass'
 
 export const checkboxVariants = tv({
 	variants: {

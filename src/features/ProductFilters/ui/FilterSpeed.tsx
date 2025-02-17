@@ -7,7 +7,7 @@ import { useFilterStore } from '@/entities/Filters/model/store'
 import { DeliverySpeedType } from '@/entities/Filters/model/types'
 
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
-import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
+import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
 import cls from './ProductFilters.module.sass'
 

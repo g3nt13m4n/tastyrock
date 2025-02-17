@@ -6,7 +6,7 @@ import { useFilterStore } from '@/entities/Filters/model/store'
 
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { QualityType } from '@/shared/types/product'
-import { Checkbox } from '@/shared/ui/Checkbox/Checkbox'
+import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
 import cls from './ProductFilters.module.sass'
 

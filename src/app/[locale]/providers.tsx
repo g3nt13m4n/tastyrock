@@ -5,7 +5,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import React from 'react'
 
-import AppQueryClientProvider from '@/shared/config/api/queryClient'
+import AppQueryClientProvider from '@/shared/config/api/query-client'
 
 import { MediaProvider } from './MediaProvider'
 

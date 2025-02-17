@@ -1,6 +1,6 @@
 import { FC } from 'react'
 
-import { Input, InputProps } from '@/shared/ui/Input/Input'
+import { Input, InputProps } from '@/shared/ui/input/input'
 
 import cls from './ProductFilters.module.sass'
 
