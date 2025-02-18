@@ -1,8 +1,8 @@
 import { getProductsParams } from '../lib/get-products-params'
 import { QueryClient, useInfiniteQuery } from '@tanstack/react-query'
 
-import { useFilterStore } from '@/entities/Filters/model/store'
-import { productsApi } from '@/entities/Product/model/api'
+import { useFilterStore } from '@/entities/filters/model/store'
+import { productsApi } from '@/entities/product/model/api'
 
 import { resetInfiniteQueryPages } from '@/shared/lib/reset-infinite-query-pages'
 

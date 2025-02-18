@@ -2,7 +2,7 @@ import { phaseConfig } from '../model/data'
 import { CheckboxGroup } from '@nextui-org/react'
 import { FC } from 'react'
 
-import { useFilterStore } from '@/entities/Filters/model/store'
+import { useFilterStore } from '@/entities/filters/model/store'
 
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { QualityType } from '@/shared/types/product'

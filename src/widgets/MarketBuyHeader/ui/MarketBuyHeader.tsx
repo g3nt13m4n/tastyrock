@@ -6,8 +6,8 @@ import { FC, memo, useCallback } from 'react'
 
 import { useInfinityProducts } from '@/features/product-list/model/use-infinity-products'
 
-import { RefreshButton } from '@/entities/RefreshButton/ui/RefreshButton'
-import { SearchInput } from '@/entities/SearchInput/ui/SearchInput'
+import { RefreshButton } from '@/entities/refresh-button/ui/refresh-button'
+import { SearchInput } from '@/entities/search-input/ui/search-input'
 
 import cls from './MarketBuyHeader.module.sass'
 

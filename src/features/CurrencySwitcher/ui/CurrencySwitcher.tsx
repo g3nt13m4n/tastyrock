@@ -4,7 +4,7 @@ import { currencies } from '../model/items'
 import { ICurrencyItem } from '../model/types'
 import { FC } from 'react'
 
-import { useCommonStore } from '@/entities/Common/model/store'
+import { useCommonStore } from '@/entities/common/model/store'
 
 import useStore from '@/shared/config/store/use-store'
 import { Currency } from '@/shared/const/currencies'

@@ -3,8 +3,8 @@ import { CheckboxGroup } from '@nextui-org/react'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
-import { useFilterStore } from '@/entities/Filters/model/store'
-import { DeliverySpeedType } from '@/entities/Filters/model/types'
+import { useFilterStore } from '@/entities/filters/model/store'
+import { DeliverySpeedType } from '@/entities/filters/model/types'
 
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { Checkbox } from '@/shared/ui/checkbox/checkbox'

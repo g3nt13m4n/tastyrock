@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Game } from '@/entities/Common/model/types'
+import { Game } from '@/entities/common/model/types'
 
 export interface IGameItem {
 	id: Game

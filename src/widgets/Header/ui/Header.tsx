@@ -8,7 +8,7 @@ import { HeaderProfile } from '@/features/HeaderProfile/ui/HeaderProfile'
 import LangSwitcher from '@/features/LangSwitcher/ui/LangSwitcher'
 import { ModeSwitcher } from '@/features/ModeSwitcher/ui/ModeSwitcher'
 
-import { socials } from '@/entities/Socials/model/items'
+import { socials } from '@/entities/socials/model/items'
 
 import { HeaderNavigation } from '@/shared/ui/header-navigation/header-navigation'
 import { Media } from '@/shared/ui/media/media'

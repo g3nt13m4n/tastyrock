@@ -7,7 +7,7 @@ import { FC, useState } from 'react'
 import IconRefresh from '@/shared/assets/icons/icon-refresh.svg'
 import Button from '@/shared/ui/button/button'
 
-import cls from './RefreshButton.module.sass'
+import cls from './refresh-button.module.sass'
 
 interface RefreshButtonProps {
 	className?: string

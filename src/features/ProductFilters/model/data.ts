@@ -1,4 +1,4 @@
-import { IDeliverySpeedConfig, IRarityConfig, ITypeConfig } from '@/entities/Filters/model/types'
+import { IDeliverySpeedConfig, IRarityConfig, ITypeConfig } from '@/entities/filters/model/types'
 
 import { QualityType } from '@/shared/types/product'
 

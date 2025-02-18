@@ -6,8 +6,8 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
-import { useFilterStore } from '@/entities/Filters/model/store'
-import { useIsDefaultFilters } from '@/entities/Filters/model/use-is-default-filters'
+import { useFilterStore } from '@/entities/filters/model/store'
+import { useIsDefaultFilters } from '@/entities/filters/model/use-is-default-filters'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 import Button from '@/shared/ui/button/button'

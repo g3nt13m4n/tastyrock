@@ -1,6 +1,6 @@
 import { FC } from 'react'
 
-import { useFilterStore } from '@/entities/Filters/model/store'
+import { useFilterStore } from '@/entities/filters/model/store'
 
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { Slider } from '@/shared/ui/slider/slider'

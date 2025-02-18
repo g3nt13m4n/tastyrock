@@ -5,8 +5,8 @@ import { GameSwitcherProps } from '../model/types'
 import clsx from 'clsx'
 import { RefreshCw } from 'lucide-react'
 
-import { useCommonStore } from '@/entities/Common/model/store'
-import { Game } from '@/entities/Common/model/types'
+import { useCommonStore } from '@/entities/common/model/store'
+import { Game } from '@/entities/common/model/types'
 
 import cls from './style.module.sass'
 

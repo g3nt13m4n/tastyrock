@@ -1,7 +1,7 @@
 import { HydrationBoundary, QueryClient, dehydrate } from '@tanstack/react-query'
 import { getTranslations } from 'next-intl/server'
 
-import { productsApi } from '@/entities/Product/model/api'
+import { productsApi } from '@/entities/product/model/api'
 
 import { IMetadata } from '@/shared/types/metadata'
 

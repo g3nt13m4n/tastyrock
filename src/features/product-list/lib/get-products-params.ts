@@ -1,4 +1,4 @@
-import { IState } from '@/entities/Filters/model/types'
+import { IState } from '@/entities/filters/model/types'
 
 const getParamsFromArray = (array: string[], key: string) => {
 	return array.length ? array.map(item => `${key}=${item}`).join('&') : ''

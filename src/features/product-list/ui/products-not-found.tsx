@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import { useFilterStore } from '@/entities/Filters/model/store'
+import { useFilterStore } from '@/entities/filters/model/store'
 
 import IconNotFound from '@/shared/assets/icons/icon-not-found.svg'
 import Button from '@/shared/ui/button/button'

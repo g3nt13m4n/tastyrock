@@ -4,7 +4,7 @@ import { FC, useState } from 'react'
 import IconSearch from '@/shared/assets/icons/icon-search.svg'
 import { Input } from '@/shared/ui/input/input'
 
-import cls from './SearchInput.module.sass'
+import cls from './search-input.module.sass'
 
 interface SearchInputProps {
 	className?: string
