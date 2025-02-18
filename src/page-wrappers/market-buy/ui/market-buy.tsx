@@ -1,12 +1,12 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 
-import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
+import { MarketBuyHeader } from '@/widgets/market-buy-header/ui/market-buy-header'
 
 import { ProductFilters } from '@/features/product-filters/ui/product-filters'
 import { ProductsList } from '@/features/product-list/ui/products-list'
 
-import cls from './Market.module.sass'
+import cls from './market.module.sass'
 
 const PageMarketBuy: FC = () => {
 	return (
