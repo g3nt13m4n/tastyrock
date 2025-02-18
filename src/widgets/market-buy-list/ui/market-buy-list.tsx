@@ -4,8 +4,8 @@ import { FC } from 'react'
 import { ProductDto } from '@/shared/types/product'
 import { ItemCard } from '@/shared/ui/item-card/item-card'
 
-import cls from './MarketBuyList.module.sass'
-import { MarketBuyListLoading } from './MarketBuyListLoading'
+import { MarketBuyListLoading } from './market-buy-list-loading'
+import cls from './market-buy-list.module.sass'
 
 interface MarketBuyListProps {
 	className?: string

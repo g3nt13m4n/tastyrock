@@ -9,7 +9,7 @@ import { useInfinityProducts } from '@/features/product-list/model/use-infinity-
 import { RefreshButton } from '@/entities/refresh-button/ui/refresh-button'
 import { SearchInput } from '@/entities/search-input/ui/search-input'
 
-import cls from './MarketBuyHeader.module.sass'
+import cls from './market-buy-header.module.sass'
 
 interface MarketBuyHeaderProps {
 	className?: string

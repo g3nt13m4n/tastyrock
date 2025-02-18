@@ -2,7 +2,7 @@ import clsx from 'clsx'
 
 import { ItemCardSkeleton } from '@/shared/ui/item-card/item-card-skeleton'
 
-import cls from './MarketBuyList.module.sass'
+import cls from './market-buy-list.module.sass'
 
 export const MarketBuyListLoading = () => {
 	return (
