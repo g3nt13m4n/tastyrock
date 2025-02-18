@@ -7,7 +7,7 @@ import React from 'react'
 
 import AppQueryClientProvider from '@/shared/config/api/query-client'
 
-import { MediaProvider } from './MediaProvider'
+import { MediaProvider } from './media-provider'
 
 interface Props {
 	children: React.ReactNode
