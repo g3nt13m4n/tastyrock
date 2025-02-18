@@ -1,19 +1,20 @@
-import { infiniteQueryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 
 import { axiosInstance } from '@/shared/api/axios-instance'
 import { ProductDto } from '@/shared/types/product'
 
-type ProductsInfiniteQueryOptionsType = {
+type ProductsQueryOptionsType = {
 	filters?: string
 	sort?: string
+	limit?: number
 }
 
 export const productsApi = {
 	baseKey: 'products',
+	baseLimit: 40,
 
-	getProductsInfiniteQueryOptions: (args?: ProductsInfiniteQueryOptionsType) => {
-		const { filters = '', sort = '' } = args || {}
-		const limit = 50
+	getProductsInfiniteQueryOptions: (args?: ProductsQueryOptionsType) => {
+		const { filters = '', sort = '', limit = productsApi.baseLimit } = args || {}
 		return infiniteQueryOptions({
 			queryKey: [productsApi.baseKey, filters, sort],
 			queryFn: meta =>
@@ -33,6 +34,23 @@ export const productsApi = {
 				return lastPage.data.length < limit ? undefined : allPages.length + 1
 			},
 			select: result => result.pages.flatMap(page => page.data)
+		})
+	},
+	getProductsQueryOptions: (args?: ProductsQueryOptionsType) => {
+		const { filters = '', sort = '', limit = productsApi.baseLimit } = args || {}
+		return queryOptions({
+			queryKey: [productsApi.baseKey, filters, sort],
+			queryFn: meta =>
+				axiosInstance.get<ProductDto[]>(
+					`/market_buy?
+					&_limit=${limit}
+					${filters ? '&' + filters : ''}
+					${sort ? '&' + sort : ''}
+				`,
+					{
+						signal: meta.signal
+					}
+				)
 		})
 	},
 	getProductsQueryOptionsOnServer: () => {
