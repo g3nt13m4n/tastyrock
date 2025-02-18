@@ -5,7 +5,7 @@ import { useFilterStore } from '@/entities/filters/model/store'
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { Slider } from '@/shared/ui/slider/slider'
 
-import { FilterInput } from './FilterInput'
+import { FilterInput } from './filter-input'
 
 interface FilterFloatProps {
 	className?: string

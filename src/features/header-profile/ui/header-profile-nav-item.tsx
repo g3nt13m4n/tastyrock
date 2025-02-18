@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
-import cls from './HeaderProfile.module.sass'
+import cls from './header-profile.module.sass'
 
 interface HeaderProfileNavItemProps extends Omit<IProfileNavItem, 'type' | 'src'> {
 	className?: string

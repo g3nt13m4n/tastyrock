@@ -7,8 +7,8 @@ import { FilterPriceType } from '@/entities/filters/model/types'
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
-import { FilterInput } from './FilterInput'
-import cls from './ProductFilters.module.sass'
+import { FilterInput } from './filter-input'
+import cls from './product-filters.module.sass'
 
 interface FilterPriceProps {
 	className?: string

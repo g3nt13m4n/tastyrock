@@ -12,7 +12,7 @@ import { useIsDefaultFilters } from '@/entities/filters/model/use-is-default-fil
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 import Button from '@/shared/ui/button/button'
 
-import cls from './ProductFilters.module.sass'
+import cls from './product-filters.module.sass'
 
 interface ProductFiltersProps {
 	className?: string

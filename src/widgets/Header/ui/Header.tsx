@@ -2,11 +2,11 @@
 
 import Image from 'next/image'
 
-import CurrencySwitcher from '@/features/CurrencySwitcher/ui/CurrencySwitcher'
-import GameSwitcher from '@/features/GameSwitcher/ui/GameSwitcher'
-import { HeaderProfile } from '@/features/HeaderProfile/ui/HeaderProfile'
-import LangSwitcher from '@/features/LangSwitcher/ui/LangSwitcher'
-import { ModeSwitcher } from '@/features/ModeSwitcher/ui/ModeSwitcher'
+import CurrencySwitcher from '@/features/currency-switcher/ui/currency-switcher'
+import GameSwitcher from '@/features/game-switcher/ui/game-switcher'
+import { HeaderProfile } from '@/features/header-profile/ui/header-profile'
+import LangSwitcher from '@/features/lang-switcher/ui/lang-switcher'
+import { ModeSwitcher } from '@/features/mode-switcher/ui/mode-switcher'
 
 import { socials } from '@/entities/socials/model/items'
 

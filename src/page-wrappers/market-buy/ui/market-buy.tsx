@@ -3,7 +3,7 @@ import { FC } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/MarketBuyHeader/ui/MarketBuyHeader'
 
-import { ProductFilters } from '@/features/ProductFilters/ui/ProductFilters'
+import { ProductFilters } from '@/features/product-filters/ui/product-filters'
 import { ProductsList } from '@/features/product-list/ui/products-list'
 
 import cls from './Market.module.sass'

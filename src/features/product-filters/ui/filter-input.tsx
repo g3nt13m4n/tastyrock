@@ -2,7 +2,7 @@ import { FC } from 'react'
 
 import { Input, InputProps } from '@/shared/ui/input/input'
 
-import cls from './ProductFilters.module.sass'
+import cls from './product-filters.module.sass'
 
 interface FilterPriceProps extends InputProps {}
 

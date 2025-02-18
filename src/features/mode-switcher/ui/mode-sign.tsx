@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
-import cls from './ModeSwitcher.module.sass'
+import cls from './mode-switcher.module.sass'
 
 interface ModeSignProps {
 	className?: string

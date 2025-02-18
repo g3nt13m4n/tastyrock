@@ -10,8 +10,8 @@ import React from 'react'
 import IconAngleDown from '@/shared/assets/icons/icon-angle-down.svg'
 import { Link } from '@/shared/config/i18n/navigation'
 
-import cls from './HeaderProfile.module.sass'
-import { HeaderProfileNavItem } from './HeaderProfileNavItem'
+import { HeaderProfileNavItem } from './header-profile-nav-item'
+import cls from './header-profile.module.sass'
 
 interface HeaderProfileProps {
 	className?: string

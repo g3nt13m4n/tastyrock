@@ -4,8 +4,8 @@ import { FC } from 'react'
 import IconPlus from '@/shared/assets/icons/icon-plus.svg'
 import Button from '@/shared/ui/button/button'
 
-import { ModeSign } from './ModeSign'
-import cls from './ModeSwitcher.module.sass'
+import { ModeSign } from './mode-sign'
+import cls from './mode-switcher.module.sass'
 
 interface ModeSwitcherProps {
 	className?: string

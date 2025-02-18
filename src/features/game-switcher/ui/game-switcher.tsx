@@ -8,7 +8,7 @@ import { RefreshCw } from 'lucide-react'
 import { useCommonStore } from '@/entities/common/model/store'
 import { Game } from '@/entities/common/model/types'
 
-import cls from './style.module.sass'
+import cls from './game-switcher.module.sass'
 
 const GameSwitcher = ({ className }: GameSwitcherProps) => {
 	const game = useCommonStore(state => state.game)

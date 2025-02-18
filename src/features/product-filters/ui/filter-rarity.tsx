@@ -9,7 +9,7 @@ import { FilterRarityType } from '@/entities/filters/model/types'
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
-import cls from './ProductFilters.module.sass'
+import cls from './product-filters.module.sass'
 
 interface FilterRarityProps {
 	className?: string

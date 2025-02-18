@@ -8,7 +8,7 @@ import { useFilterStore } from '@/entities/filters/model/store'
 import { useDebounceStore } from '@/shared/lib/use-debounce-store'
 import { Checkbox } from '@/shared/ui/checkbox/checkbox'
 
-import cls from './ProductFilters.module.sass'
+import cls from './product-filters.module.sass'
 
 interface FilterTypeProps {
 	className?: string
