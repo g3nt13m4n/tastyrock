@@ -7,11 +7,14 @@ type ProductsQueryOptionsType = {
 	filters?: string
 	sort?: string
 	limit?: number
+	enabled?: boolean
+	keys?: string[]
 }
 
 export const productsApi = {
 	baseKey: 'products',
 	baseLimit: 40,
+	endpoint: '/market_buy',
 
 	getProductsInfiniteQueryOptions: (args?: ProductsQueryOptionsType) => {
 		const { filters = '', sort = '', limit = productsApi.baseLimit } = args || {}
@@ -19,7 +22,7 @@ export const productsApi = {
 			queryKey: [productsApi.baseKey, filters, sort],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
-					`/market_buy?
+					`${productsApi.endpoint}?
 					_page=${meta.pageParam}
 					&_limit=${limit}
 					${filters ? '&' + filters : ''}
@@ -37,12 +40,12 @@ export const productsApi = {
 		})
 	},
 	getProductsQueryOptions: (args?: ProductsQueryOptionsType) => {
-		const { filters = '', sort = '', limit = productsApi.baseLimit } = args || {}
+		const { filters = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [] } = args || {}
 		return queryOptions({
-			queryKey: [productsApi.baseKey, filters, sort],
+			queryKey: [productsApi.baseKey, ...keys, filters, sort],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
-					`/market_buy?
+					`${productsApi.endpoint}?
 					&_limit=${limit}
 					${filters ? '&' + filters : ''}
 					${sort ? '&' + sort : ''}
@@ -50,13 +53,14 @@ export const productsApi = {
 					{
 						signal: meta.signal
 					}
-				)
+				),
+			enabled
 		})
 	},
 	getProductsQueryOptionsOnServer: () => {
 		return {
 			queryKey: [productsApi.baseKey],
-			queryFn: () => axiosInstance.get<ProductDto[]>('/market_buy?_page=1&_limit=40').then(res => res.data)
+			queryFn: () => axiosInstance.get<ProductDto[]>(`${productsApi.endpoint}?_page=1&_limit=40`).then(res => res.data)
 		}
 	}
 }

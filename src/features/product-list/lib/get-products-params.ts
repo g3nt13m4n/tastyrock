@@ -4,26 +4,26 @@ const getParamsFromArray = (array: string[], key: string) => {
 	return array.length ? array.map(item => `${key}=${item}`).join('&') : ''
 }
 
-export function getProductsParams(filters: IState) {
+export function getProductsParams(filters: Partial<IState>) {
 	const mappingFilters = {
-		price_gte: filters.price[0] ? `pricing.computed_gte=${filters.price[0]}` : '',
-		price_lte: filters.price[1] ? `pricing.computed_lte=${filters.price[1]}` : '',
+		price_gte: filters?.price?.[0] ? `pricing.computed_gte=${filters.price[0]}` : '',
+		price_lte: filters?.price?.[1] ? `pricing.computed_lte=${filters.price[1]}` : '',
 		discount: filters.withDiscount ? 'pricing.discount_gte=0' : '',
-		quality: getParamsFromArray(filters.quality, 'asset.quality'),
-		rarity: getParamsFromArray(filters.rarity, 'asset.rarity'),
-		float_gte: filters.float[0] !== 0 ? `asset.float_gte=${filters.float[0]}` : '',
-		float_lte: filters.float[1] !== 1 ? `asset.float_lte=${filters.float[1]}` : '',
-		phase: getParamsFromArray(filters.phase, 'asset.names.full_like'),
-		types: getParamsFromArray(filters.types, 'asset.type'),
-		subtypes: Object.values(filters.subtypes)
+		quality: getParamsFromArray(filters.quality || [], 'asset.quality'),
+		rarity: getParamsFromArray(filters.rarity || [], 'asset.rarity'),
+		float_gte: filters?.float?.[0] !== 0 ? `asset.float_gte=${filters?.float?.[0]}` : '',
+		float_lte: filters?.float?.[1] !== 1 ? `asset.float_lte=${filters?.float?.[1]}` : '',
+		phase: getParamsFromArray(filters.phase || [], 'asset.names.full_like'),
+		types: getParamsFromArray(filters.types || [], 'asset.type'),
+		subtypes: Object.values(filters.subtypes || [])
 			.map(value => getParamsFromArray(value, `asset.names.full_like`))
 			.join('&'),
 		isStatTrack: filters.isStatTrak ? 'asset.isStatTrak=true' : '',
 		hasStickers: filters.hasStickers ? 'stickers_like=.' : '',
 		hasCharms: filters.hasCharms ? 'keychains_like=.' : '',
 		isSouvenir: filters.isSouvenir ? 'asset.isSouvenir=true' : '',
-		collections: getParamsFromArray(filters.collections, 'asset.collection.name_like'),
-		deliverySpeed: getParamsFromArray(filters.deliverySpeed, 'seller.delivery.speed')
+		collections: getParamsFromArray(filters.collections || [], 'asset.collection.name_like'),
+		deliverySpeed: getParamsFromArray(filters.deliverySpeed || [], 'seller.delivery.speed')
 	}
 
 	const params = Object.values(mappingFilters)

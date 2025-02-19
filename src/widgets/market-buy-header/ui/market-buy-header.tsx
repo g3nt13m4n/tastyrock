@@ -1,13 +1,13 @@
 'use client'
 
-import { infiniteQueryOptions, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { FC, memo, useCallback } from 'react'
 
 import { useInfinityProducts } from '@/features/product-list/model/use-infinity-products'
+import { SearchInput } from '@/features/product-search/ui/product-search'
 
 import { RefreshButton } from '@/entities/refresh-button/ui/refresh-button'
-import { SearchInput } from '@/entities/search-input/ui/search-input'
 
 import cls from './market-buy-header.module.sass'
 
