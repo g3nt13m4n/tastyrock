@@ -1,3 +1,6 @@
+.base
+  position: relative
+
 .input
   @apply font-primary-med text-sm
   &_wrapper
@@ -5,10 +8,28 @@
     height: 44px
     padding-left: 20px
     padding-right: 15px
+  &_btn
+    flex-shrink: 0
+    width: 20px
+    height: 20px
   &_icon
     width: 20px
     height: 20px
     color: #75747D
   &_spinner
+    width: 18px
+    height: 18px
+    color: #75747D
     &_circle
       border-width: 2px
+
+.popup
+  position: absolute
+  z-index: 12
+  top: calc(100% + 5px)
+  border-radius: 6px
+  padding: 10px
+  overflow-y: auto
+  width: 100%
+  max-height: 400px
+  @apply bg-bg
