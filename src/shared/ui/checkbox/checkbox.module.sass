@@ -1,0 +1,57 @@
+.base
+  margin: 0
+  padding: 0
+  &.theme
+    &_empty
+      .wrapper
+        display: none
+    &_1
+      &[data-selected="true"]
+        .wrapper
+          &::before
+            opacity: 1
+          &::after
+            transform: translate(-50%, -50%) scale(1)
+      &[data-indeterminate="true"]
+        .wrapper
+          &::after
+            @apply bg-primary/50
+      .wrapper
+        border-radius: 4px
+        border: 1px solid #3A3745
+        width: 18px
+        height: 18px
+        @apply bg-bg
+        &::before
+          border: none
+          border-radius: 4px
+          background-color: #201E28
+          opacity: 0
+        &::after
+          transition-duration: 150ms !important
+          transition-timing-function: ease-in-out !important
+          top: 50%
+          left: 50%
+          transform: translate(-50%, -50%) scale(0.3)
+          border-radius: 2px
+          width: 8px
+          height: 8px
+
+.icon
+  display: none
+
+@media ( min-width: 1200px )
+  .base
+    &.theme
+      &_badge
+        .wrapper
+          display: none
+      &_1
+        &[data-hover="true"]
+          .wrapper
+            &::before
+              opacity: 1
+        .wrapper
+          &::before
+            transition-duration: 0.2s
+            transition-property: opacity
