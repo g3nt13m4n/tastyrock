@@ -8,7 +8,7 @@ import { FilterRarity } from '../ui/filter-rarity'
 import { FilterSpeed } from '../ui/filter-speed'
 import { FilterType } from '../ui/filter-type'
 
-import { IFilterConfig } from '@/entities/filters/model/types'
+import { IFilterConfig } from './types'
 
 export const filtersConfig: IFilterConfig[] = [
 	{
