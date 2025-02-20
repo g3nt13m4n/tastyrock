@@ -45,12 +45,15 @@ export const useFilterStore = create<IState & IActions>()(
 					undefined,
 					'SET_TYPE'
 				),
-			setSubtypes: (subtypes, type) =>
+			setSubtypes: (subtypes, type, parameter) =>
 				set(
 					state => ({
 						subtypes: {
 							...state.subtypes,
-							[type]: subtypes.length > 0 ? subtypes : []
+							[type]: {
+								value: subtypes,
+								parameter
+							}
 						}
 					}),
 					undefined,

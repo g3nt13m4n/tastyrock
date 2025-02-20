@@ -1,7 +1,7 @@
 import { typesConfig } from '../model/data'
 import { CheckboxGroup } from '@nextui-org/react'
 import { useTranslations } from 'next-intl'
-import { FC, Fragment } from 'react'
+import { FC, Fragment, useCallback, useState } from 'react'
 
 import { useFilterStore } from '@/entities/filters/model/store'
 
@@ -42,8 +42,8 @@ export const FilterType: FC<FilterTypeProps> = ({ className }) => {
 						</Checkbox>
 						{item.subtype && typesState.includes(item.value) && (
 							<CheckboxGroup
-								value={subtypes[item.value] || []}
-								onChange={subtypes => setSubtypes(subtypes, item.value, item.parameter)}
+								value={subtypes[item.value]?.value ?? []}
+								onChange={v => setSubtypes(v, item.value, item.parameter)}
 								classNames={{
 									wrapper: 'flex items-center flex-wrap flex-row gap-1'
 								}}
