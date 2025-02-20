@@ -9,6 +9,7 @@ type ProductsQueryOptionsType = {
 	limit?: number
 	enabled?: boolean
 	keys?: string[]
+	staleTime?: number
 }
 
 export const productsApi = {
@@ -40,7 +41,7 @@ export const productsApi = {
 		})
 	},
 	getProductsQueryOptions: (args?: ProductsQueryOptionsType) => {
-		const { filters = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [] } = args || {}
+		const { filters = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [], staleTime } = args || {}
 		return queryOptions({
 			queryKey: [productsApi.baseKey, ...keys, filters, sort],
 			queryFn: meta =>
@@ -54,6 +55,7 @@ export const productsApi = {
 						signal: meta.signal
 					}
 				),
+			staleTime,
 			enabled
 		})
 	},
