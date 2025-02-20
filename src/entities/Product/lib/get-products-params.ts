@@ -1,5 +1,10 @@
 import { IState } from '@/entities/filters/model/types'
 
+const subtypeParameter = {
+	title: 'asset.names.full_like',
+	type: 'asset.type'
+}
+
 const getParamsFromArray = (array: string[], key: string) => {
 	return array.length ? array.map(item => `${key}=${item}`).join('&') : ''
 }
@@ -15,8 +20,8 @@ export function getProductsParams(filters: Partial<IState>) {
 		float_lte: filters?.float?.[1] !== 1 ? `asset.float_lte=${filters?.float?.[1]}` : '',
 		phase: getParamsFromArray(filters.phase || [], 'asset.names.full_like'),
 		types: getParamsFromArray(filters.types || [], 'asset.type'),
-		subtypes: Object.values(filters.subtypes || [])
-			.map(value => getParamsFromArray(value, `asset.names.full_like`))
+		subtypes: Object.values(filters.subtypes || {})
+			.map(v => getParamsFromArray(v.value, subtypeParameter[v.parameter || 'title']))
 			.join('&'),
 		isStatTrack: filters.isStatTrak ? 'asset.isStatTrak=true' : '',
 		hasStickers: filters.hasStickers ? 'stickers_like=.' : '',

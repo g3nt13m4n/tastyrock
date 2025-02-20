@@ -1,4 +1,4 @@
-import { getProductsParams } from '../lib/get-products-params'
+import { getProductsParams } from '../../../entities/product/lib/get-products-params'
 import { QueryClient, useInfiniteQuery } from '@tanstack/react-query'
 
 import { useFilterStore } from '@/entities/filters/model/store'
