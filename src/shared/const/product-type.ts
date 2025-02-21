@@ -1,0 +1,20 @@
+const productType: Record<number, string> = {
+	1: 'keys',
+	2: 'knives',
+	3: 'assault_rifles',
+	4: 'sniper_rifles',
+	6: 'smg',
+	5: 'pistols',
+	7: 'shotguns',
+	8: 'machine_guns',
+	9: 'pins',
+	10: 'stickers',
+	11: 'music_kits',
+	12: 'cases',
+	13: 'gloves',
+	14: 'graffiti',
+	18: 'agents',
+	19: 'patches',
+	20: 'zues',
+	21: 'charms'
+}
