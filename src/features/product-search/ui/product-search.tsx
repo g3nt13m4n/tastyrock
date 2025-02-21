@@ -29,25 +29,6 @@ export const SearchInput: FC<SearchInputProps> = ({ className }) => {
 				onChange={setValue}
 				theme='theme-1'
 				placeholder={t('labels.search.placeholder')}
-				startContent={
-					<Button
-						classNames={{ base: cls.input_btn }}
-						isDisabled={!value}
-					>
-						{isFetching ? (
-							<Spinner
-								color='current'
-								classNames={{
-									wrapper: cls.input_spinner,
-									circle1: cls.input_spinner_circle,
-									circle2: cls.input_spinner_circle
-								}}
-							/>
-						) : (
-							<IconSearch className={cls.input_icon} />
-						)}
-					</Button>
-				}
 				endContent={
 					<>
 						{value && (
@@ -58,6 +39,24 @@ export const SearchInput: FC<SearchInputProps> = ({ className }) => {
 								<IconClose className={cls.input_icon} />
 							</Button>
 						)}
+						<Button
+							classNames={{ base: cls.input_btn }}
+							isDisabled={!value}
+							disableRipple
+						>
+							{isFetching ? (
+								<Spinner
+									color='current'
+									classNames={{
+										wrapper: cls.input_spinner,
+										circle1: cls.input_spinner_circle,
+										circle2: cls.input_spinner_circle
+									}}
+								/>
+							) : (
+								<IconSearch className={cls.input_icon} />
+							)}
+						</Button>
 					</>
 				}
 				classNames={{
@@ -66,7 +65,7 @@ export const SearchInput: FC<SearchInputProps> = ({ className }) => {
 					input: cls.input
 				}}
 			/>
-			{!!data && (
+			{data && (
 				<div className={clsx(cls.popup, 'scrollbar-2')}>
 					{data.data.map(item => (
 						<div
