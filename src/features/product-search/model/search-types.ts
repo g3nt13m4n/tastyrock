@@ -10,22 +10,27 @@ interface ISearchType extends ISelectItem {}
 export const searchTypes: ISearchType[] = [
 	{
 		value: '1',
-		icon: IconRifle
+		icon: IconRifle,
+		label: 'filters.type.assault_rifles'
 	},
 	{
 		value: '2',
-		icon: IconSniperRifle
+		icon: IconSniperRifle,
+		label: 'filters.type.sniper_rifles'
 	},
 	{
 		value: '3',
-		icon: IconPistol
+		icon: IconPistol,
+		label: 'filters.type.pistols'
 	},
 	{
 		value: '4',
-		icon: IconSmg
+		icon: IconSmg,
+		label: 'filters.type.smg'
 	},
 	{
 		value: '5',
-		icon: IconKnife
+		icon: IconKnife,
+		label: 'filters.type.knives'
 	}
 ]
