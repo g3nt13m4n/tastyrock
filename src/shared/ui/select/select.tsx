@@ -1,6 +1,10 @@
+'use client'
+
 import { SelectProps as BaseSelectProps, Select as NSelect, SelectItem } from '@nextui-org/react'
+import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import React, { FC, Fragment } from 'react'
+import { FC, SVGProps, useEffect, useRef, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
@@ -25,12 +29,27 @@ const selectVariants = tv({
 
 export interface ISelectItem {
 	value: string
-	icon?: string | React.FC<React.SVGProps<SVGSVGElement>>
+	icon?: string | FC<SVGProps<SVGSVGElement>>
 	label?: string
 }
 
+type OverlayPlacement =
+	| 'top'
+	| 'top-start'
+	| 'top-end'
+	| 'right'
+	| 'right-start'
+	| 'right-end'
+	| 'bottom'
+	| 'bottom-start'
+	| 'bottom-end'
+	| 'left'
+	| 'left-start'
+	| 'left-end'
+
 type ClassnamesKeys =
 	| 'base'
+	| 'base_wrapper'
 	| 'trigger'
 	| 'trigger_icon'
 	| 'wrapper_inner'
@@ -50,109 +69,146 @@ interface SelectProps extends VariantProps<typeof selectVariants>, Omit<BaseSele
 	onChangeValue: (value: string) => void
 	classNames?: ClassnamesConfig<ClassnamesKeys>
 	disableSelectorIcon?: boolean
+	disableSelectedIcon?: boolean
+	disableSelectedLabel?: boolean
+	withTranslation?: boolean
+	placement?: OverlayPlacement
+	isPopoverInContainer?: boolean
 }
 
 const Select: FC<SelectProps> = props => {
-	const { className, items, value, onChangeValue, classNames, disableSelectorIcon = false } = props
+	const {
+		className,
+		items,
+		value,
+		onChangeValue,
+		classNames,
+		disableSelectorIcon = false,
+		disableSelectedIcon = false,
+		disableSelectedLabel = false,
+		withTranslation = true,
+		isPopoverInContainer = false
+	} = props
+
+	const t = useTranslations()
+	const [update, setUpdate] = useState(false)
+
+	const ref = useRef(null)
+	console.log('ref: ', ref)
+
+	useEffect(() => {
+		if (ref.current) {
+			setUpdate(!update)
+		}
+	}, [])
 
 	return (
-		<NSelect
-			aria-label='select'
-			items={items}
-			className={className}
-			classNames={{
-				base: [cls.base, selectVariants(props), classNames?.base],
-				innerWrapper: [cls.wrapper_inner, classNames?.wrapper_inner],
-				trigger: [cls.trigger, classNames?.trigger],
-				selectorIcon: [cls.trigger_icon, classNames?.trigger_icon, disableSelectorIcon && 'hidden'],
-				listbox: [cls.listbox, classNames?.listbox],
-				listboxWrapper: [cls.listbox_wrapper, classNames?.listbox_wrapper],
-				label: [cls.label, classNames?.label],
-				description: ['SELECT_DESCRIPTION'],
-				errorMessage: ['SELECT_ERROR_MESSAGE'],
-				helperWrapper: ['SELECT_HELPER_WRAPPER'],
-				mainWrapper: ['SELECT_MAIN_WRAPPER'],
-				popoverContent: ['SELECT_POPOVER_CONTENT'],
-				spinner: ['SELECT_SPINNER'],
-				value: ['SELECT_VALUE']
-			}}
-			popoverProps={{
-				classNames: {
-					base: [cls.popover, selectVariants(props), classNames?.popover],
-					content: [cls.content, classNames?.content],
-					trigger: ['POPOVER_TRIGGER'],
-					arrow: ['POPOVER_ARROW'],
-					backdrop: ['POPOVER_BACKDROP']
-				}
-			}}
-			listboxProps={{
-				itemClasses: {
-					base: [cls.item, classNames?.item],
-					selectedIcon: [cls.item_icon_selected, classNames?.item_icon_selected],
-					title: ['LISTBOX_TITLE'],
-					wrapper: ['LISTBOX_WRAPPER'],
-					shortcut: ['LISTBOX_SHORTCUT'],
-					description: ['LISTBOX_DESCRIPTION']
-				}
-			}}
-			selectedKeys={[value.value]}
-			onSelectionChange={value => {
-				onChangeValue(value.currentKey as string)
-			}}
-			selectorIcon={!disableSelectorIcon ? <IconTriangleDown /> : undefined}
-			renderValue={items => {
-				return items?.map(item => (
-					<Fragment
-						key={item.key}
-						aria-label={item.data?.label}
-					>
-						{item.data?.icon && (
-							<div className={cls.item_icon}>
-								{typeof item.data.icon === 'string' ? (
-									<Image
-										fill
-										sizes='100%'
-										src={item.data.icon}
-										alt='ru'
-									/>
-								) : (
-									<item.data.icon />
-								)}
-							</div>
-						)}
-						<div className={cls.item_label}>{value.label}</div>
-					</Fragment>
-				))
-			}}
+		<div
+			ref={ref}
+			className={clsx(cls.base_wrapper, classNames?.base_wrapper, isPopoverInContainer && cls._popover_width_auto)}
 		>
-			{item => (
-				<SelectItem
-					key={item.value}
-					textValue={item.label}
-					aria-label={item.label}
-					aria-labelledby={item.label}
-					startContent={
-						item.icon && (
-							<div className={cls.item_icon}>
-								{typeof item.icon === 'string' ? (
-									<Image
-										width={40}
-										height={40}
-										src={item.icon}
-										alt={item.label || ''}
-										className={cls.item_icon}
-									/>
-								) : (
-									<item.icon />
-								)}
-							</div>
-						)
+			<NSelect
+				aria-label='select'
+				items={items}
+				className={className}
+				classNames={{
+					base: [cls.base, selectVariants(props), classNames?.base],
+					innerWrapper: [cls.wrapper_inner, classNames?.wrapper_inner],
+					trigger: [cls.trigger, classNames?.trigger],
+					selectorIcon: [cls.trigger_icon, classNames?.trigger_icon, disableSelectorIcon && 'hidden'],
+					listbox: [cls.listbox, classNames?.listbox],
+					listboxWrapper: [cls.listbox_wrapper, classNames?.listbox_wrapper],
+					label: [cls.label, classNames?.label],
+					description: ['SELECT_DESCRIPTION'],
+					errorMessage: ['SELECT_ERROR_MESSAGE'],
+					helperWrapper: ['SELECT_HELPER_WRAPPER'],
+					mainWrapper: ['SELECT_MAIN_WRAPPER'],
+					popoverContent: ['SELECT_POPOVER_CONTENT'],
+					spinner: ['SELECT_SPINNER']
+				}}
+				popoverProps={{
+					portalContainer: isPopoverInContainer ? ref.current || undefined : undefined,
+					placement: 'bottom-start',
+					classNames: {
+						base: [cls.popover, selectVariants(props), classNames?.popover],
+						content: [cls.content, classNames?.content],
+						trigger: ['POPOVER_TRIGGER'],
+						arrow: ['POPOVER_ARROW'],
+						backdrop: ['POPOVER_BACKDROP']
 					}
-				>
-					<span className={cls.item_label}>{item.label}</span>
-				</SelectItem>
-			)}
-		</NSelect>
+				}}
+				listboxProps={{
+					itemClasses: {
+						base: [cls.item, classNames?.item],
+						selectedIcon: [cls.item_icon_selected, classNames?.item_icon_selected],
+						title: ['LISTBOX_TITLE'],
+						wrapper: ['LISTBOX_WRAPPER'],
+						shortcut: ['LISTBOX_SHORTCUT'],
+						description: ['LISTBOX_DESCRIPTION']
+					}
+				}}
+				selectedKeys={[value.value]}
+				onSelectionChange={value => {
+					onChangeValue(value.currentKey as string)
+				}}
+				selectorIcon={!disableSelectorIcon ? <IconTriangleDown /> : undefined}
+				renderValue={items => {
+					return items?.map(item => (
+						<div
+							key={item.key}
+							aria-label={item.data?.label}
+							className={cls.value}
+						>
+							{item.data?.icon && !disableSelectedIcon && (
+								<div className={cls.item_icon}>
+									{typeof item.data.icon === 'string' ? (
+										<Image
+											fill
+											sizes='100%'
+											src={item.data.icon}
+											alt='ru'
+										/>
+									) : (
+										<item.data.icon />
+									)}
+								</div>
+							)}
+							{!disableSelectedLabel && (
+								<div className={cls.item_label}>{withTranslation ? t(value.label) : value.label}</div>
+							)}
+						</div>
+					))
+				}}
+			>
+				{item => (
+					<SelectItem
+						key={item.value}
+						textValue={item.label}
+						aria-label={item.label}
+						aria-labelledby={item.label}
+						startContent={
+							item.icon && (
+								<div className={cls.item_icon}>
+									{typeof item.icon === 'string' ? (
+										<Image
+											width={40}
+											height={40}
+											src={item.icon}
+											alt={item.label || ''}
+											className={cls.item_icon}
+										/>
+									) : (
+										<item.icon />
+									)}
+								</div>
+							)
+						}
+					>
+						<span className={cls.item_label}>{withTranslation ? t(item.label) : item.label}</span>
+					</SelectItem>
+				)}
+			</NSelect>
+		</div>
 	)
 }
 

@@ -40,6 +40,9 @@ export const SearchInput: FC<SearchInputProps> = ({ classNames }) => {
 				value={getSearchType(searchType)}
 				onChangeValue={setSearchType}
 				disableSelectorIcon
+				disableSelectedLabel
+				placement='bottom-start'
+				isPopoverInContainer
 			/>
 			<Input
 				value={value}

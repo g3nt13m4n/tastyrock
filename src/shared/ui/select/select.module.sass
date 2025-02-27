@@ -1,5 +1,9 @@
 .base
   width: auto
+  &_wrapper
+    &._popover_width_auto
+      [data-slot="popover"]
+        width: auto !important
 
 .wrapper_inner
   width: auto
@@ -9,6 +13,11 @@
   gap: 8px
   &_icon
     position: static
+
+.value
+  display: flex
+  align-items: center
+  gap: 8px
 
 .theme_1
   .trigger
