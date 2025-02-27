@@ -1,0 +1,48 @@
+.base
+  width: auto
+
+.wrapper_inner
+  width: auto
+  flex-grow: 1
+
+.trigger
+  gap: 8px
+  &_icon
+    position: static
+
+.theme_1
+  .trigger
+    @apply bg-secondary-1
+    &_icon
+      color: #625E70
+  .item
+    &_label
+      @apply font-primary-med
+      color: #7f7d8c
+    &_icon
+      flex-shrink: 0
+      width: 24px
+      height: 24px
+      color: #ffffff
+
+.popover
+  &.theme_1
+    .content
+      @apply bg-secondary-1
+    .item
+      &[data-hover="true"], &[data-focus="true"], &[data-selected="true"], &[data-selectable="true"]:focus
+        background-color: #484651
+      &_icon
+        &_selected
+          display: none
+
+.type_1
+  .trigger
+    border-radius: 6px
+    height: 44px
+  .content
+    border-radius: 6px
+    padding: 3px
+    .item
+      border-radius: 6px
+      padding: 6px
