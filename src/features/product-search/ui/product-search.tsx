@@ -1,3 +1,4 @@
+import { searchTypes } from '../model/search-types'
 import { useProductsSearch } from '../model/use-product-search'
 import { Spinner } from '@nextui-org/react'
 import clsx from 'clsx'
@@ -6,24 +7,40 @@ import { FC, useState } from 'react'
 
 import IconClose from '@/shared/assets/icons/icon-close.svg'
 import IconSearch from '@/shared/assets/icons/icon-search.svg'
+import { ClassnamesConfig } from '@/shared/types/utility'
 import Button from '@/shared/ui/button/button'
 import { Input } from '@/shared/ui/input/input'
+import Select from '@/shared/ui/select/select'
 
 import cls from './product-search.module.sass'
 
+type ClassnamesKeys = 'base' | 'input_base'
+
 interface SearchInputProps {
-	className?: string
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 }
 
-export const SearchInput: FC<SearchInputProps> = ({ className }) => {
+export const SearchInput: FC<SearchInputProps> = ({ classNames }) => {
 	const [value, setValue] = useState('')
 	const { data, error, isFetching } = useProductsSearch({
 		searchValue: value
 	})
 
+	const [searchType, setSearchType] = useState('1')
+
+	const getSearchType = (value: string) => {
+		return searchTypes.find(item => item.value === value) || searchTypes[0]
+	}
+
 	const t = useTranslations()
 	return (
-		<div className={clsx(cls.base, className)}>
+		<div className={clsx(cls.base, 'flex items-center gap-4', classNames?.base)}>
+			<Select
+				items={searchTypes}
+				value={getSearchType(searchType)}
+				onChangeValue={setSearchType}
+				disableSelectorIcon
+			/>
 			<Input
 				value={value}
 				onChange={setValue}
@@ -60,7 +77,7 @@ export const SearchInput: FC<SearchInputProps> = ({ className }) => {
 					</>
 				}
 				classNames={{
-					base: [cls.base, className],
+					base: clsx(cls.base, classNames?.input_base),
 					inputWrapper: cls.input_wrapper,
 					input: cls.input
 				}}
