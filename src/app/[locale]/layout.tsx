@@ -22,7 +22,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 	return (
 		<html lang={locale}>
 			<RootHead />
-			<body>
+			<body className='scrollbar-2'>
 				<Providers
 					intl={{
 						timeZone,
