@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { Footer } from '@/widgets/footer/ui/footer'
 import Header from '@/widgets/header/ui/header'
 import { Sidebar } from '@/widgets/sidebar/sidebar'
 
@@ -13,7 +14,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 					<div className='pr-[14px] lg:px-[14px] lg:pt-[14px]'>{children}</div>
 				</div>
 			</div>
-			{/* <Footer /> */}
+			<Footer />
 		</div>
 	)
 }

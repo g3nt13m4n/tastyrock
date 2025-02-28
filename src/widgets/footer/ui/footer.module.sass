@@ -1,0 +1,73 @@
+.base
+  position: relative
+  border-top: 1px solid #25232E
+  padding-top: 30px
+  padding-left: 45px
+  padding-right: 45px
+  padding-bottom: 30px
+
+.backpic
+  position: absolute
+  z-index: 1
+  bottom: 0
+  right: 15%
+  max-width: 420px
+  width: 100%
+
+.pic
+  position: absolute
+  z-index: 2
+  bottom: 0
+  right: 25%
+  max-width: 370px
+  width: 100%
+
+.inner
+  display: flex
+  justify-content: space-between
+  gap: 16px
+  position: relative
+  z-index: 3
+
+.nav
+  &_title
+    @apply font-primary-bold
+    font-size: 13px
+    color: #fff
+  &_list
+    li
+      margin-top: 20px
+      line-height: 1
+  &_link
+    @apply font-primary-reg
+    font-size: 13px
+    color: #6b677e
+    transition: color 0.15s
+    &:hover
+      @apply text-primary
+
+.logo
+  max-width: 165px
+  width: 100%
+
+@media ( max-width: 1024px )
+  .base
+    padding-left: 20px
+    padding-right: 20px
+    padding-bottom: 100px
+
+  .backpic
+    right: 0
+  .pic
+    right: 5%
+    max-width: 300px
+
+@media ( max-width: 991px )
+  .inner
+    flex-direction: column
+    align-items: start
+
+@media ( max-width: 640px )
+  .nav
+    &_list
+      margin-top: 12px
