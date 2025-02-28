@@ -94,7 +94,6 @@ const Select: FC<SelectProps> = props => {
 	const [update, setUpdate] = useState(false)
 
 	const ref = useRef(null)
-	console.log('ref: ', ref)
 
 	useEffect(() => {
 		if (ref.current) {
