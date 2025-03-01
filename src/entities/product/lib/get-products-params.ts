@@ -1,16 +1,22 @@
-import { IState } from '@/entities/filters/model/types'
+import { IState as FilterStore } from '@/entities/filters/model/types'
+import { IStore as SortStore } from '@/entities/sort/model/types'
 
 const subtypeParameter = {
 	title: 'asset.names.full_like',
 	type: 'asset.type'
 }
 
+const sortParameter = {
+	price: 'pricing.computed',
+	float: 'asset.float'
+}
+
 const getParamsFromArray = (array: string[], key: string) => {
 	return array.length ? array.map(item => `${key}=${item}`).join('&') : ''
 }
 
-export function getProductsParams(filters: Partial<IState>) {
-	const mappingFilters = {
+export function getProductsParams(filters: Partial<FilterStore>, sort: string) {
+	const mappingParams = {
 		price_gte: filters?.price?.[0] ? `pricing.computed_gte=${filters.price[0]}` : '',
 		price_lte: filters?.price?.[1] ? `pricing.computed_lte=${filters.price[1]}` : '',
 		discount: filters.withDiscount ? 'pricing.discount_gte=0' : '',
@@ -28,10 +34,12 @@ export function getProductsParams(filters: Partial<IState>) {
 		hasCharms: filters.hasCharms ? 'keychains_like=.' : '',
 		isSouvenir: filters.isSouvenir ? 'asset.isSouvenir=true' : '',
 		collections: getParamsFromArray(filters.collections || [], 'asset.collection.name_like'),
-		deliverySpeed: getParamsFromArray(filters.deliverySpeed || [], 'seller.delivery.speed')
+		deliverySpeed: getParamsFromArray(filters.deliverySpeed || [], 'seller.delivery.speed'),
+		sort: sort ? `_sort=${sortParameter[sort.split(':')[0] as keyof typeof sortParameter]}` : '',
+		order: sort ? `_order=${sort.split(':')[1]}` : ''
 	}
 
-	const params = Object.values(mappingFilters)
+	const params = Object.values(mappingParams)
 		.map((value, index) => {
 			if (!value) return ''
 			return value
