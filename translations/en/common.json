@@ -130,6 +130,15 @@
 			"fast": "~ 15 minutes"
 		}
 	},
+	"sort": {
+		"newest": "Newest",
+		"price_asc": "Price: Min",
+		"price_desc": "Price: Max",
+		"float_asc": "Float: Min",
+		"float_desc": "Float: Max",
+		"asc": "Min",
+		"desc": "Max"
+	},
 	"system_messages": {
 		"products_not_found": {
 			"title": "Nothing was found",

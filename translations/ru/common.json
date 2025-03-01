@@ -130,6 +130,15 @@
 			"fast": "Около 15 минут"
 		}
 	},
+	"sort": {
+		"newest": "Новые",
+		"price_asc": "Цена: Min",
+		"price_desc": "Цена: Max",
+		"float_asc": "Float: Min",
+		"float_desc": "Float: Max",
+		"asc": "Мин",
+		"desc": "Макс"
+	},
 	"system_messages": {
 		"products_not_found": {
 			"title": "Ничего не найдено",
