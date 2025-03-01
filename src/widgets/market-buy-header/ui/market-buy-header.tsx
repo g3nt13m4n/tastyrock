@@ -6,6 +6,7 @@ import { FC, memo, useCallback } from 'react'
 
 import { useInfinityProducts } from '@/features/product-list/model/use-infinity-products'
 import { SearchInput } from '@/features/product-search/ui/product-search'
+import { ProductSort } from '@/features/product-sort/ui/product-sort'
 
 import { RefreshButton } from '@/entities/refresh-button/ui/refresh-button'
 
@@ -13,12 +14,13 @@ import cls from './market-buy-header.module.sass'
 
 interface MarketBuyHeaderProps {
 	className?: string
+	sortId?: string
 	onRefetch?: () => void
 }
 
-export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRefetch }) => {
+export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRefetch, sortId = '' }) => {
 	const queryClient = useQueryClient()
-	const { resetInfinityProducts, refetch } = useInfinityProducts()
+	const { resetInfinityProducts, refetch } = useInfinityProducts({ sortId: sortId })
 
 	const handleRefetch = useCallback(async () => {
 		resetInfinityProducts(queryClient)
@@ -30,6 +32,7 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRe
 			<div className='flex items-center gap-4'>
 				<SearchInput classNames={{ input_base: cls.search }} />
 				<RefreshButton onClick={handleRefetch} />
+				<ProductSort id={sortId} />
 			</div>
 		</div>
 	)

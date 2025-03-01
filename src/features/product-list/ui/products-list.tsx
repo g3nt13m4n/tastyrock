@@ -15,10 +15,13 @@ import { ProductsNotFound } from './products-not-found'
 
 interface ProductsListProps {
 	className?: string
+	sortId?: string
 }
 
-export const ProductsList: FC<ProductsListProps> = ({ className }) => {
-	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts()
+export const ProductsList: FC<ProductsListProps> = ({ className, sortId = '' }) => {
+	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts({
+		sortId
+	})
 	const containerRef = useRef<HTMLDivElement>(null)
 	const triggerRef = useRef<HTMLDivElement>(null)
 

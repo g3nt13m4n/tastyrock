@@ -14,7 +14,7 @@ interface ProductsErrorProps {
 }
 
 export const ProductsError: FC<ProductsErrorProps> = ({ error }) => {
-	console.log('error: ', error)
+	console.error(error)
 	const t = useTranslations()
 	return (
 		<ScreenMessage
