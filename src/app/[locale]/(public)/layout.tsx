@@ -7,7 +7,7 @@ import { Sidebar } from '@/widgets/sidebar/sidebar'
 const Layout = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<div className='layout-main'>
-			<div className='layout-inner min-h-screen grid grid-cols-[120px_1fr] lg:grid-cols-1'>
+			<div className='layout-inner min-h-screen grid grid-cols-[120px_1fr] xl:grid-cols-[100px_1fr] lg:grid-cols-1'>
 				<Sidebar />
 				<div className='layout-content'>
 					<Header />
