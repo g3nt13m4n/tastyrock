@@ -1,6 +1,6 @@
 'use client'
 
-import { SelectProps as BaseSelectProps, Select as NSelect, SelectItem } from '@nextui-org/react'
+import { SelectProps as BaseSelectProps, Select as NSelect, SelectItem } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'

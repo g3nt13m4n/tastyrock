@@ -1,8 +1,8 @@
-import { nextui } from '@nextui-org/react'
+import { heroui } from '@heroui/react'
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-	content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', './node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}'],
+	content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', './node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}'],
 	theme: {
 		screens: {
 			'3xl': { max: '1600px' },
@@ -38,6 +38,6 @@ const config: Config = {
 			}
 		}
 	},
-	plugins: [nextui()]
+	plugins: [heroui()]
 }
 export default config

@@ -22,7 +22,7 @@ export const ProductsNotFound = () => {
 					classNames={{
 						base: cls.screen_message_button
 					}}
-					onClick={resetFilters}
+					onPress={resetFilters}
 				>
 					{t('filters.reset.full')}
 				</Button>

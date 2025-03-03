@@ -1,6 +1,6 @@
 'use client'
 
-import { ButtonProps as BaseButtonProps, Ripple, Spinner, useButton } from '@nextui-org/react'
+import { ButtonProps as BaseButtonProps, Ripple, Spinner, useButton } from '@heroui/react'
 import clsx from 'clsx'
 import { forwardRef } from 'react'
 import React from 'react'

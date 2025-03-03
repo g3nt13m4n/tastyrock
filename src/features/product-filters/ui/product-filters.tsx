@@ -1,7 +1,7 @@
 'use client'
 
 import { filtersConfig } from '../model/config'
-import { Accordion, AccordionItem } from '@nextui-org/react'
+import { Accordion, AccordionItem } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
@@ -63,7 +63,7 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 						base: [cls.btn, 'w-full']
 					}}
 					isDisabled={isDefault}
-					onClick={resetFilters}
+					onPress={resetFilters}
 				>
 					{t('filters.reset.short')}
 				</Button>

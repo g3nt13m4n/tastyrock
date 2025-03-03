@@ -1,5 +1,5 @@
-import { OverlayPlacement } from '@nextui-org/aria-utils'
-import { Popover as NPopover, PopoverContent, PopoverTrigger } from '@nextui-org/react'
+import { Popover as NPopover, PopoverContent, PopoverTrigger } from '@heroui/react'
+import { OverlayPlacement } from '@nextui/aria-utils'
 import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'

@@ -1,7 +1,7 @@
 'use client'
 
 import { profileNavList } from '../model/navigation'
-import { Popover, PopoverContent, PopoverTrigger } from '@nextui-org/react'
+import { Popover, PopoverContent, PopoverTrigger } from '@heroui/react'
 import clsx from 'clsx'
 import Image from 'next/image'
 import { FC } from 'react'

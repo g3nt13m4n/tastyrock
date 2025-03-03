@@ -1,7 +1,7 @@
 'use client'
 
 import { useInfinityProducts } from '../model/use-infinity-products'
-import { Spinner } from '@nextui-org/react'
+import { Spinner } from '@heroui/react'
 import { useInViewport } from 'ahooks'
 import clsx from 'clsx'
 import { FC, useEffect, useRef } from 'react'

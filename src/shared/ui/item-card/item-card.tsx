@@ -210,7 +210,7 @@ export const ItemCard: FC<ItemCardProps> = ({ className, data }) => {
 						classNames={{
 							base: clsx(cls.btn_buy, inCart && cls._active)
 						}}
-						onClick={() => setInCart(!inCart)}
+						onPress={() => setInCart(!inCart)}
 					>
 						$ {data.pricing.computed}
 					</Button>

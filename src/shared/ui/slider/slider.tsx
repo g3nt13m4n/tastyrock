@@ -1,4 +1,4 @@
-import { Slider as NextSlider, SliderValue } from '@nextui-org/react'
+import { Slider as NextSlider, SliderValue } from '@heroui/react'
 import { FC, ReactNode } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 

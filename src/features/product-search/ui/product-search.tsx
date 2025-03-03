@@ -1,6 +1,6 @@
 import { searchTypes } from '../model/search-types'
 import { useProductsSearch } from '../model/use-product-search'
-import { Spinner } from '@nextui-org/react'
+import { Spinner } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC, useState } from 'react'
@@ -54,7 +54,7 @@ export const SearchInput: FC<SearchInputProps> = ({ classNames }) => {
 						{value && (
 							<Button
 								classNames={{ base: cls.input_btn }}
-								onClick={() => setValue('')}
+								onPress={() => setValue('')}
 							>
 								<IconClose className={cls.input_icon} />
 							</Button>

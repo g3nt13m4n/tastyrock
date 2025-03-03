@@ -35,7 +35,7 @@ export const RefreshButton: FC<RefreshButtonProps> = ({
 
 	return (
 		<Button
-			onClick={debouncedHandleClick}
+			onPress={debouncedHandleClick}
 			className={clsx(cls.base, className, isActive && cls._active)}
 		>
 			<IconRefresh />

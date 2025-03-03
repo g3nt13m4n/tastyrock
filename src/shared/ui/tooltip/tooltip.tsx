@@ -1,5 +1,5 @@
 import { Tooltip as NTooltip } from '@heroui/tooltip'
-import { OverlayPlacement } from '@nextui-org/aria-utils'
+import { OverlayPlacement } from '@nextui/aria-utils'
 import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'

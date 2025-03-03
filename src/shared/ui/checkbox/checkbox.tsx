@@ -1,4 +1,4 @@
-import { Checkbox as NCheckbox, CheckboxProps as NCheckboxProps } from '@nextui-org/react'
+import { Checkbox as NCheckbox, CheckboxProps as NCheckboxProps } from '@heroui/react'
 import { FC, ReactNode } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 

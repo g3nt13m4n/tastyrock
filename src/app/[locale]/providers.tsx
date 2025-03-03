@@ -1,6 +1,6 @@
 'use client'
 
-import { NextUIProvider } from '@nextui-org/react'
+import { HeroUIProvider } from '@heroui/react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import React from 'react'
@@ -21,7 +21,7 @@ interface Props {
 export const Providers = ({ children, intl }: Props) => {
 	return (
 		<AppQueryClientProvider>
-			<NextUIProvider>
+			<HeroUIProvider>
 				<NextIntlClientProvider
 					messages={intl.messages}
 					locale={intl.locale}
@@ -29,7 +29,7 @@ export const Providers = ({ children, intl }: Props) => {
 				>
 					<MediaProvider>{children}</MediaProvider>
 				</NextIntlClientProvider>
-			</NextUIProvider>
+			</HeroUIProvider>
 			<ReactQueryDevtools />
 		</AppQueryClientProvider>
 	)

@@ -1,5 +1,5 @@
 import { rarityConfig } from '../model/data'
-import { CheckboxGroup } from '@nextui-org/react'
+import { CheckboxGroup } from '@heroui/react'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 

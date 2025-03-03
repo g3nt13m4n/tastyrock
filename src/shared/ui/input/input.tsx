@@ -1,4 +1,4 @@
-import { Input as NextInput, InputProps as NextInputProps } from '@nextui-org/react'
+import { Input as NextInput, InputProps as NextInputProps } from '@heroui/react'
 import { ReactNode, forwardRef } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 

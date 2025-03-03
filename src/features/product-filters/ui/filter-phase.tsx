@@ -1,5 +1,5 @@
 import { phaseConfig } from '../model/data'
-import { CheckboxGroup } from '@nextui-org/react'
+import { CheckboxGroup } from '@heroui/react'
 import { FC } from 'react'
 
 import { useFilterStore } from '@/entities/filters/model/store'

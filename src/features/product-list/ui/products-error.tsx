@@ -27,7 +27,7 @@ export const ProductsError: FC<ProductsErrorProps> = ({ error }) => {
 					classNames={{
 						base: cls.screen_message_button
 					}}
-					onClick={() => window.location.reload()}
+					onPress={() => window.location.reload()}
 				>
 					{t('labels.refresh_page')}
 				</Button>

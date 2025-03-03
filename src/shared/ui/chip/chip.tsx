@@ -1,4 +1,4 @@
-import { Chip as NChip } from '@nextui-org/react'
+import { Chip as NChip } from '@heroui/react'
 import { FC, ReactNode } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
