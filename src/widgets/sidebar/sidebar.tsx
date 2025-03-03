@@ -34,7 +34,7 @@ export const Sidebar: FC<SidebarProps> = ({ className }) => {
 			</div>
 			<span
 				className={clsx(
-					'font-primary-med text-xs duration-200 group-hover:text-white',
+					'font-primary-med text-xs text-center duration-200 group-hover:text-white',
 					pathname === item.link ? 'text-white' : 'text-[#b5b9c8]'
 				)}
 			>
