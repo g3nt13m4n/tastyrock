@@ -10,8 +10,8 @@ import React from 'react'
 import IconAngleDown from '@/shared/assets/icons/icon-angle-down.svg'
 import { Link } from '@/shared/config/i18n/navigation'
 
-import { HeaderProfileNavItem } from './header-profile-nav-item'
-import cls from './header-profile.module.sass'
+import { ProfileMenuItem } from './profile-menu-item'
+import cls from './profile-menu.module.sass'
 
 interface HeaderProfileProps {
 	className?: string
@@ -21,7 +21,7 @@ export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
 	const navList = profileNavList.map(item => {
 		if (item.type === 'modal') {
 			return (
-				<HeaderProfileNavItem
+				<ProfileMenuItem
 					key={item.src}
 					label={item.label}
 					icon={item.icon}
@@ -33,7 +33,7 @@ export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
 				href={item.src}
 				key={item.src}
 			>
-				<HeaderProfileNavItem
+				<ProfileMenuItem
 					label={item.label}
 					icon={item.icon}
 				/>

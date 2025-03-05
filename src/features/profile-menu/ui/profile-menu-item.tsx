@@ -3,13 +3,13 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
-import cls from './header-profile.module.sass'
+import cls from './profile-menu.module.sass'
 
-interface HeaderProfileNavItemProps extends Omit<IProfileNavItem, 'type' | 'src'> {
+interface ProfileMenuItemProps extends Omit<IProfileNavItem, 'type' | 'src'> {
 	className?: string
 }
 
-export const HeaderProfileNavItem: FC<HeaderProfileNavItemProps> = ({ className, icon: Icon, label }) => {
+export const ProfileMenuItem: FC<ProfileMenuItemProps> = ({ className, icon: Icon, label }) => {
 	const t = useTranslations()
 	return (
 		<div className={clsx(cls.item, className)}>
