@@ -1,0 +1,44 @@
+'use client'
+
+import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
+import Link from 'next/link'
+import { FC } from 'react'
+
+import { mainNavList } from '@/entities/main-nav/model/config'
+
+import { usePathname } from '@/shared/config/i18n/navigation'
+
+import cls from './mobile-menu.module.sass'
+
+interface MobileMenuNavProps {
+	className?: string
+}
+
+export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className }) => {
+	const t = useTranslations('nav')
+	const pathname = usePathname()
+	return (
+		<div className={clsx(cls.nav, className)}>
+			{mainNavList.map(item => (
+				<Link
+					key={item.title}
+					href={item.link}
+					className='py-2 flex items-center gap-2'
+				>
+					<div className='shrink-0 w-5 h-5 flex items-center justify-center'>
+						<item.icon className={pathname === item.link ? 'text-primary' : 'text-[#75747d]'} />
+					</div>
+					<span
+						className={clsx(
+							'font-primary-med text-xs text-center',
+							pathname === item.link ? 'text-white' : 'text-[#b5b9c8]'
+						)}
+					>
+						{t(item.title)}
+					</span>
+				</Link>
+			))}
+		</div>
+	)
+}
