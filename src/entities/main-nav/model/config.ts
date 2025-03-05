@@ -9,7 +9,7 @@ interface ISidebaritem {
 	icon: React.ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>>
 }
 
-export const sibebarList: ISidebaritem[] = [
+export const mainNavList: ISidebaritem[] = [
 	{
 		title: 'store',
 		link: AppRoutes.STORE,

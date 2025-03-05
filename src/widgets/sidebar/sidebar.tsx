@@ -4,10 +4,10 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
+import { mainNavList } from '@/entities/main-nav/model/config'
+
 import { Link, usePathname } from '@/shared/config/i18n/navigation'
 import { Media } from '@/shared/ui/media/media'
-
-import { sibebarList } from './config'
 
 interface SidebarProps {
 	className?: string
@@ -17,7 +17,7 @@ export const Sidebar: FC<SidebarProps> = ({ className }) => {
 	const pathname = usePathname()
 	const t = useTranslations('nav')
 
-	const sidebarList = sibebarList.map(item => (
+	const sidebarList = mainNavList.map(item => (
 		<Link
 			key={item.title}
 			href={item.link}
