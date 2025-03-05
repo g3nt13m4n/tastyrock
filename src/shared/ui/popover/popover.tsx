@@ -1,5 +1,4 @@
 import { Popover as NPopover, PopoverContent, PopoverTrigger } from '@heroui/react'
-import { OverlayPlacement } from '@nextui/aria-utils'
 import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
@@ -22,7 +21,7 @@ interface PopoverProps extends VariantProps<typeof popoverVariants> {
 	classNames?: ClassnamesConfig<ClassnamesKeys>
 	children: ReactNode
 	content: ReactNode
-	placement?: OverlayPlacement
+	placement?: 'bottom' | 'bottom-start' | 'bottom-end' | 'top' | 'top-start' | 'top-end'
 	offset?: number
 	action?: 'click' | 'hover'
 	triggerScaleOnOpen?: boolean

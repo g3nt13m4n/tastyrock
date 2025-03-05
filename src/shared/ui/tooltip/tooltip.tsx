@@ -1,5 +1,4 @@
-import { Tooltip as NTooltip } from '@heroui/tooltip'
-import { OverlayPlacement } from '@nextui/aria-utils'
+import { Tooltip as NTooltip } from '@heroui/react'
 import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
@@ -22,7 +21,7 @@ interface TooltipProps extends VariantProps<typeof popoverVariants> {
 	classNames?: ClassnamesConfig<ClassnamesKeys>
 	children: ReactNode
 	content: ReactNode
-	placement?: OverlayPlacement
+	placement?: 'bottom' | 'bottom-start' | 'bottom-end' | 'top' | 'top-start' | 'top-end'
 	offset?: number
 	triggerScaleOnOpen?: boolean
 	delay?: number

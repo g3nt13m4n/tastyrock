@@ -61,6 +61,7 @@ type ClassnamesKeys =
 	| 'label'
 	| 'popover'
 	| 'content'
+	| 'value'
 
 interface SelectProps extends VariantProps<typeof selectVariants>, Omit<BaseSelectProps, 'value' | 'children'> {
 	className?: string
@@ -116,8 +117,9 @@ const Select: FC<SelectProps> = props => {
 					trigger: [cls.trigger, classNames?.trigger],
 					selectorIcon: [cls.trigger_icon, classNames?.trigger_icon, disableSelectorIcon && 'hidden'],
 					listbox: [cls.listbox, classNames?.listbox],
-					listboxWrapper: [cls.listbox_wrapper, classNames?.listbox_wrapper],
+					listboxWrapper: [cls.listbox_wrapper, classNames?.listbox_wrapper, 'scrollbar-2'],
 					label: [cls.label, classNames?.label],
+					value: [cls.value, classNames?.value],
 					description: ['SELECT_DESCRIPTION'],
 					errorMessage: ['SELECT_ERROR_MESSAGE'],
 					helperWrapper: ['SELECT_HELPER_WRAPPER'],
@@ -141,7 +143,6 @@ const Select: FC<SelectProps> = props => {
 						base: [cls.item, classNames?.item],
 						selectedIcon: [cls.item_icon_selected, classNames?.item_icon_selected],
 						title: ['LISTBOX_TITLE'],
-						wrapper: ['LISTBOX_WRAPPER'],
 						shortcut: ['LISTBOX_SHORTCUT'],
 						description: ['LISTBOX_DESCRIPTION']
 					}
@@ -155,7 +156,7 @@ const Select: FC<SelectProps> = props => {
 					return items?.map(item => (
 						<div
 							key={item.key}
-							aria-label={item.data?.label}
+							aria-label={withTranslation ? t(item.data?.label) : item.data?.label}
 							className={cls.value}
 						>
 							{item.data?.icon && !disableSelectedIcon && (
@@ -183,8 +184,8 @@ const Select: FC<SelectProps> = props => {
 					<SelectItem
 						key={item.value}
 						textValue={item.label}
-						aria-label={item.label}
-						aria-labelledby={item.label}
+						aria-label={withTranslation ? t(item.label) : item.label}
+						aria-labelledby={withTranslation ? t(item.label) : item.label}
 						startContent={
 							item.icon && (
 								<div className={cls.item_icon}>
