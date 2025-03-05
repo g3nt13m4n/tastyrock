@@ -54,7 +54,8 @@
 		"search": {
 			"placeholder": "Быстрый поиск"
 		},
-		"refresh_page": "Обновить страницу"
+		"refresh_page": "Обновить страницу",
+		"trades": "Трейдов"
 	},
 	"filters": {
 		"title": "Фильтры",

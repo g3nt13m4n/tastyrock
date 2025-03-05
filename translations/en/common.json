@@ -54,7 +54,8 @@
 		"search": {
 			"placeholder": "Fast search"
 		},
-		"refresh_page": "Refresh page"
+		"refresh_page": "Refresh page",
+		"trades": "Trades"
 	},
 	"filters": {
 		"title": "Filters",
