@@ -8,24 +8,50 @@
 .wrapper_inner
   width: auto
   flex-grow: 1
+  height: 100%
 
 .trigger
+  display: flex
+  align-items: center
   gap: 8px
   &_icon
     position: static
 
+.listbox
+  ul
+    display: flex
+    flex-direction: column
+
 .value
+  height: 100%
   display: flex
   align-items: center
   gap: 8px
 
+.item
+  justify-content: flex-start
+  cursor: pointer
+
 .theme_1
   .trigger
+    padding: 0 12px
     @apply bg-secondary-1
+    &[data-focus-visible="true"]
+      outline: 2px solid var(--color-primary)
+      outline-offset: 2px
     &_icon
+      width: 16px
+      height: 16px
       color: #625E70
+      transition: transform 0.15s
+      &[data-open="true"]
+        transform: rotate(180deg)
   .item
+    &[data-focus-visible="true"]
+      outline: 2px solid var(--color-primary)
+      outline-offset: 2px
     &_label
+      font-size: 14px
       @apply font-primary-med
       color: #7f7d8c
     &_icon
@@ -49,6 +75,10 @@
   .trigger
     border-radius: 6px
     height: 44px
+  .listbox
+    padding: 4px
+    ul
+      gap: 2px
   .content
     border-radius: 6px
     padding: 3px
