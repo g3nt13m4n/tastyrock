@@ -1,11 +1,12 @@
 'use client'
 
-import { profileNavList } from '../model/navigation'
 import { Popover, PopoverContent, PopoverTrigger } from '@heroui/react'
 import clsx from 'clsx'
 import Image from 'next/image'
 import { FC } from 'react'
 import React from 'react'
+
+import { profileNavList } from '@/entities/profile-nav/model/navigation'
 
 import IconAngleDown from '@/shared/assets/icons/icon-angle-down.svg'
 import { Link } from '@/shared/config/i18n/navigation'

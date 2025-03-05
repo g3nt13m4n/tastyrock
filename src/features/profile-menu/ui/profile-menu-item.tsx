@@ -1,7 +1,8 @@
-import { IProfileNavItem } from '../model/types'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
+
+import { IProfileNavItem } from '@/entities/profile-nav/model/types'
 
 import cls from './profile-menu.module.sass'
 
