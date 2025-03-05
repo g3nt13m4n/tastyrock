@@ -4,9 +4,9 @@ import Image from 'next/image'
 
 import CurrencySwitcher from '@/features/currency-switcher/ui/currency-switcher'
 import GameSwitcher from '@/features/game-switcher/ui/game-switcher'
-import { HeaderProfile } from '@/features/header-profile/ui/header-profile'
 import LangSwitcher from '@/features/lang-switcher/ui/lang-switcher'
 import { ModeSwitcher } from '@/features/mode-switcher/ui/mode-switcher'
+import { HeaderProfile } from '@/features/profile-menu/ui/profile-menu'
 
 import { socials } from '@/entities/socials/model/items'
 
