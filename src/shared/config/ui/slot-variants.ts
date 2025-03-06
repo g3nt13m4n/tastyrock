@@ -7,7 +7,8 @@ export const slotVariants = {
 			['secondary-1']: 'secondary-1',
 			['secondary-2']: 'secondary-2',
 			['secondary-3']: 'secondary-3',
-			['secondary-4']: 'secondary-4'
+			['secondary-4']: 'secondary-4',
+			['transparent']: 'transparent'
 		}
 	}
 }
