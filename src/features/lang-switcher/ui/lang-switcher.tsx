@@ -8,12 +8,14 @@ import { FC } from 'react'
 import { LocaleType } from '@/shared/config/i18n/config'
 import { usePathname, useRouter } from '@/shared/config/i18n/navigation'
 import HeaderSelect from '@/shared/ui/header-select/header-select'
+import { SelectDrawer } from '@/shared/ui/select/select-drawer'
 
 interface LangSwitcherProps {
 	className?: string
+	isMobile?: boolean
 }
 
-const LangSwitcher: FC<LangSwitcherProps> = ({ className }) => {
+const LangSwitcher: FC<LangSwitcherProps> = ({ className, isMobile }) => {
 	const router = useRouter()
 	const pathname = usePathname()
 
@@ -28,6 +30,18 @@ const LangSwitcher: FC<LangSwitcherProps> = ({ className }) => {
 		languageObj.hideLabel = true
 		return languageObj
 	}
+
+	if (isMobile)
+		return (
+			<SelectDrawer
+				triggerTheme='secondary-2'
+				type='type-2'
+				value={getLanguageObject(locale)}
+				items={languages}
+				onChangeValue={changeLocale}
+				className={className}
+			/>
+		)
 
 	return (
 		<HeaderSelect

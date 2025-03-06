@@ -1,10 +1,13 @@
-import { Divider, Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, useDisclosure } from '@heroui/react'
+import { Divider, Drawer, DrawerBody, DrawerContent, useDisclosure } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { FC } from 'react'
 
 import { payItems } from '@/widgets/footer/model/pays'
+
+import CurrencySwitcher from '@/features/currency-switcher/ui/currency-switcher'
+import LangSwitcher from '@/features/lang-switcher/ui/lang-switcher'
 
 import { socials } from '@/entities/socials/model/items'
 
@@ -22,12 +25,12 @@ interface MobileMenuProps {
 export const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
 	const t = useTranslations()
 
-	const { isOpen, onOpenChange } = useDisclosure()
+	const { isOpen, onOpen, onOpenChange } = useDisclosure()
 
 	return (
 		<div className={clsx(cls.base, className)}>
 			<Button
-				onPress={onOpenChange}
+				onPress={onOpen}
 				theme='secondary-4'
 				classNames={{
 					base: cls.trigger
@@ -73,6 +76,11 @@ export const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
 								<MobileMenuProfile className='mt-4' />
 								<Divider className='bg-bg-2' />
 								<MobileMenuNav />
+								<Divider className='bg-bg-2' />
+								<div className='flex flex-wrap items-center gap-3'>
+									<CurrencySwitcher isMobile />
+									<LangSwitcher isMobile />
+								</div>
 								<Divider className='bg-bg-2' />
 								<div className='flex flex-wrap gap-3'>
 									{socials.map(social => (
