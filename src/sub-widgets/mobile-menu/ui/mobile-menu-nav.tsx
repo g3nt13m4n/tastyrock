@@ -31,7 +31,7 @@ export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className }) => {
 					</div>
 					<span
 						className={clsx(
-							'font-primary-med text-xs text-center',
+							'font-primary-med text-sm text-center',
 							pathname === item.link ? 'text-white' : 'text-[#b5b9c8]'
 						)}
 					>
