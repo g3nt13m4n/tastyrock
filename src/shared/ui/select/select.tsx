@@ -1,16 +1,16 @@
 'use client'
 
-import { SelectProps as BaseSelectProps, Select as NSelect, SelectItem } from '@heroui/react'
+import { Select as NSelect, SelectItem } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { FC, SVGProps, useEffect, useRef, useState } from 'react'
+import { FC, useEffect, useRef, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
-import { ClassnamesConfig } from '@/shared/types/utility'
 
 import cls from './select.module.sass'
+import { CommonSelectProps, OverlayPlacement } from './types'
 
 const selectVariants = tv({
 	variants: {
@@ -27,52 +27,7 @@ const selectVariants = tv({
 	}
 })
 
-export interface ISelectItem {
-	value: string
-	icon?: string | FC<SVGProps<SVGSVGElement>>
-	label?: string
-}
-
-type OverlayPlacement =
-	| 'top'
-	| 'top-start'
-	| 'top-end'
-	| 'right'
-	| 'right-start'
-	| 'right-end'
-	| 'bottom'
-	| 'bottom-start'
-	| 'bottom-end'
-	| 'left'
-	| 'left-start'
-	| 'left-end'
-
-type ClassnamesKeys =
-	| 'base'
-	| 'base_wrapper'
-	| 'trigger'
-	| 'trigger_icon'
-	| 'wrapper_inner'
-	| 'listbox'
-	| 'listbox_wrapper'
-	| 'item'
-	| 'item_icon'
-	| 'item_icon_selected'
-	| 'label'
-	| 'popover'
-	| 'content'
-	| 'value'
-
-interface SelectProps extends VariantProps<typeof selectVariants>, Omit<BaseSelectProps, 'value' | 'children'> {
-	className?: string
-	items: ISelectItem[]
-	value: ISelectItem
-	onChangeValue: (value: string) => void
-	classNames?: ClassnamesConfig<ClassnamesKeys>
-	disableSelectorIcon?: boolean
-	disableSelectedIcon?: boolean
-	disableSelectedLabel?: boolean
-	withTranslation?: boolean
+interface SelectProps extends CommonSelectProps, VariantProps<typeof selectVariants> {
 	placement?: OverlayPlacement
 	isPopoverInContainer?: boolean
 }

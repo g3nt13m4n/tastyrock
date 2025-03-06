@@ -3,7 +3,7 @@ import IconPistol from '@/shared/assets/icons/icon-pistol.svg'
 import IconRifle from '@/shared/assets/icons/icon-rifle.svg'
 import IconSmg from '@/shared/assets/icons/icon-smg.svg'
 import IconSniperRifle from '@/shared/assets/icons/icon-sniper-rifle.svg'
-import { ISelectItem } from '@/shared/ui/select/select'
+import { ISelectItem } from '@/shared/ui/select/types'
 
 interface ISearchType extends ISelectItem {}
 

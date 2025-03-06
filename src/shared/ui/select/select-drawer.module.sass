@@ -1,0 +1,41 @@
+.trigger
+  &.type_2
+    border-radius: 6px
+    padding: 4px 6px
+    font-size: 14px
+    .trigger
+      &_icon
+        flex-shrink: 0
+        width: 16px
+        height: 16px
+      &_arrow
+        flex-shrink: 0
+        width: 12px
+        height: 12px
+
+.drawer
+  &.theme_1
+    height: 100%
+    @apply bg-bg
+    .drawer
+      &_close
+        border-radius: 50%
+        width: 24px
+        height: 24px
+        svg
+          width: 16px
+          height: 16px
+      &_body
+        padding: 0
+        gap: 0px
+      &_item
+        padding: 8px 16px
+        display: flex
+        align-items: center
+        gap: 8px
+        &_icon
+          flex-shrink: 0
+          width: 16px
+          height: 16px
+        &_selected
+          @apply bg-white/[0.02]
