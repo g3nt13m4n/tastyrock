@@ -8,7 +8,7 @@ interface INavGroup {
 	items: INavItem[]
 }
 
-export const footerNav: INavGroup[] = [
+export const extraNav: INavGroup[] = [
 	{
 		title: 'nav.trade',
 		items: [

@@ -1,4 +1,4 @@
-import { payItems } from '../model/pays'
+import { payItems } from '../../../entities/pays-list/model/pays'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
