@@ -17,15 +17,11 @@ const SORT_ID: string = 'market-product-sort'
 const PageMarketBuy: FC = () => {
 	return (
 		<div className={clsx(cls.page, 'screen-container')}>
-			<Media greaterThanOrEqual='lg'>
-				<MarketBuyHeader
-					className={cls.header}
-					sortId={SORT_ID}
-				/>
-			</Media>
-			<Media greaterThanOrEqual='lg'>
-				<ProductFilters className={cls.filters} />
-			</Media>
+			<MarketBuyHeader
+				className={cls.header}
+				sortId={SORT_ID}
+			/>
+			<ProductFilters className={cls.filters} />
 			<ProductsList
 				className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}
 				sortId={SORT_ID}
