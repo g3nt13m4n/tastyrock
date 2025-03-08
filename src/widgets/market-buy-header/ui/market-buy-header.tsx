@@ -31,7 +31,10 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRe
 		<div className={clsx(cls.base, className)}>
 			<div className='flex items-center gap-4'>
 				<SearchInput classNames={{ input_base: cls.search }} />
-				<RefreshButton onClick={handleRefetch} />
+				<RefreshButton
+					className='shrink-0'
+					onClick={handleRefetch}
+				/>
 				<ProductSort id={sortId} />
 			</div>
 		</div>
