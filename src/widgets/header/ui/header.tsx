@@ -11,7 +11,10 @@ const Header = () => {
 			<Media greaterThanOrEqual='lg'>
 				<HeaderDesktop />
 			</Media>
-			<Media lessThan='lg'>
+			<Media
+				lessThan='lg'
+				className='sticky top-0 z-[12]'
+			>
 				<HeaderMobile />
 			</Media>
 		</>
