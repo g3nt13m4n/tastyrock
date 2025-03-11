@@ -3,21 +3,17 @@
 import { create } from 'zustand'
 import { devtools, persist } from 'zustand/middleware'
 
-import { Currency } from '@/shared/const/currencies'
-
 import { Game, IActions, IState } from './types'
 
 export const initialState: IState = {
-	game: Game.CS,
-	currency: Currency.USD
+	game: Game.CS
 }
 export const useCommonStore = create<IState & IActions>()(
 	devtools(
 		persist(
 			set => ({
 				...initialState,
-				setGame: game => set({ game }),
-				setCurrency: currency => set({ currency })
+				setGame: game => set({ game })
 			}),
 			{
 				name: 'common'

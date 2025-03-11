@@ -1,17 +1,7 @@
-import { Currency } from "@/shared/const/currencies";
-import { ICurrencyItem } from "./types";
+import { currenciesList } from '@/entities/currency/model/items'
 
-export const currencies: ICurrencyItem[] = [
-  {
-    value: Currency.USD,
-    label: `$ ${Currency.USD}`,
-  },
-  {
-    value: Currency.EUR,
-    label: `€ ${Currency.EUR}`,
-  },
-  {
-    value: Currency.RUB,
-    label: `₽ ${Currency.RUB}`,
-  },
-]
+import { ICurrencyItem } from './types'
+
+export const currencies = Object.values(currenciesList).map(
+	({ label, value, symbol }) => ({ value, label: `${symbol} ${label}` }) as ICurrencyItem
+)
