@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { FC, memo, useCallback } from 'react'
 
+import { CartPopover } from '@/features/cart/ui/cart-popover'
 import { useInfinityProducts } from '@/features/product-list/model/use-infinity-products'
 import { SearchInput } from '@/features/product-search/ui/product-search'
 import { ProductSort } from '@/features/product-sort/ui/product-sort'
@@ -28,7 +29,7 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRe
 	}, [refetch])
 
 	return (
-		<div className={clsx(cls.base, className)}>
+		<div className={clsx(cls.base, 'flex items-center justify-between gap-4', className)}>
 			<div className='flex items-center gap-4'>
 				<SearchInput classNames={{ input_base: cls.search }} />
 				<RefreshButton
@@ -37,6 +38,7 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRe
 				/>
 				<ProductSort id={sortId} />
 			</div>
+			<CartPopover />
 		</div>
 	)
 })
