@@ -46,7 +46,29 @@
   &_list
     overflow-y: auto
     padding-right: 6px
-    height: 420px
-    display: grid
-    gap: 4px
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))
+    max-height: 420px
+
+
+.list
+  display: grid
+  gap: 4px
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))
+
+.btn
+  border-radius: 6px
+  height: 44px
+  width: 100%
+  padding-left: 16px
+  padding-right: 16px
+  @apply font-primary-bold
+  font-size: 16px
+
+.empty
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 8px
+  &_icon
+    max-width: 60px
+    aspect-ratio: 1/1
+    color: #FFFFFF
