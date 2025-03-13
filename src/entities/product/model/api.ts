@@ -3,7 +3,7 @@ import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 import { axiosInstance } from '@/shared/api/axios-instance'
 import { ProductDto } from '@/shared/types/product'
 
-type ProductsQueryOptionsType = {
+interface ProductsQueryOptionsType {
 	filters?: string
 	sort?: string
 	limit?: number
@@ -57,6 +57,23 @@ export const productsApi = {
 				),
 			staleTime,
 			enabled
+		})
+	},
+	getProducts: ({ params, meta }: { params?: string; meta?: { signal: AbortSignal } }) => {
+		return axiosInstance.get<ProductDto[]>(
+			`${productsApi.endpoint}
+			${params ? '?' + params : ''}`,
+			{ signal: meta?.signal }
+		)
+	},
+	getProductByIdQueryOptions: (args: ProductsQueryOptionsType & { id: number }) => {
+		const { id, keys = [] } = args
+		return queryOptions({
+			queryKey: [productsApi.baseKey, ...keys],
+			queryFn: meta =>
+				axiosInstance.get<ProductDto>(`${productsApi.endpoint}/${id}`, {
+					signal: meta.signal
+				})
 		})
 	},
 	getProductsQueryOptionsOnServer: () => {
