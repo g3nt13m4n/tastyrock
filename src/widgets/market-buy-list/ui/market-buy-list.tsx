@@ -1,6 +1,8 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 
+import { ProductCard } from '@/entities/product/ui/product-card'
+
 import { ProductDto } from '@/shared/types/product'
 import { ItemCard } from '@/shared/ui/item-card/item-card'
 
@@ -19,7 +21,7 @@ export const MarketBuyList: FC<MarketBuyListProps> = ({ className, products, isF
 	return (
 		<div className={clsx(cls.grid, 'scrollbar-1', className)}>
 			{products.map(item => (
-				<ItemCard
+				<ProductCard
 					key={item.id}
 					data={item}
 				/>

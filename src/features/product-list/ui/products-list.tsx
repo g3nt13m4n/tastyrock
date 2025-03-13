@@ -6,7 +6,7 @@ import { useInViewport } from 'ahooks'
 import clsx from 'clsx'
 import { FC, useEffect, useRef } from 'react'
 
-import { ItemCard } from '@/shared/ui/item-card/item-card'
+import { ProductCard } from '@/entities/product/ui/product-card'
 
 import { ProductsError } from './products-error'
 import { ProductsListSkeletons } from './products-list-skeletons'
@@ -50,7 +50,7 @@ export const ProductsList: FC<ProductsListProps> = ({ className, sortId = '' }) 
 				{data.map(
 					item =>
 						item && (
-							<ItemCard
+							<ProductCard
 								key={item.id}
 								data={item}
 							/>
