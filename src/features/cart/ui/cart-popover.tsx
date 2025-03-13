@@ -1,4 +1,5 @@
-import { staticCartList } from '../model/items'
+import { useCartStore } from '../model/store'
+import { useCart } from '../model/use-cart'
 import { Popover, PopoverContent, PopoverTrigger } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
@@ -6,12 +7,13 @@ import { FC, useState } from 'react'
 
 import { currenciesList } from '@/entities/currency/model/items'
 import { useCurrencyStore } from '@/entities/currency/model/store'
+import { ProductCard } from '@/entities/product/ui/product-card'
 
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
 import IconClose from '@/shared/assets/icons/icon-close.svg'
 import Button from '@/shared/ui/button/button'
-import { ItemCard } from '@/shared/ui/item-card/item-card'
 
+import { CartEmpty } from './cart-empty'
 import cls from './cart.module.sass'
 
 interface CartPopoverProps {
@@ -22,11 +24,14 @@ export const CartPopover: FC<CartPopoverProps> = ({ className }) => {
 	const t = useTranslations()
 	const currency = useCurrencyStore(state => state.currency)
 	const [isOpen, setIsOpen] = useState(false)
-	let hasProducts = !!staticCartList.length
+	const { data } = useCart()
+	const clearCart = useCartStore(state => state.clearCart)
+
+	let hasProducts = !!data?.data.length
 	return (
 		<div className={clsx(cls.base, className)}>
 			<Popover
-				isOpen={isOpen && !!hasProducts}
+				isOpen={isOpen}
 				onOpenChange={setIsOpen}
 				placement='bottom-end'
 				classNames={{
@@ -36,12 +41,12 @@ export const CartPopover: FC<CartPopoverProps> = ({ className }) => {
 			>
 				<PopoverTrigger>
 					<Button
-						isDisabled={!hasProducts}
 						theme={hasProducts ? 'primary' : 'secondary-3'}
 						classNames={{ base: clsx(cls.trigger, hasProducts && cls.trigger_active) }}
 						endContent={<IconCart className={cls.trigger_icon} />}
 					>
-						{currenciesList[currency]?.symbol} {staticCartList.reduce((acc, item) => acc + item.pricing.computed, 0)}
+						{currenciesList[currency]?.symbol}{' '}
+						{data?.data.reduce((acc, item) => acc + item.pricing.computed, 0)?.toFixed(2) || '0'}
 					</Button>
 				</PopoverTrigger>
 				<PopoverContent>
@@ -55,21 +60,46 @@ export const CartPopover: FC<CartPopoverProps> = ({ className }) => {
 							<IconClose />
 						</Button>
 					</div>
-					<div className={clsx(cls.popover_list, 'pb-3 pl-4 pr-3 scrollbar-2  overscroll-none')}>
-						{staticCartList.map(item => (
-							<ItemCard
-								key={item.id}
-								data={item}
-							/>
-						))}
+					<div className={clsx(cls.popover_list, 'pb-3 pl-4 pr-3 scrollbar-2 overscroll-none')}>
+						{hasProducts ? (
+							<div className={cls.list}>
+								{data?.data.map(item => (
+									<ProductCard
+										key={item.id}
+										data={item}
+									/>
+								))}
+							</div>
+						) : (
+							<CartEmpty />
+						)}
 					</div>
-					<div className='p-4'>
-						<Button
-							theme='primary'
-							classNames={{ base: 'rounded-[6px] w-full h-[44px] px-4 font-primary-bold text-base' }}
-						>
-							{t('labels.buy')}
-						</Button>
+					<div className='p-4 flex items-center gap-3'>
+						{hasProducts ? (
+							<>
+								<Button
+									onPress={clearCart}
+									theme='danger-1'
+									classNames={{ base: cls.btn }}
+								>
+									{t('labels.clear')}
+								</Button>
+								<Button
+									theme='primary'
+									classNames={{ base: cls.btn }}
+								>
+									{t('labels.buy')}
+								</Button>
+							</>
+						) : (
+							<Button
+								theme='primary'
+								onPress={() => setIsOpen(false)}
+								classNames={{ base: cls.btn }}
+							>
+								{t('cart.go_to_market')}
+							</Button>
+						)}
 					</div>
 				</PopoverContent>
 			</Popover>
