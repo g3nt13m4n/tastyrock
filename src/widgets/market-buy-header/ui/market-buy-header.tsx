@@ -11,6 +11,8 @@ import { ProductSort } from '@/features/product-sort/ui/product-sort'
 
 import { RefreshButton } from '@/entities/refresh-button/ui/refresh-button'
 
+import { Media } from '@/shared/ui/media/media'
+
 import cls from './market-buy-header.module.sass'
 
 interface MarketBuyHeaderProps {
@@ -38,7 +40,9 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, onRe
 				/>
 				<ProductSort id={sortId} />
 			</div>
-			<CartPopover />
+			<Media greaterThanOrEqual='lg'>
+				<CartPopover />
+			</Media>
 		</div>
 	)
 })

@@ -5,6 +5,7 @@ import { FC } from 'react'
 
 import { MarketBuyHeader } from '@/widgets/market-buy-header/ui/market-buy-header'
 
+import { CartDrawer } from '@/features/cart/ui/cart-drawer'
 import { ProductFilters } from '@/features/product-filters/ui/product-filters'
 import { ProductsList } from '@/features/product-list/ui/products-list'
 
@@ -26,6 +27,9 @@ const PageMarketBuy: FC = () => {
 				className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}
 				sortId={SORT_ID}
 			/>
+			<Media lessThan='lg'>
+				<CartDrawer />
+			</Media>
 		</div>
 	)
 }

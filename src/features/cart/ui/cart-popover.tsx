@@ -7,13 +7,13 @@ import { FC, useState } from 'react'
 
 import { currenciesList } from '@/entities/currency/model/items'
 import { useCurrencyStore } from '@/entities/currency/model/store'
-import { ProductCard } from '@/entities/product/ui/product-card'
 
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
 import IconClose from '@/shared/assets/icons/icon-close.svg'
 import Button from '@/shared/ui/button/button'
 
 import { CartEmpty } from './cart-empty'
+import { CartList } from './cart-list'
 import cls from './cart.module.sass'
 
 interface CartPopoverProps {
@@ -51,28 +51,17 @@ export const CartPopover: FC<CartPopoverProps> = ({ className }) => {
 				</PopoverTrigger>
 				<PopoverContent>
 					<div className='p-4 flex items-center justify-between gap-3'>
-						<div className={cls.popover_title}>{t('labels.cart')}</div>
+						<div className={cls.title}>{t('labels.cart')}</div>
 						<Button
 							onPress={() => setIsOpen(false)}
 							theme='transparent'
-							classNames={{ base: cls.popover_close }}
+							classNames={{ base: cls.close }}
 						>
 							<IconClose />
 						</Button>
 					</div>
 					<div className={clsx(cls.popover_list, 'pb-3 pl-4 pr-3 scrollbar-2 overscroll-none')}>
-						{hasProducts ? (
-							<div className={cls.list}>
-								{data?.data.map(item => (
-									<ProductCard
-										key={item.id}
-										data={item}
-									/>
-								))}
-							</div>
-						) : (
-							<CartEmpty />
-						)}
+						{hasProducts ? <CartList data={data?.data} /> : <CartEmpty />}
 					</div>
 					<div className='p-4 flex items-center gap-3'>
 						{hasProducts ? (
