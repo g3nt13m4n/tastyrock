@@ -33,7 +33,7 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 				selectionMode='multiple'
 				defaultExpandedKeys={['price']}
 				disableAnimation
-				className={clsx(cls.acrd, 'scrollbar-3')}
+				className={clsx(cls.acrd, 'scrollbar-3 overscroll-none')}
 				itemClasses={{
 					title: cls.title,
 					base: cls.box,
