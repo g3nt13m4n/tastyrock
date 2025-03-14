@@ -1,5 +1,7 @@
 'use client'
 
+import { getDescription } from '../lib/get-description'
+import { getName } from '../lib/get-name'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC, useCallback, useState } from 'react'
@@ -22,11 +24,6 @@ interface ProductCardProps {
 	data: ProductDto
 }
 
-interface DescriptionItem {
-	name: string
-	cn?: string
-}
-
 export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 	const [addToCart, isInCart, removeFromCart] = useCartStore(state => [
 		state.addToCart,
@@ -37,32 +34,22 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 
 	const t = useTranslations()
 
-	const description: DescriptionItem[] = [
-		{
-			name: data.asset.isSouvenir ? 'Sv' : '',
-			cn: cls._souvenir
-		},
-		{
-			name: data.asset.isStatTrak ? 'ST' : '',
-			cn: cls._stattrak
-		},
-		{
-			name: data.asset.quality || '',
-			cn: cls._quality
-		},
-		{
-			name: data.asset.float?.toFixed(4) || ''
-		}
-	]
+	const description = getDescription({
+		isSouvenir: data.asset.isSouvenir,
+		isStatTrak: data.asset.isStatTrak,
+		quality: data.asset.quality,
+		float: data.asset.float
+	})
 
-	const name = data.asset.names.full?.includes('|')
-		? data.asset.names.full?.split('|')[1].split('(')[0]
-		: data.asset.names.full
+	const name = getName(data.asset.names.full)
 
-	const handleActionButton = useCallback((id: number) => {
-		console.log('handle')
-		isInCart(id) ? removeFromCart(id) : addToCart(id)
-	}, [])
+	const handleActionButton = useCallback(
+		(id: number) => {
+			console.log('handle')
+			isInCart(id) ? removeFromCart(id) : addToCart(id)
+		},
+		[addToCart, isInCart, removeFromCart]
+	)
 
 	return (
 		<div
@@ -193,7 +180,7 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 										key={item.name}
 										className={cls.details_item}
 									>
-										<span className={item.cn || ''}>{item.name}</span>
+										<span className={cls[item.cn || '']}>{item.name}</span>
 									</span>
 								)
 						)}
