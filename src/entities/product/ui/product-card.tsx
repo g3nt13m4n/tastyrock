@@ -10,11 +10,11 @@ import { useCartStore } from '@/features/cart/model/store'
 
 import IconCartRemove from '@/shared/assets/icons/icon-cart-remove.svg'
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
-import IconHeart from '@/shared/assets/icons/icon-heart.svg'
 import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
 import { ProductDto, RarityType, rarity } from '@/shared/types/product'
 import Button from '@/shared/ui/button/button'
 import { Chip } from '@/shared/ui/chip/chip'
+import { FavoriteButton } from '@/shared/ui/favorite-button/favorite-button'
 import { Tooltip } from '@/shared/ui/tooltip/tooltip'
 
 import cls from './product.module.sass'
@@ -166,12 +166,11 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 					</div>
 				)}
 				<div className={cls.description}>
-					<div
-						className={clsx(cls.btn_favorite, isFavorite && cls._active)}
-						onClick={() => setIsFavorite(!isFavorite)}
-					>
-						<IconHeart />
-					</div>
+					<FavoriteButton
+						isActive={isFavorite}
+						setIsActive={() => setIsFavorite(!isFavorite)}
+						className={cls.btn_favorite}
+					/>
 					<div className={cls.details}>
 						{description.map(
 							item =>

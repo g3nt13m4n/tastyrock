@@ -1,0 +1,16 @@
+.button
+  user-select: none
+  transition: transform 0.2s
+  cursor: pointer
+  &[data-pressed="true"]
+    transform: scale(0.9)
+  &.active
+    svg
+      @apply fill-primary stroke-primary
+  svg
+    stroke: #8D8D93
+    fill: transparent
+    width: 100%
+    height: 100%
+    transition-duration: 0.2s
+    transition-property: stroke, fill
