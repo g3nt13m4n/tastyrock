@@ -18,9 +18,9 @@ export const productsApi = {
 	endpoint: '/market_buy',
 
 	getProductsInfiniteQueryOptions: (args?: ProductsQueryOptionsType) => {
-		const { filters = '', sort = '', limit = productsApi.baseLimit } = args || {}
+		const { filters = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [] } = args || {}
 		return infiniteQueryOptions({
-			queryKey: [productsApi.baseKey, filters, sort],
+			queryKey: [productsApi.baseKey, ...keys, filters, sort],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
 					`${productsApi.endpoint}?
@@ -33,6 +33,7 @@ export const productsApi = {
 						signal: meta.signal
 					}
 				),
+			enabled,
 			initialPageParam: 1,
 			getNextPageParam: (lastPage, allPages) => {
 				return lastPage.data.length < limit ? undefined : allPages.length + 1
