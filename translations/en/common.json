@@ -157,5 +157,11 @@
     "empty": "Cart is empty",
     "empty_desc": "Add the items you wish to purchase",
     "go_to_market": "Go to Market"
+  },
+  "favorites": {
+    "not_found": {
+      "title": "Your favorites list is empty",
+      "description": "Click on the heart icon on any item to add it to your favorites"
+    }
   }
 }
