@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { FC, useCallback, useState } from 'react'
 
 import { useCartStore } from '@/features/cart/model/store'
+import { useFavoriteStore } from '@/features/favorites-list/model/model/store'
 
 import IconCartRemove from '@/shared/assets/icons/icon-cart-remove.svg'
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
@@ -30,7 +31,11 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 		state.isInCart,
 		state.removeFromCart
 	])
-	const [isFavorite, setIsFavorite] = useState(false)
+	const [addToFavorite, removeFromFavorite, isItFavorite] = useFavoriteStore(state => [
+		state.addToFavorite,
+		state.removeFromFavorite,
+		state.isItFavorite
+	])
 
 	const t = useTranslations()
 
@@ -51,6 +56,13 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 		[addToCart, isInCart, removeFromCart]
 	)
 
+	const handleFavoriteButton = useCallback(
+		(id: number) => {
+			isItFavorite(id) ? removeFromFavorite(id) : addToFavorite(id)
+		},
+		[addToFavorite, isItFavorite, removeFromFavorite]
+	)
+
 	return (
 		<div
 			className={clsx(
@@ -58,7 +70,7 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 				cls.card,
 				`rarity_${rarity[data.asset.rarity as RarityType]}`,
 				isInCart(data.id) && cls._incart,
-				isFavorite && cls._favorite,
+				isItFavorite(data.id) && cls._favorite,
 				className
 			)}
 		>
@@ -167,9 +179,9 @@ export const ProductCard: FC<ProductCardProps> = ({ className, data }) => {
 				)}
 				<div className={cls.description}>
 					<FavoriteButton
-						isActive={isFavorite}
-						setIsActive={() => setIsFavorite(!isFavorite)}
-						className={cls.btn_favorite}
+						isActive={isItFavorite(data.id)}
+						setIsActive={() => handleFavoriteButton(data.id)}
+						className={clsx(cls.btn_favorite, isItFavorite(data.id) && cls._active)}
 					/>
 					<div className={cls.details}>
 						{description.map(
