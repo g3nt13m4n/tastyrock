@@ -1,3 +1,5 @@
+'use client'
+
 import Button from '../button/button'
 import { Divider, Drawer, DrawerBody, DrawerContent, DrawerHeader, useDisclosure } from '@heroui/react'
 import clsx from 'clsx'
@@ -41,12 +43,13 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 	const {
 		className,
 		triggerTheme,
+		type,
 		drawerTheme,
 		startContent,
 		value,
 		items,
 		onChangeValue,
-		withTranslation,
+		withTranslation = true,
 		disableSelectedIcon,
 		disableSelectedLabel
 	} = props
@@ -69,7 +72,7 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 				theme={triggerTheme}
 				aria-label={withTranslation ? t(value?.label) : value?.label}
 				classNames={{
-					base: [cls.trigger, selectVariants(props)]
+					base: [cls.trigger, selectVariants({ triggerTheme, type })]
 				}}
 				onPress={onOpen}
 			>
@@ -98,7 +101,7 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 				placement='bottom'
 				hideCloseButton
 				classNames={{
-					base: [cls.drawer, selectVariants({ drawerTheme })],
+					base: [cls.drawer, selectVariants({ drawerTheme, type })],
 					header: 'p-2 flex justify-end',
 					body: cls.drawer_body
 				}}
