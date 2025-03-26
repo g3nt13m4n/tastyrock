@@ -31,7 +31,7 @@ input[type=number]
     --rarity-color: 243, 68, 97
 
 .screen-container
-  height: calc(100vh - 85px - 10px)
+  height: calc(100vh - var(--header-height) - 10px)
 
 .scrollbar
   &-1
@@ -61,7 +61,3 @@ input[type=number]
     &::-webkit-scrollbar-thumb
       border-radius: 5px
       background-color: #3A3845
-
-@media ( max-width: 1200px )
-  .screen-container
-    height: auto
