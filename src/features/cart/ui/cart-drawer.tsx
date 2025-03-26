@@ -1,8 +1,8 @@
 import { useCartStore } from '../model/store'
 import { useCart } from '../model/use-cart'
 import { Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, useDisclosure } from '@heroui/react'
-import { Portal } from '@radix-ui/react-portal'
 import clsx from 'clsx'
+import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
@@ -21,6 +21,11 @@ interface CartDrawerProps {
 	className?: string
 }
 
+const animationVariants = {
+	inactive: { translateY: '200%' },
+	active: { translateY: 0 }
+}
+
 export const CartDrawer: FC<CartDrawerProps> = ({ className }) => {
 	const t = useTranslations()
 	const currency = useCurrencyStore(state => state.currency)
@@ -31,17 +36,22 @@ export const CartDrawer: FC<CartDrawerProps> = ({ className }) => {
 
 	return (
 		<>
-			{hasProducts && (
+			<motion.div
+				variants={animationVariants}
+				initial='inactive'
+				animate={hasProducts ? 'active' : 'inactive'}
+				className={cls.drawer_trigger}
+			>
 				<Button
 					theme='primary'
 					onPress={onOpenChange}
-					classNames={{ base: clsx(cls.trigger, cls.trigger_active, cls.drawer_trigger) }}
+					classNames={{ base: clsx(cls.trigger, cls.trigger_active) }}
 					endContent={<IconCart className={cls.trigger_icon} />}
 				>
 					{currenciesList[currency]?.symbol}{' '}
 					{data?.data.reduce((acc, item) => acc + item.pricing.computed, 0)?.toFixed(2) || '0'}
 				</Button>
-			)}
+			</motion.div>
 			<Drawer
 				size='lg'
 				isOpen={isOpen}
