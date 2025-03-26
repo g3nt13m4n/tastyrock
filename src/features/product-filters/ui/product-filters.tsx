@@ -25,7 +25,7 @@ export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
 	const isDefault = useIsDefaultFilters()
 
 	return (
-		<div className={clsx(cls.base, 'overflow-y-auto', className)}>
+		<div className={clsx(cls.base, className)}>
 			<div className={clsx(cls.header, cls.box)}>
 				<div className={cls.title}>{t('filters.title')}</div>
 			</div>

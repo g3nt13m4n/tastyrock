@@ -21,24 +21,25 @@ const PageMarketBuy: FC = () => {
 	const favoriteIsActive = useFavoriteStore(state => state.active)
 
 	return (
-		<div className={clsx(cls.page, 'screen-container')}>
-			<MarketBuyHeader
-				className={cls.header}
-				sortId={SORT_ID}
-			/>
-			<ProductFilters className={cls.filters} />
-			{favoriteIsActive ? (
-				<FavoritesList className={clsx(cls.list, 'overflow-y-auto scrollbar-1')} />
-			) : (
-				<ProductsList
-					className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}
-					sortId={SORT_ID}
-				/>
-			)}
+		<>
+			<div className={clsx(cls.page, 'screen-container')}>
+				<div className={cls.header}>
+					<MarketBuyHeader sortId={SORT_ID} />
+				</div>
+				<Media
+					greaterThanOrEqual='lg'
+					className={clsx(cls.filters, 'overflow-hidden h-full')}
+				>
+					<ProductFilters className='h-full' />
+				</Media>
+				<div className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}>
+					{favoriteIsActive ? <FavoritesList /> : <ProductsList sortId={SORT_ID} />}
+				</div>
+			</div>
 			<Media lessThan='lg'>
 				<CartDrawer />
 			</Media>
-		</div>
+		</>
 	)
 }
 
