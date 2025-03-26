@@ -1,5 +1,6 @@
 'use client'
 
+import clsx from 'clsx'
 import Image from 'next/image'
 
 import CurrencySwitcher from '@/features/currency-switcher/ui/currency-switcher'
@@ -13,9 +14,11 @@ import { socials } from '@/entities/socials/model/items'
 import { HeaderNavigation } from '@/shared/ui/header-navigation/header-navigation'
 import { Media } from '@/shared/ui/media/media'
 
+import cls from './header.module.sass'
+
 const HeaderDesktop = () => {
 	return (
-		<header className='py-5 xl:py-4 pr-12 xl:pr-5  flex items-center justify-between gap-4'>
+		<header className={clsx(cls.base, 'py-5 xl:py-4 pr-12 xl:pr-5  flex items-center justify-between gap-4')}>
 			<div className='flex items-center gap-10 xl:gap-5'>
 				<GameSwitcher />
 				<HeaderNavigation />
