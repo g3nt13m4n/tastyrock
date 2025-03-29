@@ -1,12 +1,12 @@
 'use client'
 
-import { Divider } from '@heroui/react'
 import { useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { FC, memo, useCallback } from 'react'
 
 import { CartPopover } from '@/features/cart/ui/cart-popover'
 import { FavoritesTrigger } from '@/features/favorites-list/ui/favorites-trigger'
+import { ProductFiltersDrawer } from '@/features/product-filters/ui/product-filters-drawer'
 import { useInfinityProducts } from '@/features/product-list/model/use-infinity-products'
 import { SearchInput } from '@/features/product-search/ui/product-search'
 import { ProductSort } from '@/features/product-sort/ui/product-sort'
@@ -67,6 +67,8 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, sort
 						isMobile
 						className='grow'
 					/>
+					<ToolbarMobileDivider />
+					<ProductFiltersDrawer />
 				</ToolbarMobile>
 			</Media>
 		</>
