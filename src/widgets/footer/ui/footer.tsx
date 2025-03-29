@@ -53,7 +53,7 @@ export const Footer: FC<FooterProps> = ({ className }) => {
 									target='_blank'
 									rel='noopener noreferrer'
 								>
-									<social.icon className='w-5 h-5 fill-[#75747d] duration-200 hover:fill-white' />
+									<social.icon className='w-5 h-5 fill-secondary-3 duration-200 hover:fill-white' />
 								</a>
 							))}
 						</div>

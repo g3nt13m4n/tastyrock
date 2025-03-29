@@ -28,7 +28,7 @@ export const Sidebar: FC<SidebarProps> = ({ className }) => {
 					size={32}
 					className={clsx(
 						'duration-200 group-hover:text-primary',
-						pathname === item.link ? 'text-primary' : 'text-[#75747d]'
+						pathname === item.link ? 'text-primary' : 'text-secondary-3'
 					)}
 				/>
 			</div>

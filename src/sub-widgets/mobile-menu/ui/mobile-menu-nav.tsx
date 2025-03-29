@@ -27,7 +27,7 @@ export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className }) => {
 					className='py-2 flex items-center gap-2'
 				>
 					<div className='shrink-0 w-5 h-5 flex items-center justify-center'>
-						<item.icon className={pathname === item.link ? 'text-primary' : 'text-[#75747d]'} />
+						<item.icon className={pathname === item.link ? 'text-primary' : 'text-secondary-3'} />
 					</div>
 					<span
 						className={clsx(

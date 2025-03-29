@@ -34,6 +34,7 @@ const config: Config = {
 				primary: '#806CF5',
 				'secondary-1': '#312F3A',
 				'secondary-2': '#25232E',
+				'secondary-3': '#75747D',
 				'danger-1': '#e33c53'
 			}
 		}

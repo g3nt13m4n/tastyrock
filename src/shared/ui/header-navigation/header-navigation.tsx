@@ -19,7 +19,7 @@ export const HeaderNavigation: FC<HeaderNavigationProps> = ({ className }) => {
 		<Link
 			key={item.title}
 			href={item.link}
-			className='font-primary-med text-sm xl:text-xs text-[#75747d] duration-200 hover:text-white'
+			className='font-primary-med text-sm xl:text-xs text-secondary-3 duration-200 hover:text-white'
 		>
 			{t(item.title)}
 		</Link>
