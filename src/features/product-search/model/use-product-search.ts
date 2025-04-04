@@ -10,7 +10,7 @@ export const useProductsSearch = ({ searchValue }: { searchValue?: string }) => 
 		productsApi.getProductsQueryOptions({
 			keys: ['search'],
 			enabled: !!value,
-			filters: '&asset.names.full_like=' + value
+			params: '&asset.names.full_like=' + value
 		})
 	)
 }

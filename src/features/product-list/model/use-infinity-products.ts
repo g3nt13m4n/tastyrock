@@ -10,7 +10,7 @@ import { useSortStore } from '@/entities/sort/model/store'
 import { resetInfiniteQueryPages } from '@/shared/lib/reset-infinite-query-pages'
 
 interface IUseInfinityProducts {
-	sortId: string
+	sortId?: string
 }
 
 export const useInfinityProducts = ({ sortId = '' }: IUseInfinityProducts) => {
@@ -18,7 +18,7 @@ export const useInfinityProducts = ({ sortId = '' }: IUseInfinityProducts) => {
 	const sort = useSortStore(sortId)(state => state.sort)
 	const params = getProductsParams(filters, sort)
 
-	const query = useInfiniteQuery(productsApi.getProductsInfiniteQueryOptions({ filters: params }))
+	const query = useInfiniteQuery(productsApi.getProductsInfiniteQueryOptions({ params }))
 
 	const resetInfinityProducts = (queryClient: QueryClient) =>
 		resetInfiniteQueryPages(queryClient, [productsApi.baseKey, params, ''])

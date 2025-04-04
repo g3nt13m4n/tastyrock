@@ -4,7 +4,7 @@ import { axiosInstance } from '@/shared/api/axios-instance'
 import { ProductDto } from '@/shared/types/product'
 
 interface ProductsQueryOptionsType {
-	filters?: string
+	params?: string
 	sort?: string
 	limit?: number
 	enabled?: boolean
@@ -18,16 +18,15 @@ export const productsApi = {
 	endpoint: '/market_buy',
 
 	getProductsInfiniteQueryOptions: (args?: ProductsQueryOptionsType) => {
-		const { filters = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [] } = args || {}
+		const { params = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [] } = args || {}
 		return infiniteQueryOptions({
-			queryKey: [productsApi.baseKey, ...keys, filters, sort],
+			queryKey: [productsApi.baseKey, ...keys, params, sort],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
 					`${productsApi.endpoint}?
 					_page=${meta.pageParam}
 					&_limit=${limit}
-					${filters ? '&' + filters : ''}
-					${sort ? '&' + sort : ''}
+					${params ? '&' + params : ''}
 				`,
 					{
 						signal: meta.signal
@@ -42,15 +41,14 @@ export const productsApi = {
 		})
 	},
 	getProductsQueryOptions: (args?: ProductsQueryOptionsType) => {
-		const { filters = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [], staleTime } = args || {}
+		const { params = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [], staleTime } = args || {}
 		return queryOptions({
-			queryKey: [productsApi.baseKey, ...keys, filters, sort],
+			queryKey: [productsApi.baseKey, ...keys, params, sort],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
 					`${productsApi.endpoint}?
 					&_limit=${limit}
-					${filters ? '&' + filters : ''}
-					${sort ? '&' + sort : ''}
+					${params ? '&' + params : ''}
 				`,
 					{
 						signal: meta.signal
