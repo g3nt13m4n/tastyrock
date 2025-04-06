@@ -40,6 +40,7 @@
   font-size: 13px
   line-height: 1.2
   color: #fff
+  @apply line-clamp-3
 
 .close
   position: absolute
@@ -62,3 +63,13 @@
   padding: 0 16px
   @apply font-secondary-bold
   font-size: 13px
+
+@media ( max-width: 520px )
+  .content
+    padding: 16px
+
+  .title
+    font-size: 20px
+
+  .desc
+    font-size: 12px

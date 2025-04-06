@@ -51,7 +51,7 @@ export const UpdateCard: FC<UpdateCardProps> = ({ className }) => {
 							theme='primary-gradient'
 							classNames={{ base: cls.btn }}
 						>
-							{t('labels.read_full')}
+							{t('labels.read_full')} ›
 						</Button>
 					</div>
 				</motion.div>
