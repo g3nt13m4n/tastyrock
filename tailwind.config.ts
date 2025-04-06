@@ -26,7 +26,9 @@ const config: Config = {
 				'primary-med': ['Geometria Medium', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
 				'primary-bold': ['Geometria Bold', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
 				'primary-heavy': ['Geometria Heavy', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
-				'primary-heavy-italic': ['Geometria HeavyItalic', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif']
+				'primary-heavy-italic': ['Geometria HeavyItalic', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
+				'secondary-med': ['Magistral Medium', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
+				'secondary-bold': ['Magistral Bold', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif']
 			},
 			colors: {
 				bg: '#1C1A24',
@@ -35,7 +37,8 @@ const config: Config = {
 				'secondary-1': '#312F3A',
 				'secondary-2': '#25232E',
 				'secondary-3': '#75747D',
-				'danger-1': '#e33c53'
+				'danger-1': '#e33c53',
+				'yellow-1': '#f5c96c'
 			}
 		}
 	},
