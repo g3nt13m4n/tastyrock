@@ -1,167 +1,168 @@
 {
-  "nav": {
-    "store": "Магазин",
-    "trade": "Трейд",
-    "sell": "Продать",
-    "auction": "Аукцион",
-    "history": "История",
-    "wiki": "Вики",
-    "exchange": "Обмен",
-    "random": "Рандом бокс",
-    "market": "Маркет",
-    "buy": "Купить",
-    "instant_sell": "Мгновенная продажа",
-    "cashout": "Вывод",
-    "prime": "Прайм",
-    "additional": "Дополнительно",
-    "personal_area": "Личный кабинет",
-    "faq": "FAQ",
-    "visual_settings": "Визуальные настройки",
-    "item_status": "Статус предмета",
-    "trade_bots": "Трейд боты",
-    "about": "О нас",
-    "rules": "Правила",
-    "support": "Поддержка",
-    "blog": "Блог",
-    "profile": "Профиль",
-    "terms": "Условия",
-    "privacy_policy": "Политика конфиденциальности",
-    "terms_of_use": "Условия использования",
-    "price_policy": "Политика цены",
-    "refund_policy": "Политика возврата",
-    "cookie_policy": "Политика Cookie",
-    "logout": "Выход"
-  },
-  "modals": {
-    "visual_settings": "Визуальные настройки",
-    "item_status": "Статус предмета",
-    "withdrawal": "Вывод",
-    "trade_bots": "Трейд боты"
-  },
-  "product": {
-    "delivery": {
-      "instant": "Получайте предметы с этим тегом мгновенно в Steam",
-      "fast": "Этот продавец обычно доставляет товары в течении этого времени"
-    },
-    "discount": "Цена этого предмета ниже обычной"
-  },
-  "units": {
-    "minute": {
-      "shortest": "{value}м"
-    }
-  },
-  "labels": {
-    "search": {
-      "placeholder": "Быстрый поиск"
-    },
-    "refresh_page": "Обновить страницу",
-    "trades": "Трейдов",
-    "cart": "Корзина",
-    "buy": "Купить",
-    "clear": "Очистить"
-  },
-  "filters": {
-    "title": "Фильтры",
-    "reset": {
-      "full": "Сбросить фильтры",
-      "short": "Сброс"
-    },
-    "price": {
-      "title": "Цена",
-      "priceFrom": "Цена от",
-      "priceTo": "Цена до"
-    },
-    "withDiscount": "Дешевле, чем в Steam",
-    "quality": {
-      "title": "Качество",
-      "fn": "Прямо с завода",
-      "mw": "Немного поношенное",
-      "ft": "После полевых испытаний",
-      "ww": "Поношенное",
-      "bs": "Закалённое в боях"
-    },
-    "rarity": {
-      "title": "Редкость",
-      "common": "Ширпотреб",
-      "uncommon": "Промышленный",
-      "rare": "Армейское качество",
-      "mythical": "Запрещённое",
-      "legendary": "Засекреченное",
-      "ancient": "Тайное"
-    },
-    "phase": {
-      "title": "Фаза"
-    },
-    "type": {
-      "title": "Тип",
-      "knives": "Ножи",
-      "gloves": "Перчатки",
-      "pistols": "Пистолеты",
-      "smg": "ПП",
-      "assault_rifles": "Штурмовые винтовки",
-      "sniper_rifles": "Снайперские винтовки",
-      "shotguns": "Дробовики",
-      "rifles": "Винтовки",
-      "machine_guns": "Пулемёты",
-      "keys": "Ключи",
-      "charms": "Брелки",
-      "stickers": "Стикеры",
-      "cases": "Кейсы",
-      "graffiti": "Граффити",
-      "music_kits": "Наборы музыки",
-      "pins": "Значки",
-      "agents": "Агенты",
-      "patches": "Патчи",
-      "zues": "Zues",
-      "other": "Другое"
-    },
-    "float": {
-      "title": "Float"
-    },
-    "collection": {
-      "title": "Коллекция"
-    },
-    "other": {
-      "title": "Другое",
-      "stattrak": "Stat Track",
-      "stickers": "Стикеры",
-      "souvenir": "Сувенирное",
-      "charms": "Брелки"
-    },
-    "delivery_speed": {
-      "title": "Скорость доставки",
-      "instant": "Моментально",
-      "fast": "Около 15 минут"
-    }
-  },
-  "sort": {
-    "newest": "Новые",
-    "price_asc": "Цена: Min",
-    "price_desc": "Цена: Max",
-    "float_asc": "Float: Min",
-    "float_desc": "Float: Max",
-    "asc": "Мин",
-    "desc": "Макс"
-  },
-  "system_messages": {
-    "products_not_found": {
-      "title": "Ничего не найдено",
-      "description": "Попробуйте сбросить фильтры или изменить поисковый запрос"
-    },
-    "error": {
-      "title": "Неизвестная ошибка",
-      "description": "Обновите страницу сайта или сбросьте запрос"
-    }
-  },
-  "cart": {
-    "empty": "Корзина пуста",
-    "empty_desc": "Добавьте предметы из нашего инвентаря, которые желаете приобрести",
-    "go_to_market": "Перейти в Market"
-  },
-  "favorites": {
-    "not_found": {
-      "title": "Ваш список избранного пуст",
-      "description": "Нажмите на значок сердца на любом предмете, чтобы добавить его в избранное"
-    }
-  }
+	"nav": {
+		"store": "Магазин",
+		"trade": "Трейд",
+		"sell": "Продать",
+		"auction": "Аукцион",
+		"history": "История",
+		"wiki": "Вики",
+		"exchange": "Обмен",
+		"random": "Рандом бокс",
+		"market": "Маркет",
+		"buy": "Купить",
+		"instant_sell": "Мгновенная продажа",
+		"cashout": "Вывод",
+		"prime": "Прайм",
+		"additional": "Дополнительно",
+		"personal_area": "Личный кабинет",
+		"faq": "FAQ",
+		"visual_settings": "Визуальные настройки",
+		"item_status": "Статус предмета",
+		"trade_bots": "Трейд боты",
+		"about": "О нас",
+		"rules": "Правила",
+		"support": "Поддержка",
+		"blog": "Блог",
+		"profile": "Профиль",
+		"terms": "Условия",
+		"privacy_policy": "Политика конфиденциальности",
+		"terms_of_use": "Условия использования",
+		"price_policy": "Политика цены",
+		"refund_policy": "Политика возврата",
+		"cookie_policy": "Политика Cookie",
+		"logout": "Выход"
+	},
+	"modals": {
+		"visual_settings": "Визуальные настройки",
+		"item_status": "Статус предмета",
+		"withdrawal": "Вывод",
+		"trade_bots": "Трейд боты"
+	},
+	"product": {
+		"delivery": {
+			"instant": "Получайте предметы с этим тегом мгновенно в Steam",
+			"fast": "Этот продавец обычно доставляет товары в течении этого времени"
+		},
+		"discount": "Цена этого предмета ниже обычной"
+	},
+	"units": {
+		"minute": {
+			"shortest": "{value}м"
+		}
+	},
+	"labels": {
+		"search": {
+			"placeholder": "Быстрый поиск"
+		},
+		"refresh_page": "Обновить страницу",
+		"trades": "Трейдов",
+		"cart": "Корзина",
+		"buy": "Купить",
+		"clear": "Очистить",
+		"read_full": "Читать полностью"
+	},
+	"filters": {
+		"title": "Фильтры",
+		"reset": {
+			"full": "Сбросить фильтры",
+			"short": "Сброс"
+		},
+		"price": {
+			"title": "Цена",
+			"priceFrom": "Цена от",
+			"priceTo": "Цена до"
+		},
+		"withDiscount": "Дешевле, чем в Steam",
+		"quality": {
+			"title": "Качество",
+			"fn": "Прямо с завода",
+			"mw": "Немного поношенное",
+			"ft": "После полевых испытаний",
+			"ww": "Поношенное",
+			"bs": "Закалённое в боях"
+		},
+		"rarity": {
+			"title": "Редкость",
+			"common": "Ширпотреб",
+			"uncommon": "Промышленный",
+			"rare": "Армейское качество",
+			"mythical": "Запрещённое",
+			"legendary": "Засекреченное",
+			"ancient": "Тайное"
+		},
+		"phase": {
+			"title": "Фаза"
+		},
+		"type": {
+			"title": "Тип",
+			"knives": "Ножи",
+			"gloves": "Перчатки",
+			"pistols": "Пистолеты",
+			"smg": "ПП",
+			"assault_rifles": "Штурмовые винтовки",
+			"sniper_rifles": "Снайперские винтовки",
+			"shotguns": "Дробовики",
+			"rifles": "Винтовки",
+			"machine_guns": "Пулемёты",
+			"keys": "Ключи",
+			"charms": "Брелки",
+			"stickers": "Стикеры",
+			"cases": "Кейсы",
+			"graffiti": "Граффити",
+			"music_kits": "Наборы музыки",
+			"pins": "Значки",
+			"agents": "Агенты",
+			"patches": "Патчи",
+			"zues": "Zues",
+			"other": "Другое"
+		},
+		"float": {
+			"title": "Float"
+		},
+		"collection": {
+			"title": "Коллекция"
+		},
+		"other": {
+			"title": "Другое",
+			"stattrak": "Stat Track",
+			"stickers": "Стикеры",
+			"souvenir": "Сувенирное",
+			"charms": "Брелки"
+		},
+		"delivery_speed": {
+			"title": "Скорость доставки",
+			"instant": "Моментально",
+			"fast": "Около 15 минут"
+		}
+	},
+	"sort": {
+		"newest": "Новые",
+		"price_asc": "Цена: Min",
+		"price_desc": "Цена: Max",
+		"float_asc": "Float: Min",
+		"float_desc": "Float: Max",
+		"asc": "Мин",
+		"desc": "Макс"
+	},
+	"system_messages": {
+		"products_not_found": {
+			"title": "Ничего не найдено",
+			"description": "Попробуйте сбросить фильтры или изменить поисковый запрос"
+		},
+		"error": {
+			"title": "Неизвестная ошибка",
+			"description": "Обновите страницу сайта или сбросьте запрос"
+		}
+	},
+	"cart": {
+		"empty": "Корзина пуста",
+		"empty_desc": "Добавьте предметы из нашего инвентаря, которые желаете приобрести",
+		"go_to_market": "Перейти в Market"
+	},
+	"favorites": {
+		"not_found": {
+			"title": "Ваш список избранного пуст",
+			"description": "Нажмите на значок сердца на любом предмете, чтобы добавить его в избранное"
+		}
+	}
 }
