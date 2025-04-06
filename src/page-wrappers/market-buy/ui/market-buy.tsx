@@ -11,6 +11,8 @@ import { FavoritesList } from '@/features/favorites-list/ui/favorites-list'
 import { ProductFilters } from '@/features/product-filters/ui/product-filters'
 import { ProductsList } from '@/features/product-list/ui/products-list'
 
+import { UpdateCard } from '@/entities/update-card/ui/update-card'
+
 import { Media } from '@/shared/ui/media/media'
 
 import cls from './market.module.sass'
@@ -33,7 +35,18 @@ const PageMarketBuy: FC = () => {
 					<ProductFilters className='h-full' />
 				</Media>
 				<div className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}>
-					{favoriteIsActive ? <FavoritesList /> : <ProductsList sortId={SORT_ID} />}
+					{favoriteIsActive ? (
+						<FavoritesList />
+					) : (
+						<ProductsList
+							additional={
+								<>
+									<UpdateCard className={cls.update} />
+								</>
+							}
+							sortId={SORT_ID}
+						/>
+					)}
 				</div>
 			</div>
 			<Media lessThan='lg'>
