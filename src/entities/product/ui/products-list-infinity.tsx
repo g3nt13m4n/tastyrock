@@ -3,7 +3,7 @@
 import { Spinner } from '@heroui/react'
 import { useInViewport } from 'ahooks'
 import clsx from 'clsx'
-import React, { FC, useEffect, useRef } from 'react'
+import { FC, ReactNode, useEffect, useRef } from 'react'
 
 import { ProductDto } from '@/shared/types/product'
 
@@ -22,6 +22,7 @@ interface ProductsListInfinityProps {
 	error: Error | null
 	notFoundComponent: FC
 	errorComponent: FC<{ error: Error }>
+	additional?: ReactNode
 }
 
 export const ProductsListInfinity: FC<ProductsListInfinityProps> = ({
@@ -34,7 +35,8 @@ export const ProductsListInfinity: FC<ProductsListInfinityProps> = ({
 	data,
 	error,
 	notFoundComponent: NotFound,
-	errorComponent: Error
+	errorComponent: Error,
+	additional
 }) => {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const triggerRef = useRef<HTMLDivElement>(null)
@@ -60,6 +62,7 @@ export const ProductsListInfinity: FC<ProductsListInfinityProps> = ({
 			className={className}
 		>
 			<div className={cls.grid}>
+				{additional}
 				{data.map(
 					item =>
 						item && (
