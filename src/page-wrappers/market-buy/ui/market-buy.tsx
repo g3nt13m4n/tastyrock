@@ -11,6 +11,7 @@ import { FavoritesList } from '@/features/favorites-list/ui/favorites-list'
 import { ProductFilters } from '@/features/product-filters/ui/product-filters'
 import { ProductsList } from '@/features/product-list/ui/products-list'
 
+import { PromoSlider } from '@/entities/promo-slider/ui/promo-slider'
 import { UpdateCard } from '@/entities/update-card/ui/update-card'
 
 import { Media } from '@/shared/ui/media/media'
@@ -42,6 +43,7 @@ const PageMarketBuy: FC = () => {
 							additional={
 								<>
 									<UpdateCard className={cls.update} />
+									<PromoSlider className={cls.promo} />
 								</>
 							}
 							sortId={SORT_ID}

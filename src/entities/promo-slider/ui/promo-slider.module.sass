@@ -1,0 +1,24 @@
+.base
+  margin: 0
+  position: relative
+  overflow: hidden
+  border-radius: 6px
+  :global
+    .swiper-pagination.swiper-pagination-vertical
+      top: auto
+      bottom: 20px
+      right: 24px
+      transform: none
+    .swiper-pagination
+      &-bullet
+        border-radius: 6px
+        width: 6px
+        height: 6px
+        @apply bg-primary/[0.5]
+        &-active
+          @apply bg-primary
+      &-bullets-dynamic
+        .swiper-pagination-bullet-active
+          &-prev, &-prev-prev, &-next, &-next-next
+            transform: scale(1)
+
