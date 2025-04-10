@@ -1,5 +1,7 @@
+import { merge } from 'lodash'
 import type { Metadata } from 'next'
-import { getLocale, getMessages, getTimeZone } from 'next-intl/server'
+import { getLocale, getMessages, getTimeZone, getTranslations } from 'next-intl/server'
+import { headers } from 'next/headers'
 import React from 'react'
 
 import { RootHead } from './head'
@@ -12,6 +14,16 @@ interface Props {
 	params: {
 		locale: string
 	}
+}
+
+export const generateMetadata = async (): Promise<Metadata | undefined> => {
+	const headersList = headers()
+	const path = headersList.get('X-Path')?.split('/').filter(Boolean).slice(1).join('/')
+	const locale = await getLocale()
+	const meta = (await import(`@/translations/${locale}/metadata.json`)).default.metadata
+	if (!path) return meta.base
+	const extend = meta['/' + path]
+	return merge({}, meta.base, extend) as Metadata
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -35,15 +47,4 @@ export default async function LocaleLayout({ children, params }: Props) {
 			</body>
 		</html>
 	)
-}
-
-export const metadata: Metadata = {
-	title: {
-		template: '%s - TastyRock',
-		default: 'TastyRock'
-	},
-	description: 'TastyRock project, CS2, Counter Strike 2, Dota 2',
-	icons: {
-		icon: '/favicon.png'
-	}
 }

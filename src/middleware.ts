@@ -13,6 +13,9 @@ export default async function middleware(req: NextRequest) {
 
 	const response = handleI18nRouting(req)
 
+	const url = new URL(req.url)
+	response.headers.set('X-Path', url.pathname)
+
 	return response
 }
 

@@ -1,22 +1,8 @@
 import { HydrationBoundary, QueryClient, dehydrate } from '@tanstack/react-query'
-import { getTranslations } from 'next-intl/server'
 
 import { productsApi } from '@/entities/product/model/api'
 
-import { IMetadata } from '@/shared/types/metadata'
-
 import PageMarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
-
-export async function generateMetadata({ params: { locale } }: IMetadata) {
-	const t = await getTranslations({ locale, namespace: 'Store' })
-
-	return {
-		title: {
-			default: t('metadata.title')
-		},
-		description: t('metadata.description')
-	}
-}
 
 export const revalidate = 60
 
