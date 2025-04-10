@@ -1,0 +1,27 @@
+{
+	"metadata": {
+		"base": {
+			"title": "Tastyrock",
+			"description": "Over 1,000,000 CS2 skins discounted — get them now! TastyRock is the best place to buy Counter-Strike: Source 2 skins. We have a wide selection of CS2 skins at discounted prices. Choose TastyRock and save up to 50% on CS2 skins. 24/7 live support.",
+			"keywords": "CS2, Counter Strike 2, skins, buy, sell, auction, jackpot, cs:go, cs go, TastyRock",
+			"icons": {
+				"icon": "/favicon.png",
+				"shortcut": "/favicon.png",
+				"apple": "/favicon.png"
+			},
+			"other": {
+				"theme-color": "#1C1A24"
+			},
+			"openGraph": {
+				"type": "website",
+				"title": "Market",
+				"siteName": "TastyRock",
+				"images": "/logo.png"
+			}
+		},
+		"/sell": {
+			"title": "Sell your CS2 skins in a few clicks",
+			"description": "Sell skins — Get cash to card — Wanna sell CS2 skins in just a minute? Try TastyRock! Best prices for your CS2 skins"
+		}
+	}
+}

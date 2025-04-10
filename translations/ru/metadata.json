@@ -1,0 +1,27 @@
+{
+	"metadata": {
+		"base": {
+			"title": "Tastyrock",
+			"description": "Более 1 000 000 скинов CS2 со скидками — получайте их сейчас! TastyRock - лучшее место для покупки скинов Counter-Strike: Source 2. У нас широкий выбор скинов CS2 по сниженным ценам. Выбирайте TastyRock и экономьте до 50% на скинах CS2. Круглосуточная поддержка.",
+			"keywords": "CS2, Counter Strike 2, skins, buy, sell, auction, jackpot, cs:go, cs go, TastyRock",
+			"icons": {
+				"icon": "/favicon.png",
+				"shortcut": "/favicon.png",
+				"apple": "/favicon.png"
+			},
+			"other": {
+				"theme-color": "#1C1A24"
+			},
+			"openGraph": {
+				"type": "website",
+				"title": "Market",
+				"siteName": "TastyRock",
+				"images": "/logo.png"
+			}
+		},
+		"/sell": {
+			"title": "Продажа",
+			"description": "Продажа скинов — Хотите продать скины CS2 за минуту? Попробуйте TastyRock! Лучшие цены на ваши скины CS2"
+		}
+	}
+}
