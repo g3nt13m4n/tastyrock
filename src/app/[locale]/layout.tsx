@@ -16,6 +16,8 @@ interface Props {
 	}
 }
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || ''
+
 export const generateMetadata = async (): Promise<Metadata | undefined> => {
 	const headersList = headers()
 	const path = headersList.get('X-Path')?.split('/').filter(Boolean).slice(1).join('/')
@@ -23,7 +25,7 @@ export const generateMetadata = async (): Promise<Metadata | undefined> => {
 	const meta = (await import(`@/translations/${locale}/metadata.json`)).default.metadata
 	if (!path) return meta.base
 	const extend = meta['/' + path]
-	return merge({}, meta.base, extend) as Metadata
+	return merge({ metadataBase: new URL(SITE_URL) }, meta.base, extend) as Metadata
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
