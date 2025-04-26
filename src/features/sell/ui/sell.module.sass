@@ -1,0 +1,58 @@
+.tab
+  border-radius: 6px
+  border: 1px solid #41404C
+  display: flex
+  flex-direction: row
+  flex-wrap: nowrap
+  gap: 0px
+  .radio
+    flex-grow: 1
+    max-width: none
+
+.radio
+  height: 42px
+  padding: 0 14px
+  &::after
+    top: -1px
+    left: -1px
+    border-radius: 6px
+    width: calc(100% + 1px)
+    height: calc(100% + 2px)
+  &_inner
+    display: flex
+    align-items: center
+    gap: 8px
+  &_icon
+    flex-shrink: 0
+    width: 20px
+    height: 20px
+  &_label
+    white-space: nowrap
+    @apply font-primary-med
+    font-size: 14px
+
+.btn
+  &_all
+    border-radius: 6px
+    height: 44px
+    padding: 0 16px
+    &._selected
+      .btn_all
+        &_text
+          color: #fff
+    &_icon
+      flex-shrink: 0
+      width: 20px
+      height: 20px
+    &_text
+      white-space: nowrap
+      @apply font-primary-med
+      color: #7f7d8c
+      font-size: 14px
+      transition: color 0.2s
+
+@media ( max-width: 1440px )
+  .btn
+    &_all
+      width: 44px
+      padding: 0
