@@ -17,14 +17,14 @@ import { Media } from '@/shared/ui/media/media'
 import { ToolbarDesktop } from '@/shared/ui/toolbar/toolbar-desktop'
 import { ToolbarMobile, ToolbarMobileDivider } from '@/shared/ui/toolbar/toolbar-mobile'
 
-import cls from './market-buy-header.module.sass'
+import cls from './market-header.module.sass'
 
-interface MarketBuyHeaderProps {
+interface MarketHeaderProps {
 	className?: string
 	sortId?: string
 }
 
-export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, sortId = '' }) => {
+export const MarketHeader: FC<MarketHeaderProps> = memo(({ className, sortId = '' }) => {
 	const queryClient = useQueryClient()
 	const { resetInfinityProducts, refetch } = useInfinityProducts({ sortId: sortId })
 
@@ -75,4 +75,4 @@ export const MarketBuyHeader: FC<MarketBuyHeaderProps> = memo(({ className, sort
 	)
 })
 
-MarketBuyHeader.displayName = 'MarketBuyHeader'
+MarketHeader.displayName = 'MarketHeader'

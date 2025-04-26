@@ -3,7 +3,7 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 
-import { MarketBuyHeader } from '@/widgets/market-buy-header/ui/market-buy-header'
+import { MarketHeader } from '@/widgets/market-header/ui/market-header'
 
 import { CartDrawer } from '@/features/cart/ui/cart-drawer'
 import { useFavoriteStore } from '@/features/favorites-list/model/model/store'
@@ -20,14 +20,14 @@ import cls from './market.module.sass'
 
 const SORT_ID: string = 'market-product-sort'
 
-const PageMarketBuy: FC = () => {
+const PageMarket: FC = () => {
 	const favoriteIsActive = useFavoriteStore(state => state.active)
 
 	return (
 		<>
 			<div className={clsx(cls.page, 'screen-container')}>
 				<div className={cls.header}>
-					<MarketBuyHeader sortId={SORT_ID} />
+					<MarketHeader sortId={SORT_ID} />
 				</div>
 				<Media
 					greaterThanOrEqual='lg'
@@ -58,4 +58,4 @@ const PageMarketBuy: FC = () => {
 	)
 }
 
-export default PageMarketBuy
+export default PageMarket
