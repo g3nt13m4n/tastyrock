@@ -133,6 +133,16 @@
 			"title": "Delivery speed",
 			"instant": "Instant",
 			"fast": "~ 15 minutes"
+		},
+		"sell": {
+			"all": "All items",
+			"on_sale": "On sale",
+			"not_on_sale": "Not on sale",
+			"sellable": "Sellable",
+			"unsellable": "Unsellable",
+			"mode_default": "Default mode",
+			"mode_instant": "Instant sell",
+			"select_all": "Select all"
 		}
 	},
 	"sort": {
