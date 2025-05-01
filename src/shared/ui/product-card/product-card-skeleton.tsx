@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 
-import cls from './item-card.module.sass'
+import cls from './product-card.module.sass'
 
 interface ItemCardSkeletonProps {
 	className?: string

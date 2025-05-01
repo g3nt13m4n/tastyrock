@@ -216,17 +216,18 @@
   padding-bottom: 8px
 
 .btn
-  &_buy
+  &_bottom
     border-radius: 6px
     width: 100%
     height: 32px
     padding-left: 10px
     padding-right: 10px
-    justify-content: space-between
     @apply font-primary-med
     font-size: 14px
     transition-duration: 0.3s
     transition-property: background-color
+    &._between
+      justify-content: space-between
     &._active
       @apply bg-[#e62949]/[0.14]
       .btn_buy_icon

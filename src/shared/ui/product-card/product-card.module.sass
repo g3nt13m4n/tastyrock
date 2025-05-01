@@ -5,12 +5,13 @@
   display: flex
   flex-direction: column
   @apply bg-secondary-1
+
 .card
   position: relative
   justify-content: flex-end
   transition-duration: 0.3s
   transition-property: box-shadow, background-color
-  &._incart
+  &._active
     @apply bg-bg-2
   &._favorite
     .name_popover_trigger
@@ -119,6 +120,7 @@
 
 .attach
   &_list
+    margin-left: auto
     max-height: 60%
     display: flex
     flex-wrap: wrap
@@ -209,7 +211,7 @@
       max-width: 100%
 
 
-.action
+.bottom
   width: 100%
   padding-left: 8px
   padding-right: 8px
@@ -243,20 +245,8 @@
     bottom: 3px
     right: 10px
     z-index: 1
-    transition: transform 0.2s
-    cursor: pointer
-    &:active
-      transform: scale(0.9)
-    &._active
-      svg
-        @apply fill-primary stroke-primary
-    svg
-      width: 18px
-      height: 18px
-      fill: #8D8D93
-      stroke: #8D8D93
-      transition-duration: 0.2s
-      transition-property: stroke, fill
+    width: 18px
+    height: 18px
 
 @media ( max-width: 1200px )
   .card

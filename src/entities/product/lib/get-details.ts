@@ -1,3 +1,5 @@
+import { DetailsProps } from '@/shared/ui/product-card/product-card'
+
 interface ProductDescription {
 	isSouvenir?: boolean
 	isStatTrak?: boolean
@@ -5,12 +7,7 @@ interface ProductDescription {
 	float?: number | null
 }
 
-interface DescriptionItem {
-	name: string
-	cn?: string
-}
-
-export const getDescription = ({ isSouvenir, isStatTrak, quality, float }: ProductDescription): DescriptionItem[] => [
+export const getDetails = ({ isSouvenir, isStatTrak, quality, float }: ProductDescription): DetailsProps[] => [
 	{
 		name: isSouvenir ? 'Sv' : '',
 		cn: '_souvenir'
