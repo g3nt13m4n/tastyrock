@@ -2,7 +2,7 @@ import { HydrationBoundary, QueryClient, dehydrate } from '@tanstack/react-query
 
 import { productsApi } from '@/entities/product/model/api'
 
-import PageMarketBuy from '@/page-wrappers/market-buy/ui/market-buy'
+import PageMarketBuy from '@/page-wrappers/market/ui/market'
 
 export const revalidate = 60
 
