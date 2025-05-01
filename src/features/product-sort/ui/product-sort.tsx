@@ -7,8 +7,6 @@ import { useSortStore } from '@/entities/sort/model/store'
 import Select from '@/shared/ui/select/select'
 import { SelectDrawer } from '@/shared/ui/select/select-drawer'
 
-import cls from './product-sort.module.sass'
-
 interface ProductSortProps {
 	className?: string
 	id: string
@@ -35,7 +33,7 @@ export const ProductSort: FC<ProductSortProps> = ({ className, id, isMobile }) =
 		)
 
 	return (
-		<div className={clsx(cls.base, className)}>
+		<div className={className}>
 			<Select
 				items={sortItems}
 				value={getSort(sort)}
