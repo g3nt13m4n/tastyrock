@@ -4,8 +4,10 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
+import { useAppResponsive } from '@/shared/lib/use-responsive'
 import { ClassnamesConfig } from '@/shared/types/utility'
 import { AppRadio } from '@/shared/ui/radio/radio'
+import { Tooltip } from '@/shared/ui/tooltip/tooltip'
 
 import cls from './sell.module.sass'
 
@@ -18,6 +20,7 @@ interface SellModeProps {
 
 export const SellMode: FC<SellModeProps> = ({ classNames }) => {
 	const t = useTranslations()
+	const breakpoints = useAppResponsive()
 	return (
 		<RadioGroup
 			defaultValue='default'
@@ -28,18 +31,29 @@ export const SellMode: FC<SellModeProps> = ({ classNames }) => {
 			}}
 		>
 			{sellMode.map(item => (
-				<AppRadio
-					theme='tab'
+				<Tooltip
 					key={item.value}
-					value={item.value}
+					theme='theme-1'
+					placement='top'
+					isDisabled={breakpoints['3xl']}
 					classNames={{
-						base: clsx(cls.radio, classNames?.radio),
-						label: clsx(cls.radio_inner, classNames?.radio_inner)
+						base: cls.tag_popover,
+						content: cls.popover_content
 					}}
+					content={t(item.label)}
 				>
-					{item.icon && <item.icon className={clsx(cls.radio_icon, classNames?.radio_icon)} />}
-					<span className={clsx(cls.radio_label, classNames?.radio_label)}>{t(item.label)}</span>
-				</AppRadio>
+					<AppRadio
+						theme='tab'
+						value={item.value}
+						classNames={{
+							base: clsx(cls.radio, classNames?.radio),
+							label: clsx(cls.radio_inner, classNames?.radio_inner)
+						}}
+					>
+						{item.icon && <item.icon className={clsx(cls.radio_icon, classNames?.radio_icon)} />}
+						<span className={clsx(cls.radio_label, classNames?.radio_label)}>{t(item.label)}</span>
+					</AppRadio>
+				</Tooltip>
 			))}
 		</RadioGroup>
 	)
