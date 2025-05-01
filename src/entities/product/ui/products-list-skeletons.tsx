@@ -1,6 +1,6 @@
 import { FC } from 'react'
 
-import { ItemCardSkeleton } from '@/shared/ui/item-card/item-card-skeleton'
+import { ItemCardSkeleton } from '@/shared/ui/product-card/product-card-skeleton'
 
 interface ProductsListSkeletonsProps {
 	className?: string

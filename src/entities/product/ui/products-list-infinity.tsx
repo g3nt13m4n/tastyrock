@@ -5,27 +5,25 @@ import { useInViewport } from 'ahooks'
 import clsx from 'clsx'
 import { FC, ReactNode, useEffect, useRef } from 'react'
 
-import { ProductDto } from '@/shared/types/product'
-
-import { ProductCard } from './product-card'
 import cls from './products-list-infinity.module.sass'
 import { ProductsListSkeletons } from './products-list-skeletons'
 
-interface ProductsListInfinityProps {
+interface ProductsListInfinityProps<T> {
 	className?: string
 	hasNextPage: boolean
 	isFetchingNextPage: boolean
 	isLoading?: boolean
 	isFetching?: boolean
 	onFetchNextPage: () => void
-	data: ProductDto[] | undefined
+	data: T[] | undefined
 	error: Error | null
+	renderItem: (item: T) => ReactNode
 	notFoundComponent: FC
 	errorComponent: FC<{ error: Error }>
 	additional?: ReactNode
 }
 
-export const ProductsListInfinity: FC<ProductsListInfinityProps> = ({
+export const ProductsListInfinity = <T,>({
 	className,
 	hasNextPage,
 	onFetchNextPage,
@@ -34,10 +32,11 @@ export const ProductsListInfinity: FC<ProductsListInfinityProps> = ({
 	isFetchingNextPage,
 	data,
 	error,
+	renderItem,
 	notFoundComponent: NotFound,
 	errorComponent: Error,
 	additional
-}) => {
+}: ProductsListInfinityProps<T>) => {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const triggerRef = useRef<HTMLDivElement>(null)
 	const [inViewport] = useInViewport(triggerRef, {
@@ -63,15 +62,7 @@ export const ProductsListInfinity: FC<ProductsListInfinityProps> = ({
 		>
 			<div className={cls.grid}>
 				{additional}
-				{data.map(
-					item =>
-						item && (
-							<ProductCard
-								key={item.id}
-								data={item}
-							/>
-						)
-				)}
+				{data.map(item => item && renderItem(item))}
 			</div>
 			{hasNextPage && (
 				<div

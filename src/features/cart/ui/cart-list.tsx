@@ -1,6 +1,6 @@
 import { FC } from 'react'
 
-import { ProductCard } from '@/entities/product/ui/product-card'
+import { MarketCard } from '@/entities/product/ui/market-card'
 
 import { ProductDto } from '@/shared/types/product'
 
@@ -15,7 +15,7 @@ export const CartList: FC<CartListProps> = ({ className, data }) => {
 	return (
 		<div className={cls.list}>
 			{data?.map(item => (
-				<ProductCard
+				<MarketCard
 					key={item.id}
 					data={item}
 				/>

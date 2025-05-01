@@ -4,17 +4,18 @@ import { useInfinityProducts } from '../model/use-infinity-products'
 import { FC, ReactNode } from 'react'
 
 import { ProductsListInfinity } from '@/entities/product/ui/products-list-infinity'
+import { SellCard } from '@/entities/product/ui/sell-card'
 
 import { ProductsError } from './products-error'
 import { ProductsNotFound } from './products-not-found'
 
-interface ProductsListProps {
+interface SellListProps {
 	className?: string
 	sortId?: string
 	additional?: ReactNode
 }
 
-export const ProductsList: FC<ProductsListProps> = ({ className, sortId = '', additional }) => {
+export const SellList: FC<SellListProps> = ({ className, sortId = '', additional }: SellListProps) => {
 	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts({
 		sortId
 	})
@@ -32,6 +33,7 @@ export const ProductsList: FC<ProductsListProps> = ({ className, sortId = '', ad
 			errorComponent={ProductsError}
 			className={className}
 			additional={additional}
+			renderItem={item => <SellCard data={item} />}
 		/>
 	)
 }

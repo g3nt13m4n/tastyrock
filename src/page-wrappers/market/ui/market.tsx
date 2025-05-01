@@ -9,7 +9,7 @@ import { CartDrawer } from '@/features/cart/ui/cart-drawer'
 import { useFavoriteStore } from '@/features/favorites-list/model/model/store'
 import { FavoritesList } from '@/features/favorites-list/ui/favorites-list'
 import { ProductFilters } from '@/features/product-filters/ui/product-filters'
-import { ProductsList } from '@/features/product-list/ui/products-list'
+import { MarketList } from '@/features/product-list/ui/market-list'
 
 import { PromoSlider } from '@/entities/promo-slider/ui/promo-slider'
 import { UpdateCard } from '@/entities/update-card/ui/update-card'
@@ -39,7 +39,7 @@ const PageMarket: FC = () => {
 					{favoriteIsActive ? (
 						<FavoritesList />
 					) : (
-						<ProductsList
+						<MarketList
 							additional={
 								<>
 									<UpdateCard className={cls.update} />

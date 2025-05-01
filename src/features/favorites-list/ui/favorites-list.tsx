@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
+import { MarketCard } from '@/entities/product/ui/market-card'
 import { ProductsListInfinity } from '@/entities/product/ui/products-list-infinity'
 
 import { FavoritesError } from './favorites-error'
@@ -28,6 +29,7 @@ export const FavoritesList: FC<FavoritesListProps> = ({ className }) => {
 			notFoundComponent={FavoritesNotFound}
 			errorComponent={FavoritesError}
 			className={className}
+			renderItem={item => <MarketCard data={item} />}
 		/>
 	)
 }
