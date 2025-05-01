@@ -1,10 +1,9 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 
-import { ProductCard } from '@/entities/product/ui/product-card'
+import { ProductCard } from '@/entities/product/ui/market-card'
 
 import { ProductDto } from '@/shared/types/product'
-import { ItemCard } from '@/shared/ui/item-card/item-card'
 
 import { MarketBuyListLoading } from './market-buy-list-loading'
 import cls from './market-buy-list.module.sass'

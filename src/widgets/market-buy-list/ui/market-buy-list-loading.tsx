@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 
-import { ItemCardSkeleton } from '@/shared/ui/item-card/item-card-skeleton'
+import { ItemCardSkeleton } from '@/shared/ui/product-card/product-card-skeleton'
 
 import cls from './market-buy-list.module.sass'
 
