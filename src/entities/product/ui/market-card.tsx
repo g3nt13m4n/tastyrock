@@ -11,13 +11,9 @@ import { useFavoriteStore } from '@/features/favorites-list/model/model/store'
 
 import IconCartRemove from '@/shared/assets/icons/icon-cart-remove.svg'
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
-import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
-import { ProductDto, RarityType, rarity } from '@/shared/types/product'
+import { ProductDto } from '@/shared/types/product'
 import Button from '@/shared/ui/button/button'
-import { Chip } from '@/shared/ui/chip/chip'
-import { FavoriteButton } from '@/shared/ui/favorite-button/favorite-button'
 import { ProductCard } from '@/shared/ui/product-card/product-card'
-import { Tooltip } from '@/shared/ui/tooltip/tooltip'
 
 import cls from './product.module.sass'
 
@@ -72,6 +68,7 @@ export const MarketCard: FC<MarketCardProps> = ({ className, data }) => {
 			isActive={isInCart(data.id)}
 			isFavorite={isItFavorite(data.id)}
 			handleFavorite={handleFavoriteButton}
+			className={cls.card}
 			bottomZone={
 				<Button
 					theme='secondary-2'

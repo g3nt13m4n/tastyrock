@@ -1,19 +1,14 @@
 'use client'
 
-import Button from '../button/button'
 import { Chip } from '../chip/chip'
 import { FavoriteButton } from '../favorite-button/favorite-button'
 import { Tooltip } from '../tooltip/tooltip'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
-import { FC, ReactNode, useState } from 'react'
+import { FC, ReactNode } from 'react'
 
-import IconCartRemove from '@/shared/assets/icons/icon-cart-remove.svg'
-import IconCart from '@/shared/assets/icons/icon-cart.svg'
-import IconHeart from '@/shared/assets/icons/icon-heart.svg'
 import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
 import { ProductDto, RarityType, rarity } from '@/shared/types/product'
-import { ClassnamesConfig } from '@/shared/types/utility'
 
 import cls from './product-card.module.sass'
 
@@ -177,7 +172,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 				<div className={cls.description}>
 					{enableFavorite && (
 						<FavoriteButton
-							className={clsx(cls.btn_favorite)}
+							className={clsx(cls.btn_favorite, isFavorite && cls._active)}
 							isActive={isFavorite || false}
 							setIsActive={() => handleFavorite?.(data.id)}
 						/>
