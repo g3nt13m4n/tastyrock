@@ -18,9 +18,10 @@ type ClassnamesKeys = 'base' | 'input_base'
 
 interface SearchInputProps {
 	classNames?: ClassnamesConfig<ClassnamesKeys>
+	withTypes?: boolean
 }
 
-export const SearchInput: FC<SearchInputProps> = ({ classNames }) => {
+export const SearchInput: FC<SearchInputProps> = ({ classNames, withTypes = true }) => {
 	const [value, setValue] = useState('')
 	const { data, error, isFetching } = useProductsSearch({
 		searchValue: value
@@ -35,15 +36,17 @@ export const SearchInput: FC<SearchInputProps> = ({ classNames }) => {
 	const t = useTranslations()
 	return (
 		<div className={clsx(cls.base, 'flex items-center gap-4', classNames?.base)}>
-			<Select
-				items={searchTypes}
-				value={getSearchType(searchType)}
-				onChangeValue={setSearchType}
-				disableSelectorIcon
-				disableSelectedLabel
-				placement='bottom-start'
-				isPopoverInContainer
-			/>
+			{withTypes && (
+				<Select
+					items={searchTypes}
+					value={getSearchType(searchType)}
+					onChangeValue={setSearchType}
+					disableSelectorIcon
+					disableSelectedLabel
+					placement='bottom-start'
+					isPopoverInContainer
+				/>
+			)}
 			<Input
 				value={value}
 				onChange={setValue}
