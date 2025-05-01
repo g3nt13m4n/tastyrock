@@ -26,6 +26,7 @@ interface TooltipProps extends VariantProps<typeof popoverVariants> {
 	triggerScaleOnOpen?: boolean
 	delay?: number
 	closeDelay?: number
+	isDisabled?: boolean
 }
 
 export const Tooltip: FC<TooltipProps> = ({
@@ -35,6 +36,7 @@ export const Tooltip: FC<TooltipProps> = ({
 	delay = 300,
 	offset = 5,
 	closeDelay = 100,
+	isDisabled,
 	...props
 }) => {
 	const [isOpen, setIsOpen] = useState(false)
@@ -43,6 +45,7 @@ export const Tooltip: FC<TooltipProps> = ({
 			isOpen={isOpen}
 			onOpenChange={isOpen => setIsOpen(isOpen)}
 			delay={delay}
+			isDisabled={isDisabled}
 			closeDelay={closeDelay}
 			placement={props.placement}
 			offset={offset}
