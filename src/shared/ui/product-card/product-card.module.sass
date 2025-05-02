@@ -19,8 +19,11 @@
 
 @media ( min-width: 1201px )
   .card
+    &._rarity
+      &:hover
+        box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
+  .card
     &:hover
-      box-shadow: 0px 2px 0px 0px rgba(var(--rarity-color), 1)
       .name_popover_trigger
         max-width: calc(100% - 22px)
       .btn

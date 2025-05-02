@@ -26,6 +26,7 @@ interface ProductCardProps {
 	disableTags?: boolean
 	disableStickers?: boolean
 	disableKeychains?: boolean
+	disableRarity?: boolean
 	enableFavorite?: boolean
 	isFavorite?: boolean
 	isActive?: boolean
@@ -43,6 +44,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 	disableTags,
 	disableStickers,
 	disableKeychains,
+	disableRarity = false,
 	enableFavorite,
 	isFavorite,
 	isActive,
@@ -59,6 +61,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 				`rarity_${rarity[data.asset.rarity as RarityType]}`,
 				isFavorite && cls._favorite,
 				isActive && cls._active,
+				!disableRarity && cls._rarity,
 				className
 			)}
 		>
