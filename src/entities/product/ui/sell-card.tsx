@@ -43,11 +43,12 @@ export const SellCard: FC<SellCardProps> = ({ className, data }) => {
 				<Button
 					theme='secondary-2'
 					classNames={{
-						base: clsx(cls.btn_bottom, isSell && cls._active)
+						base: clsx(cls.btn_bottom, cls._between, isSell && cls._active)
 					}}
+					endContent={<IconLightning className={cls.btn_bottom_icon} />}
 					onPress={() => setIsSell(!isSell)}
 				>
-					<IconLightning className={cls.btn_bottom_icon} />
+					$ {data.pricing.computed}
 				</Button>
 			}
 		/>
