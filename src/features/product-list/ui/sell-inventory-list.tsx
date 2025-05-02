@@ -15,7 +15,7 @@ interface SellListProps {
 	additional?: ReactNode
 }
 
-export const SellList: FC<SellListProps> = ({ className, sortId = '', additional }: SellListProps) => {
+export const SellInventoryList: FC<SellListProps> = ({ className, sortId = '', additional }: SellListProps) => {
 	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts({
 		sortId
 	})
