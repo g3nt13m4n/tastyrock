@@ -1,4 +1,6 @@
 import { sellMode } from '../model/data'
+import { useSellStore } from '../model/store'
+import { SellModeType } from '../model/types'
 import { RadioGroup } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
@@ -21,9 +23,11 @@ interface SellModeProps {
 export const SellMode: FC<SellModeProps> = ({ classNames }) => {
 	const t = useTranslations()
 	const breakpoints = useAppResponsive()
+	const [mode, setMode] = useSellStore(state => [state.mode, state.setMode])
 	return (
 		<RadioGroup
-			defaultValue='default'
+			value={mode}
+			onValueChange={v => setMode(v as SellModeType)}
 			name='sell-mode'
 			classNames={{
 				base: classNames?.base,

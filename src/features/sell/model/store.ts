@@ -7,7 +7,8 @@ import { IActions, IState } from './types'
 
 export const initialState: IState = {
 	sell: new Set([]),
-	filter: 'all'
+	filter: 'all',
+	mode: 'default'
 }
 
 export const useSellStore = create<IState & IActions>()(
@@ -35,9 +36,10 @@ export const useSellStore = create<IState & IActions>()(
 						undefined,
 						'REMOVE_FROM_SELL'
 					),
-				clearSell: () => set({ sell: new Set() }),
+				clearSell: () => set({ sell: new Set() }, undefined, 'CLEAR_SELL'),
 				isInSell: id => get().sell.has(id),
-				setFilter: filter => set({ filter })
+				setFilter: filter => set({ filter }, undefined, 'SET_SELL_FILTER'),
+				setMode: mode => set({ mode }, undefined, 'SET_SELL_MODE')
 			}),
 			{
 				name: 'sell',
