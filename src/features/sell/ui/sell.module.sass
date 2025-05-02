@@ -15,7 +15,7 @@
   &::after
     top: -1px
     left: -1px
-    border-radius: 6px
+    border-radius: 5px
     width: calc(100% + 1px)
     height: calc(100% + 2px)
   &_inner
@@ -50,6 +50,46 @@
       color: #7f7d8c
       font-size: 14px
       transition: color 0.2s
+
+.list
+  display: flex
+  flex-direction: column
+  gap: 14px
+
+.card
+  position: relative
+  border-radius: 6px
+  display: flex
+  @apply bg-[#22202B]
+  &_close
+    position: absolute
+    z-index: 11
+    top: 7px
+    right: 7px
+    border-radius: 50%
+    width: 16px
+    height: 16px
+    &_icon
+      color: #CA3247
+      stroke-width: 1px
+  &_product
+    --min-height: 170px
+    width: 160px
+  &_bottom
+    @apply font-primary-bold
+    font-size: 14px
+  .card_input_label
+    color: #7f7d8c
+  &_input
+    &_label
+      width: 100%
+      @apply font-primary-med
+      font-size: 12px
+    &_wrapper
+      border-radius: 6px
+      height: 45px
+      @apply font-primary-bold
+      font-size: 14px
 
 @media ( max-width: 1440px )
   .btn
