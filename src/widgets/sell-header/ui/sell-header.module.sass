@@ -1,0 +1,23 @@
+.base
+  display: flex
+  align-items: center
+  gap: 16px
+
+.search
+  flex-grow: 1
+
+.refresh
+  flex-shrink: 0
+
+.btn_all
+  flex-shrink: 0
+
+@media ( max-width: 1600px )
+  .base
+    gap: 12px
+
+  .mode
+    &_radio
+      padding: 0 10px
+      &_label
+        display: none
