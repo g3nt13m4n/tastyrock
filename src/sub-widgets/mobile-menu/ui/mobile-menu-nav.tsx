@@ -13,9 +13,10 @@ import cls from './mobile-menu.module.sass'
 
 interface MobileMenuNavProps {
 	className?: string
+	onClose: () => void
 }
 
-export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className }) => {
+export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className, onClose }) => {
 	const t = useTranslations('nav')
 	const pathname = usePathname()
 	return (
@@ -25,6 +26,7 @@ export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className }) => {
 					key={item.title}
 					href={item.link}
 					className='py-2 flex items-center gap-2'
+					onClick={onClose}
 				>
 					<div className='shrink-0 w-5 h-5 flex items-center justify-center'>
 						<item.icon className={pathname === item.link ? 'text-primary' : 'text-secondary-3'} />

@@ -55,14 +55,14 @@ export const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
 								<MobileMenuHeader onClose={onClose} />
 								<MobileMenuProfile className='mt-4' />
 								<Divider className='bg-bg-2' />
-								<MobileMenuNav />
+								<MobileMenuNav onClose={onClose} />
 								<Divider className='bg-bg-2' />
 								<div className='flex flex-wrap items-center gap-3'>
 									<CurrencySwitcher isMobile />
 									<LangSwitcher isMobile />
 								</div>
 								{/* <Divider className='bg-bg-2' /> */}
-								<MobileMenuExtraNav />
+								<MobileMenuExtraNav onClose={onClose} />
 								<Divider className='bg-bg-2' />
 								<MobileMenuFooter />
 							</DrawerBody>

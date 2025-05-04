@@ -11,9 +11,10 @@ import cls from './mobile-menu.module.sass'
 
 interface MobileMenuExtraNavProps {
 	className?: string
+	onClose: () => void
 }
 
-export const MobileMenuExtraNav: FC<MobileMenuExtraNavProps> = ({ className }) => {
+export const MobileMenuExtraNav: FC<MobileMenuExtraNavProps> = ({ className, onClose }) => {
 	const t = useTranslations()
 	return (
 		<Accordion
@@ -40,6 +41,7 @@ export const MobileMenuExtraNav: FC<MobileMenuExtraNavProps> = ({ className }) =
 								key={item.name}
 								title={t(item.name)}
 								className={cls.acrd_link}
+								onClick={onClose}
 							>
 								{t(item.name)}
 							</Link>
