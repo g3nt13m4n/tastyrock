@@ -48,7 +48,7 @@ export const SellListСard: FC<SellListCardProps> = ({ data, className }) => {
 			>
 				<IconClose className={cls.card_close_icon} />
 			</Button>
-			<div className='grow pl-[18px] pr-[15px] py-3'>
+			<div className='grow pl-[18px] pr-[15px] py-3 xl:px-2.5'>
 				<Input
 					type='number'
 					theme='theme-1'

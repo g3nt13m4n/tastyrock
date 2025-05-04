@@ -35,7 +35,7 @@ const PageMarket: FC = () => {
 				>
 					<ProductFilters className='h-full' />
 				</Media>
-				<div className={clsx(cls.list, 'overflow-y-auto scrollbar-1')}>
+				<div className={clsx(cls.list, 'overflow-y-auto overscroll-none scrollbar-1')}>
 					{favoriteIsActive ? (
 						<FavoritesList />
 					) : (
