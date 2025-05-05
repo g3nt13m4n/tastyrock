@@ -33,7 +33,12 @@ export const MarketList: FC<MarketListProps> = ({ className, sortId = '', additi
 			errorComponent={ProductsError}
 			className={className}
 			additional={additional}
-			renderItem={item => <MarketCard data={item} />}
+			renderItem={item => (
+				<MarketCard
+					key={item.id}
+					data={item}
+				/>
+			)}
 		/>
 	)
 }

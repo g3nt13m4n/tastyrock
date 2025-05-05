@@ -33,7 +33,12 @@ export const SellInventoryList: FC<SellListProps> = ({ className, sortId = '', a
 			errorComponent={ProductsError}
 			className={className}
 			additional={additional}
-			renderItem={item => <SellCard data={item} />}
+			renderItem={item => (
+				<SellCard
+					key={item.id}
+					data={item}
+				/>
+			)}
 		/>
 	)
 }
