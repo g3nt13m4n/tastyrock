@@ -5,16 +5,19 @@ import { FC, useState } from 'react'
 import IconCheckDouble from '@/shared/assets/icons/icon-check-double.svg'
 import IconCheck from '@/shared/assets/icons/icon-check.svg'
 import { useAppResponsive } from '@/shared/lib/use-responsive'
+import { ClassnamesConfig } from '@/shared/types/utility'
 import Button from '@/shared/ui/button/button'
 import { Tooltip } from '@/shared/ui/tooltip/tooltip'
 
 import cls from './sell.module.sass'
 
+type ClassnamesKey = 'tooltip_base' | 'tooltip_content' | 'btn_base' | 'btn_icon' | 'btn_text'
+
 interface SellSelectAllProps {
-	className?: string
+	classNames?: ClassnamesConfig<ClassnamesKey>
 }
 
-export const SellSelectAll: FC<SellSelectAllProps> = ({ className }) => {
+export const SellSelectAll: FC<SellSelectAllProps> = ({ classNames }) => {
 	const t = useTranslations()
 	const [selected, setSelected] = useState(false)
 	const breakpoints = useAppResponsive()
@@ -22,10 +25,10 @@ export const SellSelectAll: FC<SellSelectAllProps> = ({ className }) => {
 		<Tooltip
 			theme='theme-1'
 			placement='top'
-			isDisabled={breakpoints.xl}
+			isDisabled={breakpoints.xl || (breakpoints.xl && !breakpoints.lg) || !breakpoints.lg}
 			classNames={{
-				base: cls.tag_popover,
-				content: cls.popover_content
+				base: clsx(cls.tag_popover, classNames?.tooltip_base),
+				content: clsx(cls.tag_popover_content, classNames?.tooltip_content)
 			}}
 			content={t('filters.sell.select_all')}
 		>
@@ -33,11 +36,15 @@ export const SellSelectAll: FC<SellSelectAllProps> = ({ className }) => {
 				theme={selected ? 'primary' : 'secondary-3'}
 				onPress={() => setSelected(!selected)}
 				classNames={{
-					base: clsx(cls.btn_all, selected && cls._selected, className)
+					base: clsx(cls.btn_all, selected && cls._selected, classNames?.btn_base)
 				}}
 			>
-				{breakpoints.xl ? <IconCheck className={cls.btn_all_icon} /> : <IconCheckDouble className={cls.btn_all_icon} />}
-				{breakpoints.xl && <span className={cls.btn_all_text}>{t('filters.sell.select_all')}</span>}
+				{breakpoints.xl ? (
+					<IconCheck className={clsx(cls.btn_all_icon, classNames?.btn_icon)} />
+				) : (
+					<IconCheckDouble className={clsx(cls.btn_all_icon, classNames?.btn_icon)} />
+				)}
+				<span className={clsx(cls.btn_all_text, classNames?.btn_text)}>{t('filters.sell.select_all')}</span>
 			</Button>
 		</Tooltip>
 	)

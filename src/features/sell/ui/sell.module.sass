@@ -33,22 +33,13 @@
 
 .btn
   &_all
-    border-radius: 6px
-    height: 44px
-    padding: 0 16px
     &._selected
       .btn_all
         &_text
           color: #fff
-    &_icon
-      flex-shrink: 0
-      width: 20px
-      height: 20px
     &_text
       white-space: nowrap
-      @apply font-primary-med
       color: #7f7d8c
-      font-size: 14px
       transition: color 0.2s
 
 .list
@@ -91,9 +82,3 @@
       height: 45px
       @apply font-primary-bold
       font-size: 14px
-
-@media ( max-width: 1440px )
-  .btn
-    &_all
-      width: 44px
-      padding: 0

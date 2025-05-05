@@ -50,6 +50,7 @@ export const SellListСard: FC<SellListCardProps> = ({ data, className }) => {
 			</Button>
 			<div className='grow pl-[18px] pr-[15px] py-3 xl:px-2.5'>
 				<Input
+					step='any'
 					type='number'
 					theme='theme-1'
 					label={t('sell.selling_price')}
