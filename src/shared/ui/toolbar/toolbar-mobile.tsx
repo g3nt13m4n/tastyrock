@@ -9,11 +9,11 @@ interface ToolbarMobileProps {
 	children: ReactNode
 }
 
-export const ToolbarMobileDivider: FC = ({ className }: { className?: string }) => (
+export const ToolbarMobileDivider: FC<{ className?: string }> = ({ className }) => (
 	<Divider
 		orientation='vertical'
 		className={clsx(cls.mobile_divider, className)}
-	></Divider>
+	/>
 )
 
 export const ToolbarMobile: FC<ToolbarMobileProps> = ({ className, children }) => {
