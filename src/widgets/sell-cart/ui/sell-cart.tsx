@@ -8,6 +8,7 @@ import { SellList } from '@/features/sell/ui/sell-list'
 import IconCart from '@/shared/assets/icons/icon-cart.svg'
 import IconRocket from '@/shared/assets/icons/icon-rocket.svg'
 import Button from '@/shared/ui/button/button'
+import { Media } from '@/shared/ui/media/media'
 
 import cls from './sell-cart.module.sass'
 
@@ -20,10 +21,12 @@ export const SellCart: FC<SellCartProps> = ({ className }) => {
 	const mode = useSellStore(state => state.mode)
 	return (
 		<div className={clsx(cls.base, className)}>
-			<div className={cls.header}>
-				<IconCart className={cls.header_icon} />
-				<div className={cls.header_title}>{t('sell.title')}</div>
-			</div>
+			<Media greaterThanOrEqual='lg'>
+				<div className={cls.header}>
+					<IconCart className={cls.header_icon} />
+					<div className={cls.header_title}>{t('sell.title')}</div>
+				</div>
+			</Media>
 			<div className={clsx(cls.list, 'pr-2.5 scrollbar-1')}>
 				<div className={clsx(cls.list_inner, 'scrollbar-1')}>
 					<SellList />
@@ -40,7 +43,7 @@ export const SellCart: FC<SellCartProps> = ({ className }) => {
 						<div className={clsx(cls.footer_value, 'text-primary')}>$ 12.800</div>
 					</div>
 				</div>
-				<div className='mt-5'>
+				<div className='mt-5 lg:mt-2.5'>
 					{mode === 'default' ? (
 						<Button
 							theme='primary'
