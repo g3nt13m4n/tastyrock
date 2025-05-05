@@ -40,7 +40,7 @@ type ClassnamesKeys =
 	| 'errorMessage'
 	| 'helperWrapper'
 
-export interface InputProps extends VariantProps<typeof inputVariants>, Omit<NextInputProps, 'onChange'> {
+export interface InputProps extends VariantProps<typeof inputVariants>, Omit<NextInputProps, 'onChange' | 'value'> {
 	type?: string
 	label?: ReactNode
 	labelPlacement?: 'inside' | 'outside' | 'outside-left'
@@ -56,6 +56,7 @@ export interface InputProps extends VariantProps<typeof inputVariants>, Omit<Nex
 	isReadOnly?: boolean
 	isDisabled?: boolean
 	classNames?: ClassnamesConfig<ClassnamesKeys>
+	step?: string | number
 }
 
 export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
@@ -74,6 +75,7 @@ export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
 		endContent,
 		isReadOnly,
 		isDisabled,
+		step,
 		classNames
 	} = props
 
@@ -94,6 +96,7 @@ export const Input = forwardRef<HTMLDivElement, InputProps>((props, ref) => {
 			errorMessage={errorMessage}
 			isReadOnly={isReadOnly}
 			isDisabled={isDisabled}
+			step={step}
 			classNames={{
 				base: [cls.base, inputVariants(props), cls[labelPlacement], classNames?.base],
 				mainWrapper: [cls.main_wrapper, classNames?.mainWrapper],
