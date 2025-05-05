@@ -23,7 +23,7 @@ export type OverlayPlacement =
 	| 'left-start'
 	| 'left-end'
 
-export type ClassnamesKeys =
+type ClassnamesKeys =
 	| 'base'
 	| 'base_wrapper'
 	| 'trigger'
