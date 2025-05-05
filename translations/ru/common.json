@@ -184,6 +184,8 @@
     "remove_from_sell": "Снять с продажи",
     "selling_price": "Цена продажи",
     "you_will_get": "Вы получите",
-    "commission": "Комиссия"
+    "commission": "Комиссия",
+    "my_inventory": "Мой инвентарь",
+    "sell_list": "Список продаж"
   }
 }

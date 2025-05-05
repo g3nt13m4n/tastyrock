@@ -184,6 +184,8 @@
     "remove_from_sell": "Remove from sell",
     "selling_price": "Selling price",
     "you_will_get": "You will get",
-    "commission": "Commission"
+    "commission": "Commission",
+    "my_inventory": "My inventory",
+    "sell_list": "Sell list"
   }
 }
