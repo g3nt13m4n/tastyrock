@@ -11,6 +11,16 @@
 
 .btn_all
   flex-shrink: 0
+  border-radius: 6px
+  height: 44px
+  padding: 0 16px
+  &_icon
+    flex-shrink: 0
+    width: 20px
+    height: 20px
+  &_text
+    @apply font-primary-med
+    font-size: 14px
 
 @media ( max-width: 1600px )
   .base
@@ -21,3 +31,46 @@
       padding: 0 10px
       &_label
         display: none
+
+@media ( max-width: 1440px )
+  .btn
+    &_all
+      width: 44px
+      padding: 0
+      &_text
+        display: none
+
+@media ( max-width: 1200px )
+  .mode
+    &_radio
+      height: 35px
+      &_icon
+        width: 16px
+        height: 16px
+
+  .search
+    &_trigger
+      width: 24px
+      height: 24px
+      &_icon
+        stroke-width: 3px
+        @apply text-secondary-3
+
+  .btn
+    &_all
+      width: auto
+      padding: 0 12px
+      height: 36px
+      &_icon
+        width: 16px
+        height: 16px
+      &_text
+        display: block
+
+@media ( max-width: 640px )
+  .btn
+    &_all
+      width: 36px
+      &_text
+        display: none
+
