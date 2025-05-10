@@ -10,7 +10,7 @@ const createSortStore = (id: string) =>
 				sort: '',
 				setSort: sort => set({ sort }, undefined, 'SET_SORT')
 			}),
-			{ name: id }
+			{ name: 'sort-' + id }
 		)
 	)
 
