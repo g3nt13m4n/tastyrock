@@ -10,16 +10,17 @@ import cls from './product-filters.module.sass'
 
 interface FilterOtherProps {
 	className?: string
+	id: string
 }
 
-export const FilterOther: FC<FilterOtherProps> = ({ className }) => {
-	const [isStatTrak, setIsStatTrak] = useFilterStore(state => [state.isStatTrak, state.setIsStatTrak])
+export const FilterOther: FC<FilterOtherProps> = ({ className, id = '' }) => {
+	const [isStatTrak, setIsStatTrak] = useFilterStore(id)(state => [state.isStatTrak, state.setIsStatTrak])
 	const [isStatTrackState, handleChangeIsStatTrack] = useDebounceStore(isStatTrak, setIsStatTrak)
-	const [hasStickers, setHasStickers] = useFilterStore(state => [state.hasStickers, state.setHasStickers])
+	const [hasStickers, setHasStickers] = useFilterStore(id)(state => [state.hasStickers, state.setHasStickers])
 	const [hasStickersState, handleChangeHasStickers] = useDebounceStore(hasStickers, setHasStickers)
-	const [isSouvenir, setIsSouvenir] = useFilterStore(state => [state.isSouvenir, state.setIsSouvenir])
+	const [isSouvenir, setIsSouvenir] = useFilterStore(id)(state => [state.isSouvenir, state.setIsSouvenir])
 	const [isSouvenirState, handleChangeIsSouvenir] = useDebounceStore(isSouvenir, setIsSouvenir)
-	const [hasCharms, setHasCharms] = useFilterStore(state => [state.hasCharms, state.setHasCharms])
+	const [hasCharms, setHasCharms] = useFilterStore(id)(state => [state.hasCharms, state.setHasCharms])
 	const [hasCharmsState, handleChangeHasCharms] = useDebounceStore(hasCharms, setHasCharms)
 
 	const t = useTranslations()

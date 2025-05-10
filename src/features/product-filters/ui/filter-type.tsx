@@ -12,15 +12,16 @@ import cls from './product-filters.module.sass'
 
 interface FilterTypeProps {
 	className?: string
+	id: string
 }
 
-export const FilterType: FC<FilterTypeProps> = ({ className }) => {
+export const FilterType: FC<FilterTypeProps> = ({ className, id }) => {
 	const t = useTranslations()
-	const types = useFilterStore(state => state.types)
-	const setTypes = useFilterStore(state => state.setTypes)
+	const types = useFilterStore(id)(state => state.types)
+	const setTypes = useFilterStore(id)(state => state.setTypes)
 	const [typesState, setTypesState] = useDebounceStore(types, setTypes)
-	const subtypes = useFilterStore(state => state.subtypes)
-	const setSubtypes = useFilterStore(state => state.setSubtypes)
+	const subtypes = useFilterStore(id)(state => state.subtypes)
+	const setSubtypes = useFilterStore(id)(state => state.setSubtypes)
 
 	return (
 		<CheckboxGroup

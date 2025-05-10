@@ -13,12 +13,13 @@ import cls from './product-filters.module.sass'
 
 interface FilterSpeedProps {
 	className?: string
+	id: string
 }
 
-export const FilterSpeed: FC<FilterSpeedProps> = ({ className }) => {
+export const FilterSpeed: FC<FilterSpeedProps> = ({ className, id = '' }) => {
 	const t = useTranslations()
 
-	const [deliverySpeed, setDeliverySpeed] = useFilterStore(state => [state.deliverySpeed, state.setDeliverySpeed])
+	const [deliverySpeed, setDeliverySpeed] = useFilterStore(id)(state => [state.deliverySpeed, state.setDeliverySpeed])
 	const [state, handleChange] = useDebounceStore<DeliverySpeedType[]>(deliverySpeed, setDeliverySpeed)
 
 	return (

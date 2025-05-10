@@ -12,10 +12,11 @@ import cls from './product-filters.module.sass'
 
 interface FilterCollectionProps {
 	className?: string
+	id: string
 }
 
-export const FilterCollection: FC<FilterCollectionProps> = ({ className }) => {
-	const [collections, setCollections] = useFilterStore(state => [state.collections, state.setCollections])
+export const FilterCollection: FC<FilterCollectionProps> = ({ className, id = '' }) => {
+	const [collections, setCollections] = useFilterStore(id)(state => [state.collections, state.setCollections])
 	const [state, handleChange] = useDebounceStore<string[]>(collections, setCollections)
 
 	return (

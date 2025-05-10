@@ -22,9 +22,10 @@ import cls from './market-header.module.sass'
 interface MarketHeaderProps {
 	className?: string
 	sortId?: string
+	filtersId?: string
 }
 
-export const MarketHeader: FC<MarketHeaderProps> = memo(({ className, sortId = '' }) => {
+export const MarketHeader: FC<MarketHeaderProps> = memo(({ className, sortId = '', filtersId = '' }) => {
 	const queryClient = useQueryClient()
 	const { resetInfinityProducts, refetch } = useInfinityProducts({ sortId: sortId })
 
@@ -68,7 +69,7 @@ export const MarketHeader: FC<MarketHeaderProps> = memo(({ className, sortId = '
 						className='grow'
 					/>
 					<ToolbarMobileDivider />
-					<ProductFiltersDrawer />
+					<ProductFiltersDrawer id={filtersId} />
 				</ToolbarMobile>
 			</Media>
 		</>

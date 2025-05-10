@@ -12,15 +12,16 @@ import cls from './product-filters.module.sass'
 
 interface FilterPriceProps {
 	className?: string
+	id: string
 }
 
-export const FilterPrice: FC<FilterPriceProps> = ({ className }) => {
+export const FilterPrice: FC<FilterPriceProps> = ({ className, id }) => {
 	const t = useTranslations()
-	const price = useFilterStore(state => state.price)
-	const setPrice = useFilterStore(state => state.setPrice)
+	const price = useFilterStore(id)(state => state.price)
+	const setPrice = useFilterStore(id)(state => state.setPrice)
 	const [state, handleChange] = useDebounceStore<FilterPriceType>(price, setPrice)
-	const withDiscount = useFilterStore(state => state.withDiscount)
-	const setWithDiscount = useFilterStore(state => state.setWithDiscount)
+	const withDiscount = useFilterStore(id)(state => state.withDiscount)
+	const setWithDiscount = useFilterStore(id)(state => state.setWithDiscount)
 	const [stateWithDiscount, handleChangeWithDiscount] = useDebounceStore<boolean>(withDiscount, setWithDiscount)
 
 	return (

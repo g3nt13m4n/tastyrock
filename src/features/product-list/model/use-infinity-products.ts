@@ -11,14 +11,22 @@ import { resetInfiniteQueryPages } from '@/shared/lib/reset-infinite-query-pages
 
 interface IUseInfinityProducts {
 	sortId?: string
+	filtersId?: string
+	keys?: string[]
+	disableFilters?: boolean
 }
 
-export const useInfinityProducts = ({ sortId = '' }: IUseInfinityProducts) => {
-	const filters = useFilterStore(state => state)
+export const useInfinityProducts = ({
+	sortId = '',
+	filtersId = '',
+	keys = [],
+	disableFilters
+}: IUseInfinityProducts) => {
+	const filters = useFilterStore(filtersId)(state => state)
 	const sort = useSortStore(sortId)(state => state.sort)
 	const params = getProductsParams(filters, sort)
 
-	const query = useInfiniteQuery(productsApi.getProductsInfiniteQueryOptions({ params }))
+	const query = useInfiniteQuery(productsApi.getProductsInfiniteQueryOptions({ params, keys }))
 
 	const resetInfinityProducts = (queryClient: QueryClient) =>
 		resetInfiniteQueryPages(queryClient, [productsApi.baseKey, params, ''])

@@ -13,13 +13,14 @@ import cls from './product-filters.module.sass'
 
 interface FilterQualityProps {
 	className?: string
+	id: string
 }
 
-export const FilterQuality: FC<FilterQualityProps> = ({ className }) => {
+export const FilterQuality: FC<FilterQualityProps> = ({ className, id = '' }) => {
 	const t = useTranslations()
 
-	const quality = useFilterStore(state => state.quality)
-	const setQuality = useFilterStore(state => state.setQuality)
+	const quality = useFilterStore(id)(state => state.quality)
+	const setQuality = useFilterStore(id)(state => state.setQuality)
 	const [state, handleChange] = useDebounceStore<QualityType[]>(quality, setQuality)
 
 	return (

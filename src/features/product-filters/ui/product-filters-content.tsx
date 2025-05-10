@@ -1,4 +1,4 @@
-import { filtersConfig } from '../model/config'
+import { getFiltersConfig } from '../model/config'
 import { Accordion, AccordionItem } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
@@ -9,10 +9,11 @@ import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
 import cls from './product-filters.module.sass'
 
 interface ProductFiltersContentProps {
+	filtersId: string
 	className?: string
 }
 
-export const ProductFiltersContent: FC<ProductFiltersContentProps> = ({ className }) => {
+export const ProductFiltersContent: FC<ProductFiltersContentProps> = ({ className, filtersId = '' }) => {
 	const t = useTranslations()
 	return (
 		<Accordion
@@ -27,7 +28,7 @@ export const ProductFiltersContent: FC<ProductFiltersContentProps> = ({ classNam
 				indicator: cls.acrd_indicator
 			}}
 		>
-			{filtersConfig.map(item => (
+			{getFiltersConfig(filtersId).map(item => (
 				<AccordionItem
 					classNames={{
 						content: [cls.acrd_content, item?.isOverflow && [cls.acrd_content_overflow, 'scrollbar-2']]

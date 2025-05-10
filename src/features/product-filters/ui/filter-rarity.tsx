@@ -13,13 +13,14 @@ import cls from './product-filters.module.sass'
 
 interface FilterRarityProps {
 	className?: string
+	id: string
 }
 
-export const FilterRarity: FC<FilterRarityProps> = ({ className }) => {
+export const FilterRarity: FC<FilterRarityProps> = ({ className, id = '' }) => {
 	const t = useTranslations()
 
-	const raritry = useFilterStore(state => state.rarity)
-	const setRarity = useFilterStore(state => state.setRarity)
+	const raritry = useFilterStore(id)(state => state.rarity)
+	const setRarity = useFilterStore(id)(state => state.setRarity)
 	const [state, handleChange] = useDebounceStore<FilterRarityType[]>(raritry, setRarity)
 
 	return (

@@ -9,11 +9,12 @@ import { FilterInput } from './filter-input'
 
 interface FilterFloatProps {
 	className?: string
+	id: string
 }
 
-export const FilterFloat: FC<FilterFloatProps> = ({ className }) => {
-	const float = useFilterStore(state => state.float)
-	const setFloat = useFilterStore(state => state.setFloat)
+export const FilterFloat: FC<FilterFloatProps> = ({ className, id = '' }) => {
+	const float = useFilterStore(id)(state => state.float)
+	const setFloat = useFilterStore(id)(state => state.setFloat)
 	const [state, handleChange] = useDebounceStore<[number, number]>(float, setFloat)
 
 	return (

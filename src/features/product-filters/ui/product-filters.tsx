@@ -14,20 +14,21 @@ import cls from './product-filters.module.sass'
 
 interface ProductFiltersProps {
 	className?: string
+	filtersId: string
 }
 
-export const ProductFilters: FC<ProductFiltersProps> = ({ className }) => {
+export const ProductFilters: FC<ProductFiltersProps> = ({ className, filtersId = '' }) => {
 	const t = useTranslations()
 
-	const resetFilters = useFilterStore(state => state.resetFilters)
-	const isDefault = useIsDefaultFilters()
+	const resetFilters = useFilterStore(filtersId)(state => state.resetFilters)
+	const isDefault = useIsDefaultFilters(filtersId)
 
 	return (
 		<div className={clsx(cls.base, className)}>
 			<div className={clsx(cls.header, cls.box)}>
 				<div className={cls.title}>{t('filters.title')}</div>
 			</div>
-			<ProductFiltersContent />
+			<ProductFiltersContent filtersId={filtersId} />
 			<div className={clsx(cls.footer, cls.box)}>
 				<Button
 					theme='secondary-3'

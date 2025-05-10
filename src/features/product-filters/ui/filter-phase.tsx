@@ -12,11 +12,12 @@ import cls from './product-filters.module.sass'
 
 interface FilterPhaseProps {
 	className?: string
+	id: string
 }
 
-export const FilterPhase: FC<FilterPhaseProps> = ({ className }) => {
-	const phase = useFilterStore(state => state.phase)
-	const setPhase = useFilterStore(state => state.setPhase)
+export const FilterPhase: FC<FilterPhaseProps> = ({ className, id = '' }) => {
+	const phase = useFilterStore(id)(state => state.phase)
+	const setPhase = useFilterStore(id)(state => state.setPhase)
 	const [state, handleChange] = useDebounceStore<string[]>(phase, setPhase)
 
 	return (

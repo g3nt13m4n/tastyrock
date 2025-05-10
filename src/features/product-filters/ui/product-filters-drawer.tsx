@@ -19,13 +19,14 @@ type ClassnamesKeys = 'trigger'
 
 interface ProductFiltersDrawerProps {
 	classNames?: ClassnamesConfig<ClassnamesKeys>
+	id: string
 }
 
-export const ProductFiltersDrawer: FC<ProductFiltersDrawerProps> = ({ classNames }) => {
+export const ProductFiltersDrawer: FC<ProductFiltersDrawerProps> = ({ classNames, id = '' }) => {
 	const t = useTranslations()
 
-	const resetFilters = useFilterStore(state => state.resetFilters)
-	const isDefault = useIsDefaultFilters()
+	const resetFilters = useFilterStore(id)(state => state.resetFilters)
+	const isDefault = useIsDefaultFilters(id)
 	const { isOpen, onOpenChange } = useDisclosure()
 	return (
 		<>
@@ -58,7 +59,7 @@ export const ProductFiltersDrawer: FC<ProductFiltersDrawerProps> = ({ classNames
 					</Button>
 				}
 			>
-				<ProductFiltersContent />
+				<ProductFiltersContent filtersId={id} />
 			</AppDrawer>
 			{/* <Drawer
 				size='lg'
