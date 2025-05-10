@@ -2,7 +2,7 @@ export enum AppRoutes {
 	STORE = '/',
 	ABOUT = '/about',
 	SELL = '/sell',
-	EXCHANGE = '/exchange',
+	TRADE = '/trade',
 	AUCTION = '/auction',
 	RANDOM = '/random',
 	FAQ = '/faq',

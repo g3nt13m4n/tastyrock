@@ -21,8 +21,8 @@ export const mainNavList: ISidebaritem[] = [
 		icon: ShoppingCart
 	},
 	{
-		title: 'exchange',
-		link: AppRoutes.EXCHANGE,
+		title: 'trade',
+		link: AppRoutes.TRADE,
 		icon: Handshake
 	},
 	{
