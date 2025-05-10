@@ -40,7 +40,7 @@ export const SellListСard: FC<SellListCardProps> = ({ data, className }) => {
 				disableTags
 				disableRarity
 				bottomZone={<div className={cls.card_bottom}>$ {data.pricing.computed}</div>}
-				className={cls.card_product}
+				classNames={{ base: cls.card_product }}
 			/>
 			<Button
 				theme='transparent'
