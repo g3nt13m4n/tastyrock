@@ -1,12 +1,11 @@
 {
   "nav": {
     "store": "Магазин",
-    "trade": "Трейд",
     "sell": "Продать",
     "auction": "Аукцион",
     "history": "История",
     "wiki": "Вики",
-    "exchange": "Обмен",
+    "trade": "Обмен",
     "random": "Рандом бокс",
     "market": "Маркет",
     "buy": "Купить",
@@ -59,7 +58,8 @@
     "cart": "Корзина",
     "buy": "Купить",
     "clear": "Очистить",
-    "read_full": "Читать полностью"
+    "read_full": "Читать полностью",
+    "my_inventory": "Мой инвентарь"
   },
   "filters": {
     "title": "Фильтры",
@@ -185,7 +185,14 @@
     "selling_price": "Цена продажи",
     "you_will_get": "Вы получите",
     "commission": "Комиссия",
-    "my_inventory": "Мой инвентарь",
     "sell_list": "Список продаж"
+  },
+  "site_name": "Tasty Rock",
+  "trade": {
+    "you_offer": "Вы предлагаете",
+    "you_get": "Вы получаете",
+    "balance_after_trade": "Баланс после обмена",
+    "to_trade": "Обменять",
+    "trade": "Обмен"
   }
 }

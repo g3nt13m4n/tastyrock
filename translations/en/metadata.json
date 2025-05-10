@@ -22,6 +22,11 @@
 		"/sell": {
 			"title": "Sell your CS2 skins in a few clicks",
 			"description": "Sell skins — Get cash to card — Wanna sell CS2 skins in just a minute? Try TastyRock! Best prices for your CS2 skins"
+		},
+		"/trade": {
+			"title": "Tastyrock — Trade CS:GO/CS2 skins for other skins and items",
+			"description": "TastyRock is a trading platform to exchange items from CS:GO and CS2. You can quickly and safely trade skins for other skins or real money. Over 5000 skins of various quality and rarity are available for trade",
+			"keywords": "trade site, trading skins, bot trade, swap cs go skins, steam trading site, exchange skins, cs go exchange, skin exchange, exchange cs go skins, site exchange, cs go item exchange, swap cs go skins"
 		}
 	}
 }

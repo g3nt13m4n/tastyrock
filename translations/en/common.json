@@ -1,12 +1,11 @@
 {
   "nav": {
     "store": "Store",
-    "trade": "Trade",
     "sell": "Sell",
     "auction": "Auction",
     "history": "History",
     "wiki": "Wiki",
-    "exchange": "Exchange",
+    "trade": "Trade",
     "random": "Random Box",
     "market": "Market",
     "buy": "Buy",
@@ -59,7 +58,8 @@
     "cart": "Cart",
     "buy": "Buy",
     "clear": "Clear",
-    "read_full": "Read full"
+    "read_full": "Read full",
+    "my_inventory": "My inventory"
   },
   "filters": {
     "title": "Filters",
@@ -185,7 +185,14 @@
     "selling_price": "Selling price",
     "you_will_get": "You will get",
     "commission": "Commission",
-    "my_inventory": "My inventory",
     "sell_list": "Sell list"
+  },
+  "site_name": "Tasty Rock",
+  "trade": {
+    "you_offer": "You offer",
+    "you_get": "You get",
+    "balance_after_trade": "Balance after trade",
+    "to_trade": "Trade",
+    "trade": "Trade"
   }
 }
