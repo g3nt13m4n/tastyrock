@@ -127,6 +127,7 @@ export interface ProductDto {
 		backSide?: number
 		playSide?: number
 		fade?: number
+		blue?: number
 		keychainPattern?: number
 	}
 	stickers: (IProductSticker | null)[] | null
