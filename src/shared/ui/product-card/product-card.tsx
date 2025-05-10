@@ -9,6 +9,7 @@ import { FC, ReactNode } from 'react'
 
 import IconLightning from '@/shared/assets/icons/icon-lightning.svg'
 import { ProductDto, RarityType, rarity } from '@/shared/types/product'
+import { ClassnamesConfig } from '@/shared/types/utility'
 
 import cls from './product-card.module.sass'
 
@@ -17,8 +18,11 @@ export interface DetailsProps {
 	cn?: string
 }
 
+type ClassnamesKeys = 'base' | 'top' | 'image' | 'description' | 'sticker' | 'attach_list'
+
 interface ProductCardProps {
 	className?: string
+	classNames?: ClassnamesConfig<ClassnamesKeys>
 	data: ProductDto
 	name?: string
 	disableDetails?: boolean
@@ -37,6 +41,7 @@ interface ProductCardProps {
 
 export const ProductCard: FC<ProductCardProps> = ({
 	className,
+	classNames,
 	data,
 	name,
 	details,
@@ -57,15 +62,17 @@ export const ProductCard: FC<ProductCardProps> = ({
 		<div
 			className={clsx(
 				cls.base,
+				classNames?.base,
 				cls.card,
 				`rarity_${rarity[data.asset.rarity as RarityType]}`,
+				enableFavorite && cls._with_favorite,
 				isFavorite && cls._favorite,
 				isActive && cls._active,
 				!disableRarity && cls._rarity,
 				className
 			)}
 		>
-			<div className={cls.top}>
+			<div className={clsx(cls.top, classNames?.top)}>
 				{!disableTags && (
 					<div className={cls.tag_list}>
 						{Math.round(data.pricing.discount * 100) > 0 && (
@@ -128,7 +135,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 					</div>
 				)}
 				{!disableStickers && (
-					<div className={cls.attach_list}>
+					<div className={clsx(cls.attach_list, classNames?.attach_list)}>
 						{data.stickers &&
 							data.stickers.map(
 								(item, i) =>
@@ -138,7 +145,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 											key={item.name + i}
 											src={item.image}
 											alt={item.name}
-											className={cls.attach_sticker}
+											className={clsx(cls.attach_sticker, classNames?.sticker)}
 											loading='lazy'
 										/>
 									)
@@ -146,7 +153,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 					</div>
 				)}
 			</div>
-			<div className={cls.image}>
+			<div className={clsx(cls.image, classNames?.image)}>
 				{/* eslint-disable-next-line @next/next/no-img-element */}
 				<img
 					src={`${data.asset.images.steam}/240fx180f`}
@@ -172,7 +179,7 @@ export const ProductCard: FC<ProductCardProps> = ({
 						))}
 					</div>
 				)}
-				<div className={cls.description}>
+				<div className={clsx(cls.description, classNames?.description)}>
 					{enableFavorite && (
 						<FavoriteButton
 							className={clsx(cls.btn_favorite, isFavorite && cls._active)}

@@ -68,7 +68,7 @@ export const MarketCard: FC<MarketCardProps> = ({ className, data }) => {
 			isActive={isInCart(data.id)}
 			isFavorite={isItFavorite(data.id)}
 			handleFavorite={handleFavoriteButton}
-			className={cls.card}
+			classNames={{ base: cls.card }}
 			bottomZone={
 				<Button
 					theme='secondary-2'
