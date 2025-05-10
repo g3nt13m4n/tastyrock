@@ -51,7 +51,7 @@ const PageSell: FC = () => {
 						panel: cls.panel
 					}}
 				>
-					<Tab title={t('sell.my_inventory')}>
+					<Tab title={t('labels.my_inventory')}>
 						<SellHeader
 							className={cls.header}
 							sortId={PRODUCT_SORT_ID}

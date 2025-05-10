@@ -19,6 +19,7 @@ import { Media } from '@/shared/ui/media/media'
 import cls from './market.module.sass'
 
 const SORT_ID: string = 'market-product-sort'
+const FILTERS_ID: string = 'market-filters'
 
 const PageMarket: FC = () => {
 	const favoriteIsActive = useFavoriteStore(state => state.active)
@@ -33,7 +34,10 @@ const PageMarket: FC = () => {
 					greaterThanOrEqual='lg'
 					className={clsx(cls.filters, 'overflow-hidden h-full')}
 				>
-					<ProductFilters className='h-full' />
+					<ProductFilters
+						className='h-full'
+						filtersId={FILTERS_ID}
+					/>
 				</Media>
 				<div className={clsx(cls.list, 'overflow-y-auto overscroll-none scrollbar-1')}>
 					{favoriteIsActive ? (
