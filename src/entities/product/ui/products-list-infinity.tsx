@@ -3,7 +3,7 @@
 import { Spinner } from '@heroui/react'
 import { useInViewport } from 'ahooks'
 import clsx from 'clsx'
-import { FC, ReactNode, useEffect, useRef } from 'react'
+import { FC, ReactElement, ReactNode, useEffect, useRef } from 'react'
 
 import cls from './products-list-infinity.module.sass'
 import { ProductsListSkeletons } from './products-list-skeletons'
@@ -18,7 +18,7 @@ interface ProductsListInfinityProps<T> {
 	data: T[] | undefined
 	error: Error | null
 	renderItem: (item: T) => ReactNode
-	notFoundComponent: FC
+	notFoundComponent: ReactElement
 	errorComponent: FC<{ error: Error }>
 	additional?: ReactNode
 }
@@ -51,7 +51,7 @@ export const ProductsListInfinity = <T,>({
 
 	if (isSkeletonVisible) return <ProductsListSkeletons className={clsx(cls.grid, className)} />
 
-	if (!data?.length) return <NotFound />
+	if (!data?.length) return NotFound
 
 	if (error) return <Error error={error} />
 

@@ -12,19 +12,16 @@ import { ProductsNotFound } from './products-not-found'
 interface TradeInventoryProps {
 	className?: string
 	sortId?: string
-	filtersId?: string
 	additional?: ReactNode
 }
 
 export const TradeInventoryList: FC<TradeInventoryProps> = ({
 	className,
 	sortId = '',
-	filtersId = '',
 	additional
 }: TradeInventoryProps) => {
 	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts({
 		sortId,
-		filtersId,
 		keys: ['trade-inventory']
 	})
 
@@ -37,7 +34,7 @@ export const TradeInventoryList: FC<TradeInventoryProps> = ({
 			hasNextPage={hasNextPage}
 			isFetchingNextPage={isFetchingNextPage}
 			onFetchNextPage={fetchNextPage}
-			notFoundComponent={ProductsNotFound}
+			notFoundComponent={<ProductsNotFound />}
 			errorComponent={ProductsError}
 			className={className}
 			additional={additional}

@@ -26,7 +26,7 @@ export const FavoritesList: FC<FavoritesListProps> = ({ className }) => {
 			hasNextPage={hasNextPage}
 			isFetchingNextPage={isFetchingNextPage}
 			onFetchNextPage={fetchNextPage}
-			notFoundComponent={FavoritesNotFound}
+			notFoundComponent={<FavoritesNotFound />}
 			errorComponent={FavoritesError}
 			className={className}
 			renderItem={item => <MarketCard data={item} />}

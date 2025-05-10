@@ -44,6 +44,7 @@ const PageMarket: FC = () => {
 						<FavoritesList />
 					) : (
 						<MarketList
+							filtersId={FILTERS_ID}
 							additional={
 								<>
 									<UpdateCard className={cls.update} />

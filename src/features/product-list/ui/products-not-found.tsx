@@ -8,9 +8,9 @@ import { ScreenMessage } from '@/shared/ui/screen-message/screen-message'
 
 import cls from './products-list.module.sass'
 
-export const ProductsNotFound = () => {
+export const ProductsNotFound = ({ id = '' }: { id?: string }) => {
 	const t = useTranslations()
-	const resetFilters = useFilterStore(state => state.resetFilters)
+	const resetFilters = useFilterStore(id)(state => state.resetFilters)
 	return (
 		<ScreenMessage
 			icon={<IconNotFound className='text-[#62616C]' />}

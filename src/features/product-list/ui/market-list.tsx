@@ -12,12 +12,19 @@ import { ProductsNotFound } from './products-not-found'
 interface MarketListProps {
 	className?: string
 	sortId?: string
+	filtersId?: string
 	additional?: ReactNode
 }
 
-export const MarketList: FC<MarketListProps> = ({ className, sortId = '', additional }: MarketListProps) => {
+export const MarketList: FC<MarketListProps> = ({
+	className,
+	sortId = '',
+	filtersId = '',
+	additional
+}: MarketListProps) => {
 	const { data, error, isFetching, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfinityProducts({
-		sortId
+		sortId,
+		filtersId
 	})
 
 	return (
@@ -29,7 +36,7 @@ export const MarketList: FC<MarketListProps> = ({ className, sortId = '', additi
 			hasNextPage={hasNextPage}
 			isFetchingNextPage={isFetchingNextPage}
 			onFetchNextPage={fetchNextPage}
-			notFoundComponent={ProductsNotFound}
+			notFoundComponent={<ProductsNotFound id={filtersId} />}
 			errorComponent={ProductsError}
 			className={className}
 			additional={additional}

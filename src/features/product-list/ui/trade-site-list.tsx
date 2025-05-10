@@ -37,7 +37,7 @@ export const TradeSiteList: FC<TradeSiteProps> = ({
 			hasNextPage={hasNextPage}
 			isFetchingNextPage={isFetchingNextPage}
 			onFetchNextPage={fetchNextPage}
-			notFoundComponent={ProductsNotFound}
+			notFoundComponent={<ProductsNotFound id={filtersId} />}
 			errorComponent={ProductsError}
 			className={className}
 			additional={additional}
