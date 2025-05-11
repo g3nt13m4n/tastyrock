@@ -97,7 +97,7 @@ const PageTrade: FC = () => {
 					<Tab title={t('site_name')}>
 						<TradeSiteHeader
 							filtersId={FILTERS_ID}
-							sortId={INVENTORY_SORT_ID}
+							sortId={SITE_SORT_ID}
 							className={clsx(cls.header)}
 						/>
 						<div className={clsx(cls.list, 'scrollbar-1')}>
