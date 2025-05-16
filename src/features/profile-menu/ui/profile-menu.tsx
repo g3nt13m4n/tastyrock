@@ -3,7 +3,7 @@
 import { Popover, PopoverContent, PopoverTrigger } from '@heroui/react'
 import clsx from 'clsx'
 import Image from 'next/image'
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import React from 'react'
 
 import { profileNavList } from '@/entities/profile-nav/model/navigation'
@@ -19,6 +19,7 @@ interface HeaderProfileProps {
 }
 
 export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
+	const [isOpen, setIsOpen] = useState(false)
 	const navList = profileNavList.map(item => {
 		if (item.type === 'modal') {
 			return (
@@ -26,11 +27,13 @@ export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
 					key={item.src}
 					label={item.label}
 					icon={item.icon}
+					onClick={() => setIsOpen(false)}
 				/>
 			)
 		}
 		return (
 			<Link
+				onClick={() => setIsOpen(false)}
 				href={item.src}
 				key={item.src}
 			>
@@ -44,6 +47,8 @@ export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
 
 	return (
 		<Popover
+			isOpen={isOpen}
+			onOpenChange={setIsOpen}
 			placement={'bottom'}
 			offset={10}
 			classNames={{
