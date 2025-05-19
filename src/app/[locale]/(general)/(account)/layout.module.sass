@@ -1,0 +1,32 @@
+.base
+  display: flex
+  flex-direction: column
+  div.header
+    border-top-left-radius: 6px
+    border-top-right-radius: 6px
+    @apply bg-bg-2
+  .body
+    flex-grow: 1
+
+.body
+    margin-top: 1px
+    border-bottom-left-radius: 6px
+    border-bottom-right-radius: 6px
+    padding: 30px 36px
+    @apply bg-bg-2
+
+@media ( max-width: 1600px )
+  .body
+    padding: 24px
+
+@media ( max-width: 1200px )
+  .base
+    div.header
+      border-radius: 0
+      background-color: transparent
+
+    .body
+      margin-top: 14px
+      border-radius: 0
+      padding: 0
+      background-color: transparent

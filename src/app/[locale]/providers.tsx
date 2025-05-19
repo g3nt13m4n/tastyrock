@@ -6,6 +6,7 @@ import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import React from 'react'
 
 import AppQueryClientProvider from '@/shared/config/api/query-client'
+import { useRouter } from '@/shared/config/i18n/navigation'
 
 import { MediaProvider } from './media-provider'
 
@@ -19,9 +20,10 @@ interface Props {
 }
 
 export const Providers = ({ children, intl }: Props) => {
+	const rounter = useRouter()
 	return (
 		<AppQueryClientProvider>
-			<HeroUIProvider>
+			<HeroUIProvider navigate={rounter.push}>
 				<NextIntlClientProvider
 					messages={intl.messages}
 					locale={intl.locale}
