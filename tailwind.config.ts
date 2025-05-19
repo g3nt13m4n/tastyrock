@@ -39,7 +39,9 @@ const config: Config = {
 				'secondary-3': '#75747D',
 				'danger-1': '#e33c53',
 				'yellow-1': '#f5c96c',
-				'success-1': '#268140'
+				'success-1': '#268140',
+				'success-2': '#7fd32e',
+				'success-3': '#5FA62B'
 			}
 		}
 	},
