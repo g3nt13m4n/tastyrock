@@ -1,0 +1,61 @@
+.base
+  position: relative
+  border-radius: 6px
+  background-color: rgba(255, 255, 255, 0.01)
+  overflow: hidden
+  &::after
+    content: ''
+    position: absolute
+    z-index: 1
+    top: 0
+    left: 50%
+    transform: translate(-50%, -50%)
+    border-radius: 50%
+    width: 100%
+    height: 50%
+    background-color: #433A75
+    filter: blur(50px)
+
+.inner
+  position: relative
+  z-index: 2
+  height: 100%
+  padding: 28px 12px 16px
+  display: flex
+  flex-direction: column
+  align-items: center
+  text-align: center
+
+.title
+  @apply font-primary-heavy
+  line-height: 1
+  font-size: 20px
+  color: #fff
+  text-transform: uppercase
+
+.subtitle
+  @apply font-primary-med
+  line-height: 1
+  font-size: 12px
+  color: #75747d
+
+.status
+  @apply font-primary-med
+  line-height: 1
+  font-size: 14px
+  &._success
+    @apply text-success-2
+
+.remain
+  line-height: 1
+  @apply font-primary-med
+  font-size: 12px
+  color: #75747d
+
+.btn
+  border-radius: 6px
+  height: 34px
+  padding-left: 16px
+  padding-right: 16px
+  @apply font-primary-med
+  font-size: 14px
