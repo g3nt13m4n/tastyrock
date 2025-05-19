@@ -59,7 +59,20 @@
     "buy": "Buy",
     "clear": "Clear",
     "read_full": "Read full",
-    "my_inventory": "My inventory"
+    "my_inventory": "My inventory",
+    "registration": "Регистрация",
+    "days": "days",
+    "disable": "Disable",
+    "commision": "Commission",
+    "manage": "Manage",
+    "not_installed": "Not installed",
+    "apply": "Apply",
+    "phone": "Phone",
+    "trade_link": "Trade link",
+    "get_link": "Get link",
+    "api_key": "API key",
+    "get_key": "Get key",
+    "seller_link": "Seller link"
   },
   "filters": {
     "title": "Filters",
@@ -193,6 +206,43 @@
     "you_get": "You get",
     "balance_after_trade": "Balance after trade",
     "to_trade": "Trade",
-    "trade": "Trade"
+    "trade": "Trade",
+    "trade_count": "Trades"
+  },
+  "account": {
+    "personal": {
+      "title": "Pesronal area",
+      "short_title": "Info"
+    },
+    "history": {
+      "title": "History of operations",
+      "short_title": "Transactions"
+    },
+    "security": {
+      "title": "Security",
+      "short_title": "Security"
+    },
+    "profile": {
+      "title": "Your profile",
+      "change_avatar": "Change avatar"
+    },
+    "contacts": {
+      "title": "Contact information"
+    },
+    "general": {
+      "title": "General information"
+    }
+  },
+  "subscription": {
+    "subscription": "Subscription",
+    "status": {
+      "active": "Active"
+    },
+    "remain": "Remain"
+  },
+  "cookie": {
+    "settings_title": "Cookies settings",
+    "settings_text": "We use cookies to analyze the use of the website, remember your settings, and personalize content and ads.",
+    "settings_link": "For more details, visit our Cookie Policy."
   }
 }

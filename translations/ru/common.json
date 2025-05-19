@@ -59,7 +59,20 @@
     "buy": "Купить",
     "clear": "Очистить",
     "read_full": "Читать полностью",
-    "my_inventory": "Мой инвентарь"
+    "my_inventory": "Мой инвентарь",
+    "registration": "Registration",
+    "days": "дней",
+    "disable": "Отключить",
+    "commision": "Комиссия",
+    "manage": "Настроить",
+    "not_installed": "Не установлено",
+    "apply": "Применить",
+    "phone": "Телефон",
+    "trade_link": "Ссылка на трейд",
+    "get_link": "Получить ссылку",
+    "api_key": "API ключ",
+    "get_key": "Получить ключ",
+    "seller_link": "Ссылка продавца"
   },
   "filters": {
     "title": "Фильтры",
@@ -193,6 +206,43 @@
     "you_get": "Вы получаете",
     "balance_after_trade": "Баланс после обмена",
     "to_trade": "Обменять",
-    "trade": "Обмен"
+    "trade": "Обмен",
+    "trade_count": "Обменов"
+  },
+  "account": {
+    "personal": {
+      "title": "Личная информация",
+      "short_title": "Информация"
+    },
+    "history": {
+      "title": "История операций",
+      "short_title": "Транзакции"
+    },
+    "security": {
+      "title": "Безопасность",
+      "short_title": "Безопасность"
+    },
+    "profile": {
+      "title": "Ваш профиль",
+      "change_avatar": "Сменить аватар"
+    },
+    "contacts": {
+      "title": "Контактная информация"
+    },
+    "general": {
+      "title": "Общая информация"
+    }
+  },
+  "subscription": {
+    "subscription": "Подписка",
+    "status": {
+      "active": "Активна"
+    },
+    "remain": "Осталось"
+  },
+  "cookie": {
+    "settings_title": "Настройки Cookies",
+    "settings_text": "Мы анализируем использование сайта, запоминаем ваши настройки и персонализируем рекламу с помощью файлов cookiе.",
+    "settings_link": "Подробности в нашей Политике Cookies."
   }
 }
