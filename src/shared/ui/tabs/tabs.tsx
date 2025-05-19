@@ -10,7 +10,9 @@ import cls from './tabs.module.sass'
 const tabsVariant = tv({
 	variants: {
 		theme: {
-			'theme-1': cls.theme_1
+			'theme-1': cls.theme_1,
+			'theme-2': cls.theme_2,
+			'theme-3': cls.theme_3
 		}
 	},
 	defaultVariants: {
