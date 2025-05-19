@@ -11,7 +11,7 @@ import { IProfileNavItem } from './types'
 export const profileNavList: IProfileNavItem[] = [
 	{
 		type: 'link',
-		src: AppRoutes.PROFILE,
+		src: AppRoutes.PERSONAL,
 		label: 'nav.profile',
 		icon: IconUser
 	},
