@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
-import { FC, ReactNode, forwardRef } from 'react'
+import { ReactNode, forwardRef } from 'react'
 
 import { ClassnamesConfig } from '@/shared/types/utility'
 
@@ -10,7 +10,7 @@ type ClassnamesKeys = 'base' | 'title' | 'inner' | 'content' | 'action'
 
 interface SettingsBlockProps {
 	classNames?: ClassnamesConfig<ClassnamesKeys>
-	name?: string
+	name?: ReactNode
 	content?: ReactNode
 	action?: ReactNode
 }
