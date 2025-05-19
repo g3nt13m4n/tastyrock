@@ -13,11 +13,13 @@ export const slotVariants = {
 			['secondary-3-primary']: 'secondary-3-primary',
 			['secondary-3-success']: 'secondary-3-success',
 			['secondary-4']: 'secondary-4',
+			['secondary-5']: 'secondary-5',
 			['transparent']: 'transparent',
 			['transparent-primary']: 'transparent-primary',
 			['danger-1']: 'danger-1',
 			['danger-2']: 'danger-2',
-			['success-1']: 'success-1'
+			['success-1']: 'success-1',
+			['success-1-outlined']: 'success-1-outlined'
 		}
 	}
 }
