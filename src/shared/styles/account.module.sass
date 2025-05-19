@@ -1,0 +1,22 @@
+.container
+  border-radius: 6px
+  @apply bg-bg
+  &_inner
+    padding: 30px 36px
+  &_title
+    @apply font-primary-bold
+    font-size: 18px
+    color: #fff
+
+.box
+  border-radius: 6px
+  @apply bg-bg-2
+
+@media ( max-width: 1200px )
+  .container
+    @apply bg-bg-2
+    &_inner
+      padding: 20px
+
+  .box
+    @apply bg-bg
