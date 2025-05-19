@@ -1,0 +1,49 @@
+.base
+  border-radius: 6px
+  @apply bg-bg-2
+  display: flex
+  align-items: center
+  gap: 10px
+
+.inner
+  flex-grow: 1
+  min-width: 0
+  display: flex
+  align-items: center
+  justify-content: flex-end
+  gap: 10px
+
+.title
+  flex-shrink: 0
+  @apply font-primary-bold
+  font-size: 14px
+  color: #75747d
+
+.content
+  flex-grow: 1
+  min-width: 0
+  display: flex
+  justify-content: end
+
+.action
+  flex-shrink: 0
+  display: flex
+  justify-content: flex-end
+
+@media ( max-width: 1200px )
+  .base
+    background-color: transparent
+    display: block
+
+  .inner
+    margin-top: 8px
+    border-radius: 6px
+    min-height: 36px
+    @apply bg-bg
+
+  .title
+    font-size: 12px
+    color: #fff
+
+  .content
+    justify-content: start
