@@ -10,7 +10,8 @@ import cls from './tooltip.module.sass'
 const popoverVariants = tv({
 	variants: {
 		theme: {
-			['theme-1']: cls.theme_1
+			['theme-1']: cls.theme_1,
+			['theme-2']: cls.theme_2
 		}
 	}
 })
