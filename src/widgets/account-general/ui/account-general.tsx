@@ -9,8 +9,6 @@ import { AccountTradeLink } from '@/features/account-settings/ui/account-trade-l
 
 import cls_acc from '@/shared/styles/account.module.sass'
 
-import cls from './account-general.module.sass'
-
 interface AccountGeneralProps {
 	className?: string
 }
