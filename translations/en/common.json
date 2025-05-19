@@ -72,7 +72,16 @@
     "get_link": "Get link",
     "api_key": "API key",
     "get_key": "Get key",
-    "seller_link": "Seller link"
+    "seller_link": "Seller link",
+    "active": "Active",
+    "inactive": "Not active",
+    "activate": "Activate",
+    "two_factor": "Two-factor authentication",
+    "kyc": "Personal verification (KYC)",
+    "unverified": "Unverified",
+    "kyc_verify": "Verify",
+    "end_active_sessions": "End active sessions",
+    "active_sessions": "Active sessions"
   },
   "filters": {
     "title": "Filters",
@@ -231,6 +240,13 @@
     },
     "general": {
       "title": "General information"
+    },
+    "auth": {
+      "title": "Authorization"
+    },
+    "sessions": {
+      "title": "Active sessions",
+      "all_sessions_will_end": "All sessions except the current one will end"
     }
   },
   "subscription": {

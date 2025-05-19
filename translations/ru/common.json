@@ -72,7 +72,16 @@
     "get_link": "Получить ссылку",
     "api_key": "API ключ",
     "get_key": "Получить ключ",
-    "seller_link": "Ссылка продавца"
+    "seller_link": "Ссылка продавца",
+    "active": "Активно",
+    "inactive": "Не активно",
+    "activate": "Активировать",
+    "two_factor": "Двухфакторная аутентификация",
+    "kyc": "Верификация личности (KYC)",
+    "unverified": "не подтвержден",
+    "kyc_verify": "Начать",
+    "end_active_sessions": "Завершить все сеансы",
+    "active_sessions": "Активных сеансов"
   },
   "filters": {
     "title": "Фильтры",
@@ -231,6 +240,13 @@
     },
     "general": {
       "title": "Общая информация"
+    },
+    "auth": {
+      "title": "Авторизация"
+    },
+    "sessions": {
+      "title": "Активные сеансы",
+      "all_sessions_will_end": "Все сеансы, кроме текущего, будут завершены "
     }
   },
   "subscription": {
