@@ -1,0 +1,115 @@
+.container
+  min-height: 48px
+  padding-left: 20px
+  padding-right: 10px
+  padding-top: 2px
+  padding-bottom: 2px
+
+.value
+  @apply font-primary-bold truncate
+  font-size: 14px
+  color: #fff
+  &._empty
+    color: #75747d
+
+.btn
+  &_square
+    border-radius: 6px
+    width: 27px
+    height: 27px
+    &_icon
+      width: 70%
+      height: 70%
+  &_common
+    border-radius: 6px
+    height: 40px
+    padding-left: 10px
+    padding-right: 10px
+    @apply font-primary-bold
+    font-size: 14px
+    text-decoration: underline
+
+.input
+  @apply font-primary-bold
+  font-size: 14px
+  &_base
+    width: auto
+    &.theme_1
+      .input
+        &_wrapper
+          border: 1px solid #322F3D
+          border-radius: 6px
+          height: 34px
+    &.theme_2
+      width: 100%
+      .input
+        color: #c6c4cf
+        &_wrapper
+          border-radius: 3px
+          height: 44px
+        &_btn
+          &_square
+            border-radius: 3px
+            width: 27px
+            height: 27px
+  &_btn
+    &_square
+      &_icon
+        width: 70%
+        height: 70%
+
+
+.snippet
+  border-radius: 0
+  padding: 0
+  background-color: transparent
+  &_pre
+    display: none
+  &_btn
+    @apply bg-bg
+    border-radius: 6px
+    min-width: 0
+    width: 27px
+    height: 27px
+    color: #fff
+    svg
+      width: 60%
+      height: 60%
+
+@media ( max-width: 1200px )
+  .container
+    padding: 0
+
+  .inner
+    padding-left: 16px
+    padding-right: 8px
+
+  .input
+    &_base
+      &.theme_1
+        width: 100%
+        .input
+          &_wrapper
+            border: none
+            height: 27px
+            font-size: 12px
+      &.theme_2
+        width: 100%
+        .input
+          &_wrapper
+            height: 27px
+          &_btn
+            &_square
+              border-radius: 3px
+              width: 24px
+              height: 24px
+    &_wrapper
+      height: 100%
+      padding: 0
+
+  .btn
+    &_common
+      height: 27px
+      padding-left: 5px
+      padding-right: 5px
+      font-size: 12px
