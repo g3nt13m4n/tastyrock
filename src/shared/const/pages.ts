@@ -10,5 +10,7 @@ export enum AppRoutes {
 	SUPPORT = '/support',
 	WIKI = '/wiki',
 	BLOG = '/blog',
-	PROFILE = '/me'
+	PERSONAL = '/personal',
+	SECURITY = '/security',
+	HISTORY = '/history'
 }
