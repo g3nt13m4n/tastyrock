@@ -4,7 +4,7 @@ import { Select as NSelect, SelectItem } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { FC, useEffect, useRef, useState } from 'react'
+import { FC, ReactNode, useEffect, useRef, useState } from 'react'
 import { VariantProps, tv } from 'tailwind-variants'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
@@ -30,6 +30,7 @@ const selectVariants = tv({
 interface SelectProps extends CommonSelectProps, VariantProps<typeof selectVariants> {
 	placement?: OverlayPlacement
 	isPopoverInContainer?: boolean
+	startContent?: ReactNode
 }
 
 const Select: FC<SelectProps> = props => {
@@ -43,7 +44,8 @@ const Select: FC<SelectProps> = props => {
 		disableSelectedIcon = false,
 		disableSelectedLabel = false,
 		withTranslation = true,
-		isPopoverInContainer = false
+		isPopoverInContainer = false,
+		startContent
 	} = props
 
 	const t = useTranslations()
@@ -63,6 +65,7 @@ const Select: FC<SelectProps> = props => {
 			className={clsx(cls.base_wrapper, classNames?.base_wrapper, isPopoverInContainer && cls._popover_width_auto)}
 		>
 			<NSelect
+				startContent={startContent}
 				aria-label='select'
 				items={items}
 				className={className}
