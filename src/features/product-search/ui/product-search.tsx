@@ -1,3 +1,5 @@
+'use client'
+
 import { searchTypes } from '../model/search-types'
 import { useProductsSearch } from '../model/use-product-search'
 import { Spinner } from '@heroui/react'
