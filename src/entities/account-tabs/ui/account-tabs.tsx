@@ -36,7 +36,7 @@ export const AccountTabs: FC<AccountTabsProps> = ({ classNames, children }) => {
 				tabWrapper: classNames?.tab_wrapper,
 				tabContent: clsx(cls.tab_content, classNames?.tab_content),
 				cursor: cls.cursor,
-				panel: classNames?.panel
+				panel: clsx(cls.tab_panel, classNames?.panel)
 			}}
 		>
 			{tabsList.map(({ icon: Icon, link, title, shortTitle }) => (
