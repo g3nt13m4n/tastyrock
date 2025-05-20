@@ -81,7 +81,25 @@
     "unverified": "не подтвержден",
     "kyc_verify": "Начать",
     "end_active_sessions": "Завершить все сеансы",
-    "active_sessions": "Активных сеансов"
+    "active_sessions": "Активных сеансов",
+    "all": "Все",
+    "purchase": "Покупка",
+    "sale": "Продажа",
+    "withdraw": "Вывод",
+    "trade": "Обмен",
+    "type": "Тип",
+    "status": "Статус",
+    "accepted": "Принято",
+    "canceled": "Отменено",
+    "waiting": "Ожидание",
+    "refunded": "Возврат",
+    "on_sale": "На продаже",
+    "sold": "Продано",
+    "remove_from_sale": "Снято с продажи",
+    "operation_id": "ID операции",
+    "details": "Детали",
+    "date": "Дата",
+    "more": "Подробнее"
   },
   "filters": {
     "title": "Фильтры",
@@ -174,7 +192,9 @@
     "float_asc": "Float: Min",
     "float_desc": "Float: Max",
     "asc": "Мин",
-    "desc": "Макс"
+    "desc": "Макс",
+    "by_operation_date": "По дате операции",
+    "by_date": "По дате"
   },
   "system_messages": {
     "products_not_found": {

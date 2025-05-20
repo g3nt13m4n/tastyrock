@@ -81,7 +81,25 @@
     "unverified": "Unverified",
     "kyc_verify": "Verify",
     "end_active_sessions": "End active sessions",
-    "active_sessions": "Active sessions"
+    "active_sessions": "Active sessions",
+    "all": "All",
+    "purchase": "Purchase",
+    "sale": "Sale",
+    "withdraw": "Withdraw",
+    "trade": "Trade",
+    "type": "Type",
+    "status": "Status",
+    "accepted": "Accepted",
+    "canceled": "Canceled",
+    "waiting": "Waiting",
+    "refunded": "Refunded",
+    "on_sale": "On sale",
+    "sold": "Sold",
+    "remove_from_sale": "Remove from sale",
+    "operation_id": "Operation ID",
+    "details": "Details",
+    "date": "Date",
+    "more": "More"
   },
   "filters": {
     "title": "Filters",
@@ -174,7 +192,9 @@
     "float_asc": "Float: Min",
     "float_desc": "Float: Max",
     "asc": "Min",
-    "desc": "Max"
+    "desc": "Max",
+    "by_operation_date": "By operation date",
+    "by_date": "By date"
   },
   "system_messages": {
     "products_not_found": {
