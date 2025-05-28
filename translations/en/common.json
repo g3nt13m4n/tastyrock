@@ -99,7 +99,9 @@
     "operation_id": "Operation ID",
     "details": "Details",
     "date": "Date",
-    "more": "More"
+    "more": "More",
+    "processing": "Processing",
+    "please_wait": "Please, wait"
   },
   "filters": {
     "title": "Filters",

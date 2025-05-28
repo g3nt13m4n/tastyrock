@@ -99,7 +99,9 @@
     "operation_id": "ID операции",
     "details": "Детали",
     "date": "Дата",
-    "more": "Подробнее"
+    "more": "Подробнее",
+    "processing": "Обработка",
+    "please_wait": "Пожалуйста, подождите"
   },
   "filters": {
     "title": "Фильтры",
