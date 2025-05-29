@@ -7,8 +7,6 @@ import { FC, useState } from 'react'
 import Button from '@/shared/ui/button/button'
 import { AppModal } from '@/shared/ui/modal/modal'
 
-import cls_m from '../modals.module.sass'
-
 interface ModalProcessingProps {
 	className?: string
 }
@@ -20,7 +18,7 @@ export const ModalProcessing: FC<ModalProcessingProps> = ({ className }) => {
 		<>
 			<Button
 				theme='primary'
-				classNames={{ base: cls_m.trigger }}
+				classNames={{ base: 'rounded-md h-10 px-3 text-base' }}
 				onPress={() => setIsOpen(true)}
 			>
 				Обработка
