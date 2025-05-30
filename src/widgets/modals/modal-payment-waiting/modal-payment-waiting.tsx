@@ -2,7 +2,6 @@
 
 import { Spinner } from '@heroui/react'
 import clsx from 'clsx'
-import { useTranslations } from 'next-intl'
 import { FC, useState } from 'react'
 
 import Button from '@/shared/ui/button/button'
@@ -14,7 +13,6 @@ interface ModalPaymentWaitingProps {
 }
 
 export const ModalPaymentWaiting: FC<ModalPaymentWaitingProps> = ({ className }) => {
-	const t = useTranslations()
 	const [isOpen, setIsOpen] = useState(false)
 	return (
 		<>
@@ -41,11 +39,9 @@ export const ModalPaymentWaiting: FC<ModalPaymentWaitingProps> = ({ className })
 						circle2: 'animate-[none] border-solid border-[#4B4856]'
 					}}
 				/>
-				<h2 className='mt-5 font-primary-heavy uppercase text-2xl md:text-lg text-white'>Ожидание оплаты</h2>
-				<p className='mt-2.5 font-primary-bold text-base text-white'>Добавление средств в рыночный режим</p>
-				<p className='mt-2.5 font-primary-med text-sm text-[#87868d]'>
-					Если всплывающее окно оплаты не появилось, нажмите кнопку
-				</p>
+				<h2 className={clsx(cls_m.title_common, 'mt-5 uppercase')}>Ожидание оплаты</h2>
+				<p className='md:mt-2.5 font-primary-bold text-base text-white'>Добавление средств в рыночный режим</p>
+				<p className={clsx(cls_m.text_common, 'mt-2.5')}>Если всплывающее окно оплаты не появилось, нажмите кнопку</p>
 				<Button
 					theme='primary'
 					classNames={{ base: clsx(cls_m.btn, 'mt-7 px-5 uppercase') }}
