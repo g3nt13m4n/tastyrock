@@ -14,8 +14,8 @@ type ClassnamesKeys = 'base' | 'body' | 'header' | 'footer' | 'backdrop' | 'clos
 interface ModalProps {
 	isOpen: boolean
 	onOpenChange: (isOpen: boolean) => void
+	placement?: 'center' | 'auto' | 'top' | 'bottom' | 'bottom-center' | 'top-center' | undefined
 	scrollBehavior?: 'normal' | 'inside' | 'outside'
-	placement?: 'auto' | 'top' | 'center' | 'bottom'
 	isDismissable?: boolean
 	hideCloseButton?: boolean
 	closeButton?: ReactNode
@@ -23,11 +23,32 @@ interface ModalProps {
 	children?: ReactNode
 }
 
+const motionProps = {
+	variants: {
+		enter: {
+			opacity: 1,
+			scale: 1,
+			transition: {
+				duration: 0.1,
+				ease: 'easeOut'
+			}
+		},
+		exit: {
+			opacity: 0,
+			scale: 0.95,
+			transition: {
+				duration: 0.1,
+				ease: 'easeIn'
+			}
+		}
+	}
+}
+
 export const AppModal: FC<ModalProps> = ({
 	isOpen,
 	onOpenChange,
-	scrollBehavior,
-	placement = 'center',
+	scrollBehavior = 'outside',
+	placement,
 	isDismissable,
 	hideCloseButton,
 	closeButton,
@@ -38,39 +59,20 @@ export const AppModal: FC<ModalProps> = ({
 		<Modal
 			isOpen={isOpen}
 			onOpenChange={onOpenChange}
-			scrollBehavior={scrollBehavior}
 			placement={placement}
+			scrollBehavior={scrollBehavior}
 			isDismissable={isDismissable}
 			hideCloseButton={hideCloseButton}
 			closeButton={closeButton || <IconClose />}
-			motionProps={{
-				variants: {
-					enter: {
-						opacity: 1,
-						scale: 1,
-						transition: {
-							duration: 0.1,
-							ease: 'easeOut'
-						}
-					},
-					exit: {
-						opacity: 0,
-						scale: 0.95,
-						transition: {
-							duration: 0.1,
-							ease: 'easeIn'
-						}
-					}
-				}
-			}}
+			motionProps={motionProps}
 			classNames={{
 				base: clsx(cls.base, classNames?.base),
-				body: clsx(cls.body, classNames?.body),
+				body: clsx(cls.body, classNames?.body, 'justify-start'),
 				header: clsx(cls.header, classNames?.header),
 				footer: clsx(cls.footer, classNames?.footer),
 				backdrop: clsx(cls.backdrop, classNames?.backdrop),
 				closeButton: clsx(cls.close_button, classNames?.close_button),
-				wrapper: clsx(cls.wrapper, classNames?.wrapper)
+				wrapper: clsx(cls.wrapper, classNames?.wrapper, 'scrollbar-1')
 			}}
 		>
 			<ModalContent>
