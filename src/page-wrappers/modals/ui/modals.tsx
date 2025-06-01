@@ -1,6 +1,7 @@
 import { FC } from 'react'
 
 import { ModalAddFundsToMarket } from '@/widgets/modals/modal-add-funds-market/modal-add-funds-market'
+import { ModalBotsList } from '@/widgets/modals/modal-bots-list/modal-bots-list'
 import { ModalCannotAcceptBet } from '@/widgets/modals/modal-cannot-accept-bet/modal-cannot-accept-bet'
 import { ModalConsentDataCollection } from '@/widgets/modals/modal-consent-data-collection/modal-consent-data-collection'
 import { ModalItemWithdrawn } from '@/widgets/modals/modal-item-withdrawn/modal-item-withdrawn'
@@ -24,6 +25,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalAddFundsToMarket />
 			<ModalCannotAcceptBet />
 			<ModalConsentDataCollection />
+			<ModalBotsList />
 		</div>
 	)
 }
