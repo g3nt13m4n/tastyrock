@@ -74,3 +74,77 @@
   &_content
     padding: 0 20px 20px
     @apply font-primary-bold text-xs
+
+.input
+  &.theme_1
+    .input
+      &_wrapper
+        border-radius: 6px
+        border: 1px solid #413e4c
+        height: 44px
+        padding-left: 20px
+        padding-right: 8px
+      &_input
+        @apply font-primary-med text-sm text-white
+      &_icon
+        width: 24px
+        height: 24px
+        color: #fff
+
+.table
+  width: 100%
+  padding-right: 7px
+  overflow: auto
+  overscroll-behavior: none
+  &_inner
+  table
+    width: 100%
+    border-collapse: separate
+    border-spacing: 0 5px
+  th
+    padding: 10px
+    text-align: center
+    @apply font-primary-med
+    white-space: nowrap
+    font-size: 14px
+    color: #605e6b
+    &:first-child
+      padding-left: 13px
+      text-align: left
+    &:last-child
+      padding-right: 13px
+      text-align: right
+  tbody
+    tr
+      transition: background-color 0.15s ease-out
+      &:hover
+        td
+          background-color: #383642
+  td
+    max-width: 100%
+    padding: 10px
+    text-align: center
+    @apply font-primary-med
+    font-size: 14px
+    white-space: nowrap
+    color: #fff
+    &:first-child
+      border-top-left-radius: 6px
+      border-bottom-left-radius: 6px
+      padding-left: 20px
+      text-align: left
+    &:last-child
+      border-top-right-radius: 6px
+      border-bottom-right-radius: 6px
+      padding-right: 20px
+      text-align: right
+  a
+    @apply text-primary
+
+@media ( max-width: 520px )
+  .table
+    table
+      th
+        padding: 10px 5px
+      td
+        padding: 10px 5px
