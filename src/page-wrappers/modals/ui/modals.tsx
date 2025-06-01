@@ -2,6 +2,7 @@ import { FC } from 'react'
 
 import { ModalAddFundsToMarket } from '@/widgets/modals/modal-add-funds-market/modal-add-funds-market'
 import { ModalCannotAcceptBet } from '@/widgets/modals/modal-cannot-accept-bet/modal-cannot-accept-bet'
+import { ModalConsentDataCollection } from '@/widgets/modals/modal-consent-data-collection/modal-consent-data-collection'
 import { ModalItemWithdrawn } from '@/widgets/modals/modal-item-withdrawn/modal-item-withdrawn'
 import { ModalPaymentWaiting } from '@/widgets/modals/modal-payment-waiting/modal-payment-waiting'
 import { ModalProcessing } from '@/widgets/modals/modal-processing/modal-processing'
@@ -22,6 +23,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalWaitingTradeOffer />
 			<ModalAddFundsToMarket />
 			<ModalCannotAcceptBet />
+			<ModalConsentDataCollection />
 		</div>
 	)
 }
