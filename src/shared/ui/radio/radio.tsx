@@ -9,6 +9,7 @@ import cls from './radio.module.sass'
 const radioVariants = tv({
 	variants: {
 		theme: {
+			['default']: cls.theme_default,
 			['tab']: cls.theme_tab
 		}
 	},
