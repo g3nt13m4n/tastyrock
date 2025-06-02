@@ -4,10 +4,13 @@ import { ModalAddFundsToMarket } from '@/widgets/modals/modal-add-funds-market/m
 import { ModalBotsList } from '@/widgets/modals/modal-bots-list/modal-bots-list'
 import { ModalCannotAcceptBet } from '@/widgets/modals/modal-cannot-accept-bet/modal-cannot-accept-bet'
 import { ModalConsentDataCollection } from '@/widgets/modals/modal-consent-data-collection/modal-consent-data-collection'
+import { ModalItemStatusCheck } from '@/widgets/modals/modal-item-status-check/modal-item-status-check'
 import { ModalItemWithdrawn } from '@/widgets/modals/modal-item-withdrawn/modal-item-withdrawn'
 import { ModalPaymentWaiting } from '@/widgets/modals/modal-payment-waiting/modal-payment-waiting'
 import { ModalProcessing } from '@/widgets/modals/modal-processing/modal-processing'
 import { ModalProductAddedToList } from '@/widgets/modals/modal-product-added-to-list/modal-product-added-to-list'
+import { ModalTradeSuccess } from '@/widgets/modals/modal-trade-success/modal-trade-success'
+import { ModalVisualSettings } from '@/widgets/modals/modal-visual-settings/modal-visual-settings'
 import { ModalWaitingTradeOffer } from '@/widgets/modals/modal-waiting-trade-offer/modal-waiting-trade-offer'
 
 interface PageModalsProps {
@@ -26,6 +29,9 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalCannotAcceptBet />
 			<ModalConsentDataCollection />
 			<ModalBotsList />
+			<ModalItemStatusCheck />
+			<ModalVisualSettings />
+			<ModalTradeSuccess />
 		</div>
 	)
 }
