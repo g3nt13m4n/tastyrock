@@ -5,6 +5,7 @@
   @apply bg-secondary-1 md:mb-4 md:mx-4
 
 .close_button
+  flex-shrink: 0
   margin-top: 10px
   margin-right: 10px
   margin-left: auto
@@ -153,6 +154,19 @@
       text-align: right
   a
     @apply text-primary
+
+.status
+  border-radius: 6px
+  padding: 8px 12px
+  display: flex
+  align-items: center
+  gap: 8px
+  @apply font-primary-med
+  font-size: 12px
+  &_icon
+    flex-shrink: 0
+    width: 14px
+    height: 14px
 
 @media ( max-width: 520px )
   .table
