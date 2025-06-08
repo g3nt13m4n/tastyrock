@@ -3,6 +3,8 @@
     @apply bg-primary text-white
     &-outline
       @apply border border-primary text-white
+      &-2
+        @apply border border-primary bg-primary/[0.1] text-white
     &-gradient
       background: linear-gradient(150deg, rgba(100,86,184,1) 0%, rgba(52,47,79,1) 80%)
   &.secondary
@@ -51,7 +53,6 @@
       &-outlined
         border: 1px solid #fa355a
         @apply bg-[#fa355a]/[0.4] text-white
-
   &.success
     &-1
       @apply bg-success-1 text-white

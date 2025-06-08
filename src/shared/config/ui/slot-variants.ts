@@ -4,6 +4,7 @@ export const slotVariants = {
 		theme: {
 			['primary']: 'primary',
 			['primary-outline']: 'primary-outline',
+			['primary-outline-2']: 'primary-outline-2',
 			['primary-gradient']: 'primary-gradient',
 			['secondary-1']: 'secondary-1',
 			['secondary-1-danger']: 'secondary-1-danger',
