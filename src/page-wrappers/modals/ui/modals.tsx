@@ -16,6 +16,7 @@ import { ModalTradeStatus } from '@/widgets/modals/modal-trade-status/modal-trad
 import { ModalTradeSuccess } from '@/widgets/modals/modal-trade-success/modal-trade-success'
 import { ModalVisualSettings } from '@/widgets/modals/modal-visual-settings/modal-visual-settings'
 import { ModalWaitingTradeOffer } from '@/widgets/modals/modal-waiting-trade-offer/modal-waiting-trade-offer'
+import { ModalWelcome } from '@/widgets/modals/modal-welcome/modal-welcome'
 
 interface PageModalsProps {
 	className?: string
@@ -40,6 +41,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalSubscriptionPayment />
 			<ModalTradeProcess />
 			<ModalTradeStatus />
+			<ModalWelcome />
 		</div>
 	)
 }
