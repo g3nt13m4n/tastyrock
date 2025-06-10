@@ -11,6 +11,7 @@ import { ModalProcessing } from '@/widgets/modals/modal-processing/modal-process
 import { ModalProductAddedToList } from '@/widgets/modals/modal-product-added-to-list/modal-product-added-to-list'
 import { ModalRandomBoxWin } from '@/widgets/modals/modal-random-box-win/modal-random-box-win'
 import { ModalSubscriptionPayment } from '@/widgets/modals/modal-subscription-payment/modal-subscription-payment'
+import { ModalSubscription } from '@/widgets/modals/modal-subscription/modal-subscription'
 import { ModalTradeProcess } from '@/widgets/modals/modal-trade-process/modal-trade-process'
 import { ModalTradeStatus } from '@/widgets/modals/modal-trade-status/modal-trade-status'
 import { ModalTradeSuccess } from '@/widgets/modals/modal-trade-success/modal-trade-success'
@@ -42,6 +43,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalTradeProcess />
 			<ModalTradeStatus />
 			<ModalWelcome />
+			<ModalSubscription />
 		</div>
 	)
 }
