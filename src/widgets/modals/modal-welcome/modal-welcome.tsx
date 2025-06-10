@@ -1,6 +1,5 @@
 'use client'
 
-import { Divider } from '@heroui/react'
 import clsx from 'clsx'
 import Image from 'next/image'
 import { FC, useState } from 'react'
