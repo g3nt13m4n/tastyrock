@@ -15,6 +15,8 @@ export const slotVariants = {
 			['secondary-3-success']: 'secondary-3-success',
 			['secondary-4']: 'secondary-4',
 			['secondary-5']: 'secondary-5',
+			['secondary-6']: 'secondary-6',
+			['secondary-6-outlined']: 'secondary-6-outlined',
 			['transparent']: 'transparent',
 			['transparent-primary']: 'transparent-primary',
 			['danger-1']: 'danger-1',
