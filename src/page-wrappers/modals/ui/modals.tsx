@@ -1,5 +1,6 @@
 import { FC } from 'react'
 
+import { ModalTwoFactor } from '@/widgets/modals/modal-2fa/modal-2fa'
 import { ModalAddFundsToMarket } from '@/widgets/modals/modal-add-funds-market/modal-add-funds-market'
 import { ModalBotsList } from '@/widgets/modals/modal-bots-list/modal-bots-list'
 import { ModalCannotAcceptBet } from '@/widgets/modals/modal-cannot-accept-bet/modal-cannot-accept-bet'
@@ -44,6 +45,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalTradeStatus />
 			<ModalWelcome />
 			<ModalSubscription />
+			<ModalTwoFactor />
 		</div>
 	)
 }
