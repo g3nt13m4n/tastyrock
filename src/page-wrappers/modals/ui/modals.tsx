@@ -7,6 +7,8 @@ import { ModalCannotAcceptBet } from '@/widgets/modals/modal-cannot-accept-bet/m
 import { ModalConsentDataCollection } from '@/widgets/modals/modal-consent-data-collection/modal-consent-data-collection'
 import { ModalItemStatusCheck } from '@/widgets/modals/modal-item-status-check/modal-item-status-check'
 import { ModalItemWithdrawn } from '@/widgets/modals/modal-item-withdrawn/modal-item-withdrawn'
+import { ModalPaymentMarket } from '@/widgets/modals/modal-payment-market/modal-payment-market'
+import { ModalPaymentTrade } from '@/widgets/modals/modal-payment-trade/modal-payment-trade'
 import { ModalPaymentWaiting } from '@/widgets/modals/modal-payment-waiting/modal-payment-waiting'
 import { ModalProcessing } from '@/widgets/modals/modal-processing/modal-processing'
 import { ModalProductAddedToList } from '@/widgets/modals/modal-product-added-to-list/modal-product-added-to-list'
@@ -46,6 +48,8 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalWelcome />
 			<ModalSubscription />
 			<ModalTwoFactor />
+			<ModalPaymentTrade />
+			<ModalPaymentMarket />
 		</div>
 	)
 }
