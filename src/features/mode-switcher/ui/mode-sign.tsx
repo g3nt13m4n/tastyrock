@@ -9,15 +9,16 @@ import cls from './mode-switcher.module.sass'
 interface ModeSignProps {
 	className?: string
 	type: ModeType
+	withIcon?: boolean
 }
 
-export const ModeSign: FC<ModeSignProps> = ({ className, type }) => {
+export const ModeSign: FC<ModeSignProps> = ({ className, type, withIcon = true }) => {
 	const t = useTranslations()
 	const Icon = Modes[type].icon
 	return (
 		<div className={clsx(cls.sign, className, cls[Modes[type].theme])}>
 			<div className={cls.sign_inner}>
-				<div className={cls.sign_icon}>{Icon && <Icon />}</div>
+				{withIcon && <div className={cls.sign_icon}>{Icon && <Icon />}</div>}
 				<div className={cls.sign_label}>{Modes[type].label}</div>
 			</div>
 		</div>
