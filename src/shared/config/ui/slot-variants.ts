@@ -20,7 +20,9 @@ export const slotVariants = {
 			['transparent']: 'transparent',
 			['transparent-primary']: 'transparent-primary',
 			['danger-1']: 'danger-1',
+			['danger-1-outlined']: 'danger-1-outlined',
 			['danger-2']: 'danger-2',
+			['danger-3-outlined']: 'danger-3-outlined',
 			['success-1']: 'success-1',
 			['success-1-outlined']: 'success-1-outlined'
 		}
