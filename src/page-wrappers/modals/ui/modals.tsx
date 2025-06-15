@@ -13,6 +13,7 @@ import { ModalPaymentWaiting } from '@/widgets/modals/modal-payment-waiting/moda
 import { ModalProcessing } from '@/widgets/modals/modal-processing/modal-processing'
 import { ModalProductAddedToList } from '@/widgets/modals/modal-product-added-to-list/modal-product-added-to-list'
 import { ModalProduct } from '@/widgets/modals/modal-product/modal-product'
+import { ModalProductSell } from '@/widgets/modals/modal-product/modal-product-sell'
 import { ModalRandomBoxWin } from '@/widgets/modals/modal-random-box-win/modal-random-box-win'
 import { ModalSubscriptionPayment } from '@/widgets/modals/modal-subscription-payment/modal-subscription-payment'
 import { ModalSubscription } from '@/widgets/modals/modal-subscription/modal-subscription'
@@ -52,6 +53,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalPaymentTrade />
 			<ModalPaymentMarket />
 			<ModalProduct />
+			<ModalProductSell />
 		</div>
 	)
 }
