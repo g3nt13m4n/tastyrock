@@ -10,12 +10,18 @@ interface FavoriteButtonProps {
 	className?: string
 	isActive: boolean
 	setIsActive: () => void
+	theme?: 'transparent' | 'secondary-2'
 }
 
-export const FavoriteButton: FC<FavoriteButtonProps> = ({ className, isActive, setIsActive }) => {
+export const FavoriteButton: FC<FavoriteButtonProps> = ({
+	className,
+	isActive,
+	setIsActive,
+	theme = 'transparent'
+}) => {
 	return (
 		<Button
-			theme='transparent'
+			theme={theme}
 			disableRipple
 			classNames={{
 				base: clsx(cls.button, isActive && cls.active, className)
