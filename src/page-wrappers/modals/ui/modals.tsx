@@ -12,6 +12,7 @@ import { ModalPaymentTrade } from '@/widgets/modals/modal-payment-trade/modal-pa
 import { ModalPaymentWaiting } from '@/widgets/modals/modal-payment-waiting/modal-payment-waiting'
 import { ModalProcessing } from '@/widgets/modals/modal-processing/modal-processing'
 import { ModalProductAddedToList } from '@/widgets/modals/modal-product-added-to-list/modal-product-added-to-list'
+import { ModalProduct } from '@/widgets/modals/modal-product/modal-product'
 import { ModalRandomBoxWin } from '@/widgets/modals/modal-random-box-win/modal-random-box-win'
 import { ModalSubscriptionPayment } from '@/widgets/modals/modal-subscription-payment/modal-subscription-payment'
 import { ModalSubscription } from '@/widgets/modals/modal-subscription/modal-subscription'
@@ -50,6 +51,7 @@ export const PageModals: FC<PageModalsProps> = ({ className }) => {
 			<ModalTwoFactor />
 			<ModalPaymentTrade />
 			<ModalPaymentMarket />
+			<ModalProduct />
 		</div>
 	)
 }
