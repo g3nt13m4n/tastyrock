@@ -29,7 +29,9 @@
     "price_policy": "Политика цены",
     "refund_policy": "Политика возврата",
     "cookie_policy": "Политика Cookie",
-    "logout": "Выход"
+    "logout": "Выход",
+    "security": "Безопасность",
+    "modals": "Модалки"
   },
   "modals": {
     "visual_settings": "Визуальные настройки",

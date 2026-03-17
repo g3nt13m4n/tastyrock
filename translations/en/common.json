@@ -29,7 +29,9 @@
     "price_policy": "Price policy",
     "refund_policy": "Refund policy",
     "cookie_policy": "Cookie policy",
-    "logout": "Logout"
+    "logout": "Logout",
+    "security": "Security",
+    "modals": "Modals"
   },
   "modals": {
     "visual_settings": "Visual settings",
