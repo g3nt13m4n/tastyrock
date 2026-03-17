@@ -12,5 +12,6 @@ export enum AppRoutes {
 	BLOG = '/blog',
 	PERSONAL = '/personal',
 	SECURITY = '/security',
-	HISTORY = '/history'
+	HISTORY = '/history',
+	MODALS = '/modals' // temp
 }

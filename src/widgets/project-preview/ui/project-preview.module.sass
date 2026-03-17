@@ -1,0 +1,46 @@
+.base
+  position: relative
+  padding: 16px
+  background-color: #25143c
+  @apply lg:h-[70px]
+
+.inner
+  display: flex
+  justify-content: space-between
+  align-items: center
+  gap: 16px
+
+.logo
+  width: 160px
+
+.contacts
+  @apply flex items-center gap-3
+  &_icon
+    @apply shrink-0 w-6 text-white transition-colors hover:text-[#ff1e53]
+
+.nav
+  @apply flex flex-wrap items-center gap-3 lg:hidden
+  &_mobile
+    @apply hidden lg:block
+    position: absolute
+    z-index: 30
+    top: 100%
+    left: 0
+    overflow: hidden
+    width: 100%
+    height: 0
+    background-color: inherit
+    transition: height 0.3s ease-out
+    &._active
+      height: calc(100vh - 70px)
+    &_list
+      @apply px-5 pb-5 pt-3 flex flex-col gap-4
+    .nav_link
+      @apply block text-center
+  &_link
+    @apply font-primary-reg text-[16px] text-white
+
+.btn_menu
+  @apply shrink-0 w-6 h-6 text-white hidden cursor-pointer
+  &._active
+    @apply lg:block
