@@ -2,7 +2,7 @@ import { useCartStore } from '../model/store'
 import { useCart } from '../model/use-cart'
 import { Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, useDisclosure } from '@heroui/react'
 import clsx from 'clsx'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 

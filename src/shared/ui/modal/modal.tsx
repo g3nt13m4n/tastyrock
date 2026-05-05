@@ -2,6 +2,7 @@
 
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from '@heroui/react'
 import clsx from 'clsx'
+import { MotionProps } from 'motion/react'
 import { FC, ReactNode } from 'react'
 
 import IconClose from '@/shared/assets/icons/icon-close.svg'
@@ -42,7 +43,7 @@ const motionProps = {
 			}
 		}
 	}
-}
+} satisfies MotionProps
 
 export const AppModal: FC<ModalProps> = ({
 	isOpen,

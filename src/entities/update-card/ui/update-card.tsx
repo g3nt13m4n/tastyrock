@@ -1,6 +1,6 @@
 import { useUpdateStore } from '../model/store'
 import clsx from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { FC } from 'react'
