@@ -70,7 +70,7 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 				startContent={startContent}
 				endContent={<IconTriangleDown className={cls.trigger_arrow} />}
 				theme={triggerTheme}
-				aria-label={withTranslation ? t(value?.label) : value?.label}
+				aria-label={withTranslation && value.label ? t(value.label) : value?.label}
 				classNames={{
 					base: [cls.trigger, selectVariants({ triggerTheme, type })]
 				}}
@@ -91,7 +91,7 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 					</div>
 				)}
 				{!disableSelectedLabel && (
-					<div className={cls.trigger_label}>{withTranslation ? t(value.label) : value.label}</div>
+					<div className={cls.trigger_label}>{withTranslation && value.label ? t(value.label) : value.label}</div>
 				)}
 			</Button>
 			<Drawer
@@ -122,8 +122,8 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 								{items.map((item, i, arr) => (
 									<div key={item.value}>
 										<div
-											aria-label={withTranslation ? t(item.label) : item.label}
-											aria-labelledby={withTranslation ? t(item.label) : item.label}
+											aria-label={withTranslation && item.label ? t(item.label) : item.label}
+											aria-labelledby={withTranslation ? t(String(item.label)) : item.label}
 											className={clsx(cls.drawer_item, item.value === value?.value && cls.drawer_item_selected)}
 											onClick={() => handleChange(item.value, onClose)}
 										>
@@ -142,7 +142,9 @@ export const SelectDrawer: FC<SelectDrawerProps> = props => {
 													)}
 												</div>
 											)}
-											<span className={cls.drawer_item_label}>{withTranslation ? t(item.label) : item.label}</span>
+											<span className={cls.drawer_item_label}>
+												{withTranslation && item.label ? t(item.label) : item.label}
+											</span>
 										</div>
 										{i < arr.length - 1 && <Divider className='bg-bg-2' />}
 									</div>

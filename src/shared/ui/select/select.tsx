@@ -114,7 +114,7 @@ const Select: FC<SelectProps> = props => {
 					return items?.map(item => (
 						<div
 							key={item.key}
-							aria-label={withTranslation ? t(item.data?.label) : item.data?.label}
+							aria-label={withTranslation && item.data && item.data.label ? t(item.data.label) : item.data?.label}
 							className={cls.value}
 						>
 							{item.data?.icon && !disableSelectedIcon && (
@@ -132,7 +132,7 @@ const Select: FC<SelectProps> = props => {
 								</div>
 							)}
 							{!disableSelectedLabel && (
-								<div className={cls.item_label}>{withTranslation ? t(value.label) : value.label}</div>
+								<div className={cls.item_label}>{withTranslation && value.label ? t(value.label) : value.label}</div>
 							)}
 						</div>
 					))
@@ -142,8 +142,8 @@ const Select: FC<SelectProps> = props => {
 					<SelectItem
 						key={item.value}
 						textValue={item.label}
-						aria-label={withTranslation ? t(item.label) : item.label}
-						aria-labelledby={withTranslation ? t(item.label) : item.label}
+						aria-label={withTranslation && item.label ? t(item.label) : item.label}
+						aria-labelledby={withTranslation && item.label ? t(item.label) : item.label}
 						startContent={
 							item.icon && (
 								<div className={cls.item_icon}>
@@ -162,7 +162,7 @@ const Select: FC<SelectProps> = props => {
 							)
 						}
 					>
-						<span className={cls.item_label}>{withTranslation ? t(item.label) : item.label}</span>
+						<span className={cls.item_label}>{withTranslation && item.label ? t(item.label) : item.label}</span>
 					</SelectItem>
 				)}
 			</NSelect>
