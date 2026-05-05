@@ -9,7 +9,7 @@ import React from 'react'
 import { profileNavList } from '@/entities/profile-nav/model/navigation'
 
 import IconAngleDown from '@/shared/assets/icons/icon-angle-down.svg'
-import { Link } from '@/shared/config/i18n/navigation'
+import { LocaleLink } from '@/shared/config/i18n/navigation'
 
 import { ProfileMenuItem } from './profile-menu-item'
 import cls from './profile-menu.module.sass'
@@ -32,7 +32,7 @@ export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
 			)
 		}
 		return (
-			<Link
+			<LocaleLink
 				onClick={() => setIsOpen(false)}
 				href={item.src}
 				key={item.src}
@@ -41,7 +41,7 @@ export const HeaderProfile: FC<HeaderProfileProps> = ({ className }) => {
 					label={item.label}
 					icon={item.icon}
 				/>
-			</Link>
+			</LocaleLink>
 		)
 	})
 

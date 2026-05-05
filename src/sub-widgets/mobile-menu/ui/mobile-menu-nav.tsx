@@ -7,7 +7,7 @@ import { FC } from 'react'
 
 import { mainNavList } from '@/entities/main-nav/model/config'
 
-import { usePathname } from '@/shared/config/i18n/navigation'
+import { useLocalePathname } from '@/shared/config/i18n/navigation'
 
 import cls from './mobile-menu.module.sass'
 
@@ -18,7 +18,7 @@ interface MobileMenuNavProps {
 
 export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className, onClose }) => {
 	const t = useTranslations('nav')
-	const pathname = usePathname()
+	const pathname = useLocalePathname()
 	return (
 		<div className={clsx(cls.nav, className)}>
 			{mainNavList.map(item => (
@@ -33,7 +33,7 @@ export const MobileMenuNav: FC<MobileMenuNavProps> = ({ className, onClose }) =>
 					</div>
 					<span
 						className={clsx(
-							'font-primary-med text-sm text-center',
+							'font-medium text-sm text-center',
 							pathname === item.link ? 'text-white' : 'text-[#b5b9c8]'
 						)}
 					>

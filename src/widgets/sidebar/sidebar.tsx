@@ -6,7 +6,7 @@ import { FC } from 'react'
 
 import { mainNavList } from '@/entities/main-nav/model/config'
 
-import { Link, usePathname } from '@/shared/config/i18n/navigation'
+import { LocaleLink, useLocalePathname } from '@/shared/config/i18n/navigation'
 import { Media } from '@/shared/ui/media/media'
 
 interface SidebarProps {
@@ -14,11 +14,11 @@ interface SidebarProps {
 }
 
 export const Sidebar: FC<SidebarProps> = ({ className }) => {
-	const pathname = usePathname()
+	const pathname = useLocalePathname()
 	const t = useTranslations('nav')
 
 	const sidebarList = mainNavList.map(item => (
-		<Link
+		<LocaleLink
 			key={item.title}
 			href={item.link}
 			className='p-2 flex flex-col items-center group'
@@ -34,13 +34,13 @@ export const Sidebar: FC<SidebarProps> = ({ className }) => {
 			</div>
 			<span
 				className={clsx(
-					'font-primary-med text-xs text-center duration-200 group-hover:text-white',
+					'font-medium text-xs text-center duration-200 group-hover:text-white',
 					pathname === item.link ? 'text-white' : 'text-[#b5b9c8]'
 				)}
 			>
 				{t(item.title)}
 			</span>
-		</Link>
+		</LocaleLink>
 	))
 
 	return (

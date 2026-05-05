@@ -6,7 +6,7 @@ import { useLocale } from 'next-intl'
 import { FC } from 'react'
 
 import { LocaleType } from '@/shared/config/i18n/config'
-import { usePathname, useRouter } from '@/shared/config/i18n/navigation'
+import { useLocalePathname, useLocaleRouter } from '@/shared/config/i18n/navigation'
 import HeaderSelect from '@/shared/ui/header-select/header-select'
 import { SelectDrawer } from '@/shared/ui/select/select-drawer'
 
@@ -16,8 +16,8 @@ interface LangSwitcherProps {
 }
 
 const LangSwitcher: FC<LangSwitcherProps> = ({ className, isMobile }) => {
-	const router = useRouter()
-	const pathname = usePathname()
+	const router = useLocaleRouter()
+	const pathname = useLocalePathname()
 
 	const locale = useLocale()
 

@@ -5,7 +5,7 @@ import { FC } from 'react'
 import { extraNav } from '@/entities/extra-nav/model/nav'
 
 import IconTriangleDown from '@/shared/assets/icons/icon-triangle-down.svg'
-import { Link } from '@/shared/config/i18n/navigation'
+import { LocaleLink } from '@/shared/config/i18n/navigation'
 
 import cls from './mobile-menu.module.sass'
 
@@ -36,7 +36,7 @@ export const MobileMenuExtraNav: FC<MobileMenuExtraNavProps> = ({ className, onC
 				>
 					<div className={cls.acrd_nav}>
 						{group.items.map(item => (
-							<Link
+							<LocaleLink
 								href={item.link}
 								key={item.name}
 								title={t(item.name)}
@@ -44,7 +44,7 @@ export const MobileMenuExtraNav: FC<MobileMenuExtraNavProps> = ({ className, onC
 								onClick={onClose}
 							>
 								{t(item.name)}
-							</Link>
+							</LocaleLink>
 						))}
 					</div>
 				</AccordionItem>

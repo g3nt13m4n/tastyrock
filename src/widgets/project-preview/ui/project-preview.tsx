@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { FC, useState } from 'react'
 
-import { Link } from '@/shared/config/i18n/navigation'
+import { LocaleLink } from '@/shared/config/i18n/navigation'
 
 import cls from './project-preview.module.sass'
 
@@ -32,13 +32,13 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({ className }) => {
 				/>
 				<div className={cls.nav}>
 					{navList.map(item => (
-						<Link
+						<LocaleLink
 							key={item.label}
 							href={item.url}
 							className={cls.nav_link}
 						>
 							{t(item.label)}
-						</Link>
+						</LocaleLink>
 					))}
 				</div>
 				<div className={cls.contacts}>
@@ -67,14 +67,14 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({ className }) => {
 			<div className={clsx(cls.nav_mobile, open && cls._active)}>
 				<div className={cls.nav_mobile_list}>
 					{navList.map(item => (
-						<Link
+						<LocaleLink
 							key={item.label}
 							href={item.url}
 							className={cls.nav_link}
 							onClick={() => setOpen(false)}
 						>
 							{t(item.label)}
-						</Link>
+						</LocaleLink>
 					))}
 				</div>
 			</div>

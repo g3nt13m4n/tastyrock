@@ -1,13 +1,16 @@
 import { getRequestConfig } from 'next-intl/server'
-import { notFound } from 'next/navigation'
 
-import { locales } from './config'
+import { routing } from './navigation'
 
-export default getRequestConfig(async ({ locale }) => {
+export default getRequestConfig(async ({ requestLocale }) => {
+	let locale = await requestLocale
 	// Validate that the incoming `locale` parameter is valid
-	if (!locales.includes(locale as any)) notFound()
+	if (!locale || !routing.locales.includes(locale as any)) {
+		locale = routing.defaultLocale
+	}
 
 	return {
+		locale,
 		messages: {
 			...(await import(`@/translations/${locale}/common.json`)).default
 		}
