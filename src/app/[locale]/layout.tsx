@@ -1,13 +1,14 @@
+import { fontsVariables } from '../assets/fonts'
+import { Providers } from '../providers'
 import { merge } from 'lodash'
 import type { Metadata } from 'next'
-import { getLocale, getMessages, getTimeZone, getTranslations } from 'next-intl/server'
+import { getLocale, getMessages, getTimeZone } from 'next-intl/server'
 import { headers } from 'next/headers'
 import React from 'react'
 
 import { RootHead } from './head'
-import { Providers } from './providers'
 
-import '../styles/globals.sass'
+import '../assets/styles/globals.sass'
 
 interface Props {
 	children: React.ReactNode
@@ -19,7 +20,7 @@ interface Props {
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || ''
 
 export const generateMetadata = async (): Promise<Metadata | undefined> => {
-	const headersList = headers()
+	const headersList = await headers()
 	const path = headersList.get('X-Path')?.split('/').filter(Boolean).slice(1).join('/')
 	const locale = await getLocale()
 	const meta = (await import(`@/translations/${locale}/metadata.json`)).default.metadata
@@ -34,7 +35,10 @@ export default async function LocaleLayout({ children, params }: Props) {
 	const timeZone = await getTimeZone()
 
 	return (
-		<html lang={locale}>
+		<html
+			className={fontsVariables}
+			lang={locale}
+		>
 			<RootHead />
 			<body className='scrollbar-2'>
 				<Providers
