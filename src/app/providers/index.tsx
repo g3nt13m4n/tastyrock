@@ -1,14 +1,13 @@
 'use client'
 
-import { HeroUIProvider } from '@heroui/react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { AbstractIntlMessages, NextIntlClientProvider } from 'next-intl'
 import React from 'react'
 
 import AppQueryClientProvider from '@/shared/config/api/query-client'
-import { useRouter } from '@/shared/config/i18n/navigation'
+import { MediaContextProvider } from '@/shared/ui/media/media'
 
-import { MediaProvider } from './media-provider'
+import { AppHeroUIProvider } from './hero-ui-provider'
 
 interface Props {
 	children: React.ReactNode
@@ -20,18 +19,17 @@ interface Props {
 }
 
 export const Providers = ({ children, intl }: Props) => {
-	const rounter = useRouter()
 	return (
 		<AppQueryClientProvider>
-			<HeroUIProvider navigate={rounter.push}>
-				<NextIntlClientProvider
-					messages={intl.messages}
-					locale={intl.locale}
-					timeZone={intl.timeZone}
-				>
-					<MediaProvider>{children}</MediaProvider>
-				</NextIntlClientProvider>
-			</HeroUIProvider>
+			<NextIntlClientProvider
+				messages={intl.messages}
+				locale={intl.locale}
+				timeZone={intl.timeZone}
+			>
+				<AppHeroUIProvider>
+					<MediaContextProvider>{children}</MediaContextProvider>
+				</AppHeroUIProvider>
+			</NextIntlClientProvider>
 			<ReactQueryDevtools />
 		</AppQueryClientProvider>
 	)
