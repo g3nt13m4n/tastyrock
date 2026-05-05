@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 import { AccountContacts } from '@/widgets/account-contacts/ui/account-contacts'
@@ -14,9 +17,11 @@ interface PersonalProps {
 }
 
 export const PagePersonal: FC<PersonalProps> = ({ className }) => {
+	const t = useTranslations()
+
 	return (
 		<div>
-			<AccountTabTitle title='account.personal.title' />
+			<AccountTabTitle title={t('account.personal.title')} />
 			<div className={cls.grid}>
 				<div className={cls.profile}>
 					<AccountProfile />

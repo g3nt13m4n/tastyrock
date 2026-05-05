@@ -8,6 +8,8 @@ import { AccountHistoryTable } from '@/features/account-history/ui/table'
 
 import { AccountTabTitle } from '@/entities/account-tabs/ui/account-tab-title'
 
+import { Media } from '@/shared/ui/media/media'
+
 import { AccountHistoryHeader } from './header'
 import cls from './history.module.sass'
 
@@ -33,10 +35,12 @@ export const PageHistory: FC<HistoryProps> = ({ className }) => {
 	return (
 		<div className='overflow-hidden flex flex-col grow'>
 			<div className='mb-5 flex flex-wrap lg:block'>
-				<AccountTabTitle
-					title='account.security.title'
-					className={cls.title}
-				/>
+				<Media greaterThanOrEqual='lg'>
+					<AccountTabTitle
+						title={t('account.security.title')}
+						className={cls.title}
+					/>
+				</Media>
 				<div className='ml-auto lg:ml-0'>
 					<AccountHistoryHeader />
 				</div>

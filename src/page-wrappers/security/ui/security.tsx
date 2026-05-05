@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 import { AccountAuthSettings } from '@/widgets/account-auth-settings/ui/account-auth-settings'
@@ -12,9 +13,11 @@ interface SettingsProps {
 }
 
 export const PageSecurity: FC<SettingsProps> = ({ className }) => {
+	const t = useTranslations()
+
 	return (
 		<div>
-			<AccountTabTitle title='account.security.title' />
+			<AccountTabTitle title={t('account.security.title')} />
 			<div className={cls.grid}>
 				<div>
 					<AccountAuthSettings />
