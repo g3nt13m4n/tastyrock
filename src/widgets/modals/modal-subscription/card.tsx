@@ -33,8 +33,8 @@ export const ModalSubscriptionCard: FC<ModalSubscriptionCardProps> = ({
 					className='shrink-0 w-12 h-12'
 				/>
 				<div>
-					<div className='font-primary-heavy text-base text-white uppercase'>{title}</div>
-					<p className='font-primary-med text-[13px] text-[#87868d]'>
+					<div className='font-black text-base text-white uppercase'>{title}</div>
+					<p className='font-medium text-[13px] text-[#87868d]'>
 						Для основных задач, таких как покупка, продажа и обмен предметами.
 					</p>
 				</div>
@@ -60,8 +60,8 @@ export const ModalSubscriptionCard: FC<ModalSubscriptionCardProps> = ({
 			<div className='mt-auto'>
 				<div className='flex items-center gap-4 text-center'>
 					<div>
-						<div className='font-primary-bold text-[21px] text-primary uppercase leading-none'>{price}</div>
-						<div className='font-primary-med text-[13px] text-white'>В месяц</div>
+						<div className='font-bold text-[21px] text-primary uppercase leading-none'>{price}</div>
+						<div className='font-medium text-[13px] text-white'>В месяц</div>
 					</div>
 					<Button
 						theme={isCurrent ? 'primary-outline' : 'primary'}

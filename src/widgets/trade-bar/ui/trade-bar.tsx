@@ -26,11 +26,11 @@ export const TradeBar: FC<TradeBarProps> = ({ className, filtersId }) => {
 					classNames={{ base: 'rounded-[6px] w-full h-[46px] px-3' }}
 				>
 					<IconSwap className='shrink-0 w-5 h-5' />
-					<span className='font-primary-bold text-sm uppercase'>{t('trade.to_trade')}</span>
+					<span className='font-bold text-sm uppercase'>{t('trade.to_trade')}</span>
 				</Button>
 				<div className='p-2.5 text-center'>
-					<div className='font-primary-med text-xs text-secondary-3'>{t('trade.balance_after_trade')}</div>
-					<div className='font-primary-bold text-lg text-white'>$ 9.700</div>
+					<div className='font-medium text-xs text-secondary-3'>{t('trade.balance_after_trade')}</div>
+					<div className='font-bold text-lg text-white'>$ 9.700</div>
 				</div>
 			</div>
 			<div className='my-5 px-2.5 flex items-center justify-center gap-2 text-white'>
@@ -39,7 +39,7 @@ export const TradeBar: FC<TradeBarProps> = ({ className, filtersId }) => {
 					color='white'
 					className={clsx(cls.spinner, 'shrink-0 w-4 h-4')}
 				/>
-				<span className='font-primary-med text-[13px]'>{t('trade.trade')} #65498740</span>
+				<span className='font-medium text-[13px]'>{t('trade.trade')} #65498740</span>
 				<IconArrowRight className='shrink-0 w-5 h-5' />
 			</div>
 			<ProductFilters

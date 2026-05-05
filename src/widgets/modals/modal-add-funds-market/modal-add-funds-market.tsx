@@ -40,7 +40,7 @@ export const ModalAddFundsToMarket: FC<ModalAddFundsToMarketProps> = ({ classNam
 					height={106}
 					className='mt-8 md:mt-4 shrink-0 max-w-[105px] w-full aspect-square'
 				/>
-				<p className='mt-8 font-primary-bold text-[15px] text-white [&_strong]:text-[#f8b95e]'>
+				<p className='mt-8 font-bold text-[15px] text-white [&_strong]:text-[#f8b95e]'>
 					Отлично! Зачислено <strong>$970</strong> долларов
 				</p>
 				<p className={clsx(cls_m.text_common, 'mt-4')}>Детали транзакции вы можете посмотреть в личном кабинете</p>

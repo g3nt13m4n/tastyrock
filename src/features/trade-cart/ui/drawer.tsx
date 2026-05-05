@@ -136,7 +136,7 @@ export const TradeCartDrawer: FC<TradeCartDrawerProps> = ({ className }) => {
 									<div>
 										<span>{t('trade.to_trade')}</span>
 										<div className='text-center'>
-											<div className='font-primary-med text-xs'>{t('trade.balance_after_trade')}: $ 9.700</div>
+											<div className='font-medium text-xs'>{t('trade.balance_after_trade')}: $ 9.700</div>
 										</div>
 									</div>
 								</Button>

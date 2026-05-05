@@ -73,17 +73,17 @@ export const ModalSubscriptionPayment: FC<ModalSubscriptionPaymentProps> = ({ cl
 						}}
 					/>
 					<div className='mt-2.5'>
-						<div className='py-1 flex justify-between font-primary-med text-[12px] text-[#82808d]'>
+						<div className='py-1 flex justify-between font-medium text-[12px] text-[#82808d]'>
 							<span>Рыночная цена</span>
 							<div className='text-right'>$ 90.7</div>
 						</div>
 						<Divider className='bg-[#3B3A44]' />
-						<div className='py-1 flex justify-between font-primary-med text-[12px] text-[#82808d]'>
+						<div className='py-1 flex justify-between font-medium text-[12px] text-[#82808d]'>
 							<span>Вы экономите на этой покупке</span>
 							<div className='text-right'>$ 3.05</div>
 						</div>
 						<Divider className='bg-[#3B3A44]' />
-						<div className='py-1 flex justify-between font-primary-med text-[14px] text-white'>
+						<div className='py-1 flex justify-between font-medium text-[14px] text-white'>
 							<span>Всего к оплате</span>
 							<div className='text-right'>$ 90.7</div>
 						</div>
@@ -108,7 +108,7 @@ export const ModalSubscriptionPayment: FC<ModalSubscriptionPaymentProps> = ({ cl
 						alt='trustpilot'
 						className='max-w-[90px] w-full leading-[0]'
 					/>
-					<div className='font-primary-med text-xs [&_strong]:text-white text-[#aeacb8]'>
+					<div className='font-medium text-xs [&_strong]:text-white text-[#aeacb8]'>
 						<p>
 							<strong>5.0</strong> рейтинг
 						</p>

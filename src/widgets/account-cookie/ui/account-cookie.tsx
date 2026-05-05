@@ -25,7 +25,7 @@ export const AccountCookies: FC<AccountCookieProps> = ({ className }) => {
 				</div>
 				<Button
 					theme='primary'
-					classNames={{ base: 'shrink-0 rounded-[6px] h-[46px] px-5 font-primary-bold text-sm uppercase' }}
+					classNames={{ base: 'shrink-0 rounded-[6px] h-[46px] px-5 font-bold text-sm uppercase' }}
 				>
 					{t('labels.manage')}
 				</Button>

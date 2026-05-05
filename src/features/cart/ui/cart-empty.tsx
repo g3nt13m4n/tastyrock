@@ -15,8 +15,8 @@ export const CartEmpty: FC<CartEmptyProps> = ({ className }) => {
 	return (
 		<div className={clsx(cls.empty, className)}>
 			<IconCart className={cls.empty_icon} />
-			<div className='mt-2 font-primary-bold text-lg text-center'>{t('cart.empty')}</div>
-			<div className='font-primary-reg text-sm text-center'>{t('cart.empty_desc')}</div>
+			<div className='mt-2 font-bold text-lg text-center'>{t('cart.empty')}</div>
+			<div className='font-normal text-sm text-center'>{t('cart.empty_desc')}</div>
 		</div>
 	)
 }

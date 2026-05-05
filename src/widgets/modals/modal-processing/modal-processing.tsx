@@ -39,8 +39,8 @@ export const ModalProcessing: FC<ModalProcessingProps> = ({ className }) => {
 						circle2: 'animate-[none] border-solid border-[#4B4856]'
 					}}
 				/>
-				<h2 className='mt-5 font-primary-heavy text-2xl text-white'>{t('labels.processing')}</h2>
-				<p className='mt-2.5 font-primary-med text-sm text-[#87868d]'>{t('labels.please_wait')}</p>
+				<h2 className='mt-5 font-black text-2xl text-white'>{t('labels.processing')}</h2>
+				<p className='mt-2.5 font-medium text-sm text-[#87868d]'>{t('labels.please_wait')}</p>
 			</AppModal>
 		</>
 	)

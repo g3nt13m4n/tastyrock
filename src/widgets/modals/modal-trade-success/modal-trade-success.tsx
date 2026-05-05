@@ -48,13 +48,13 @@ export const ModalTradeSuccess: FC<ModalTradeSuccessProps> = ({ className }) => 
 									className='w-full'
 								/>
 								<div className='mt-4'>
-									<div className='font-primary-med text-xs text-white'>M4A1</div>
-									<div className='font-primary-med text-xs text-[#86858b]'>Зуб тигра</div>
+									<div className='font-medium text-xs text-white'>M4A1</div>
+									<div className='font-medium text-xs text-[#86858b]'>Зуб тигра</div>
 								</div>
 							</div>
 						))}
 				</div>
-				<h3 className='mt-6 font-primary-bold text-sm text-center'>Вы подтвердили все обмены.</h3>
+				<h3 className='mt-6 font-bold text-sm text-center'>Вы подтвердили все обмены.</h3>
 				<p className={clsx(cls_m.text_common, 'mt-2')}>
 					Заблокированные для обмена предметы появятся на сайте, когда блокировка закончится.
 				</p>

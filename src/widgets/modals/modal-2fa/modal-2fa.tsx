@@ -72,7 +72,7 @@ export const ModalTwoFactor: FC<ModalTwoFactorProps> = ({ className }) => {
 						<div
 							key={item.value}
 							className={clsx(
-								'flex items-center gap-2 pr-1 font-primary-med text-sm',
+								'flex items-center gap-2 pr-1 font-medium text-sm',
 								index === step ? 'text-primary' : 'text-white'
 							)}
 						>

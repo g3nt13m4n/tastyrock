@@ -42,8 +42,8 @@ export const ModalTradeStatus: FC<ModalTradeStatusProps> = ({ className }) => {
 					</div>
 				</div>
 				<div className='mt-4 border border-[#3D3B47] rounded-md py-4 px-6 flex items-center justify-between gap-4 bg-bg-2'>
-					<div className='font-primary-heavy text-[13px] text-white uppercase'>баланс</div>
-					<div className='font-primary-bold text-[13px] text-primary'>+ $4.78</div>
+					<div className='font-black text-[13px] text-white uppercase'>баланс</div>
+					<div className='font-bold text-[13px] text-primary'>+ $4.78</div>
 				</div>
 				<div className='mt-4 overflow-y-auto pr-4 scrollbar-1 grid grid-cols-1 gap-4'>
 					<ModalTradeStatusCard />

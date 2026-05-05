@@ -23,7 +23,7 @@ export const ModalTwoFactorCode: FC<ModalTwoFactorCodeProps> = ({ className }) =
 				Пожалуйста, введите код 2FA, указанный в вашем мобильном приложении ниже.
 			</p>
 			<div className='mt-10 md:mt-5'>
-				<div className='font-primary-med text-sm text-white'>Введите код</div>
+				<div className='font-medium text-sm text-white'>Введите код</div>
 				<InputOtp
 					length={6}
 					classNames={{

@@ -62,7 +62,7 @@ export const ModalItemStatusCheck: FC<ModalItemStatusCheckProps> = ({ className 
 				</div>
 				<div className='min-h-[220px]'></div>
 				<Divider className='bg-bg' />
-				<div className='w-full px-10 py-5 md:p-4 flex items-center justify-between flex-wrap gap-2 font-primary-med text-sm md:text-xs [&_a]:text-primary '>
+				<div className='w-full px-10 py-5 md:p-4 flex items-center justify-between flex-wrap gap-2 font-medium text-sm md:text-xs [&_a]:text-primary '>
 					<a href='#'>Unavailable ›</a>
 					<a href='#'>Overstock ›</a>
 					<a href='#'>Высокий спрос ›</a>

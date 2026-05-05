@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
-import { Link } from '@/shared/config/i18n/navigation'
+import { LocaleLink } from '@/shared/config/i18n/navigation'
 
 import { navList } from './config'
 
@@ -16,13 +16,13 @@ export const HeaderNavigation: FC<HeaderNavigationProps> = ({ className }) => {
 	const t = useTranslations('nav')
 
 	const headerNavList = navList.map(item => (
-		<Link
+		<LocaleLink
 			key={item.title}
 			href={item.link}
-			className='font-primary-med text-sm xl:text-xs text-secondary-3 duration-200 hover:text-white'
+			className='font-medium text-sm xl:text-xs text-secondary-3 duration-200 hover:text-white'
 		>
 			{t(item.title)}
-		</Link>
+		</LocaleLink>
 	))
 
 	return (

@@ -29,7 +29,7 @@ export const AccountSessionsSetting: FC<AccountSessionsSettingProps> = ({ classN
 		<SettingsBlock
 			content={
 				<>
-					<div className='font-primary-bold text-sm text-[#75747d] lg:text-xs'>
+					<div className='font-bold text-sm text-[#75747d] lg:text-xs'>
 						{t('labels.active_sessions')}: <span className='text-white'>2</span>
 					</div>
 					{breakpoints.lg && (

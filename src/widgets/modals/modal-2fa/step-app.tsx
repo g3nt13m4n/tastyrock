@@ -23,7 +23,7 @@ export const ModalTwoFactorApp: FC<ModalTwoFactorAppProps> = ({ className }) => 
 				Пожалуйста, введите проверочный код ниже каждый раз, когда вы входите в учетную запись, вы будете получать
 				проверочный код в мобильном <span className='text-white'>приложении Google authenticator</span> .
 			</p>
-			<div className={'mt-8 md:mt-5 font-primary-bold text-base md:text-sm text-white'}>
+			<div className={'mt-8 md:mt-5 font-bold text-base md:text-sm text-white'}>
 				Скачать мобильное приложение Google authenticator
 			</div>
 			<div className='mt-5 mx-auto inline-flex flex-wrap items-center gap-x-4 gap-y-2'>

@@ -41,7 +41,7 @@ export const ModalVisualSettings: FC<ModalVisualSettingsProps> = ({ className })
 						name='card-measure'
 						classNames={{
 							base: 'mt-5 md:mt-3',
-							wrapper: 'flex flex-row items-center flex-wrap gap-x-5 gap-y-2 font-primary-med text-[15px]'
+							wrapper: 'flex flex-row items-center flex-wrap gap-x-5 gap-y-2 font-medium text-[15px]'
 						}}
 						defaultValue={'default'}
 					>
@@ -75,7 +75,7 @@ export const ModalVisualSettings: FC<ModalVisualSettingsProps> = ({ className })
 						name='high-demand'
 						classNames={{
 							base: 'mt-5 md:mt-3',
-							wrapper: 'flex flex-row items-center flex-wrap gap-x-5 gap-y-2 font-primary-med text-[15px]'
+							wrapper: 'flex flex-row items-center flex-wrap gap-x-5 gap-y-2 font-medium text-[15px]'
 						}}
 						defaultValue={'show'}
 					>

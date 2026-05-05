@@ -95,7 +95,7 @@ export const ModalWelcome: FC<ModalWelcomeProps> = ({ className }) => {
 								alt='trustpilot'
 								className='max-w-[90px] w-full leading-[0]'
 							/>
-							<div className='font-primary-med text-xs [&_strong]:text-white text-[#aeacb8]'>
+							<div className='font-medium text-xs [&_strong]:text-white text-[#aeacb8]'>
 								<p>
 									<strong>5.0</strong> рейтинг
 								</p>

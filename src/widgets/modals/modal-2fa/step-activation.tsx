@@ -42,14 +42,14 @@ export const ModalTwoFactorActivation: FC<ModalTwoFactorActivationProps> = ({ cl
 				</Media>
 				<div className='text-left md:text-center'>
 					<Media greaterThanOrEqual='md'>
-						<h4 className='font-primary-bold text-sm text-white'>‹ Отсканируйте QR-код</h4>
+						<h4 className='font-bold text-sm text-white'>‹ Отсканируйте QR-код</h4>
 						<p className={clsx(cls_m.text_common, 'mt-2')}>
 							Откройте программу аутентификации, нажмите на значок &quot;+&quot; и отсканируйте QR-код с помощью
 							телефона или планшета.
 						</p>
 					</Media>
 					<div className='mt-7 md:mt-0'>
-						<h4 className='font-primary-bold text-sm text-white'>Ручной ввод секретного ключа</h4>
+						<h4 className='font-bold text-sm text-white'>Ручной ввод секретного ключа</h4>
 						<p className={clsx(cls_m.text_common, 'mt-2')}>
 							Сохраните секретный код. Он может вам понадобиться, если вы поменяли или потеряли свой телефон.
 						</p>
@@ -60,7 +60,7 @@ export const ModalTwoFactorActivation: FC<ModalTwoFactorActivationProps> = ({ cl
 							classNames={{
 								base: 'mt-4 p-0 bg-transparent',
 								copyIcon: cls.snippet_icon,
-								pre: 'font-primary-heavy text-[14px] md:text-xs text-white break-all whitespace-normal',
+								pre: 'font-black text-[14px] md:text-xs text-white break-all whitespace-normal',
 								copyButton: 'text-[#6D6B79]',
 								checkIcon: cls.snippet_icon
 							}}

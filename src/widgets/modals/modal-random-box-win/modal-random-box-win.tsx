@@ -38,7 +38,7 @@ export const ModalRandomBoxWin: FC<ModalRandomBoxWinProps> = ({ className }) => 
 				}}
 			>
 				<h2 className={cls_m.title_common}>Random Box</h2>
-				<p className='font-primary-med text-base text-[#b2b0bc]'>Поздравляем, вы выиграли!</p>
+				<p className='font-medium text-base text-[#b2b0bc]'>Поздравляем, вы выиграли!</p>
 				<Image
 					src='/images/skin-example-2.png'
 					width={274}
@@ -46,9 +46,9 @@ export const ModalRandomBoxWin: FC<ModalRandomBoxWinProps> = ({ className }) => 
 					alt='skin'
 					className='mt-10 max-w-[270px] w-full leading-[0]'
 				/>
-				<p className='mt-10 font-primary-bold text-lg text-white'>AK-47</p>
+				<p className='mt-10 font-bold text-lg text-white'>AK-47</p>
 				<p className={clsx(cls_m.text_common, 'mt-1')}>Нефритовый реагент</p>
-				<strong className='mt-4 font-primary-heavy text-[19px] text-primary'>$3.750</strong>
+				<strong className='mt-4 font-black text-[19px] text-primary'>$3.750</strong>
 				<Button
 					theme='primary'
 					classNames={{ base: clsx(cls_m.btn, 'mt-6 px-4 uppercase') }}

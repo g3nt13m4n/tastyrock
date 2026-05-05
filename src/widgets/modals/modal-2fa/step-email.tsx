@@ -27,7 +27,7 @@ export const ModalTwoFactorEmail: FC<ModalTwoFactorEmailProps> = ({ className })
 				value={value}
 				onChange={setValue}
 				theme='theme-1'
-				label={<div className='font-primary-med text-center text-white'>Введите код</div>}
+				label={<div className='font-medium text-center text-white'>Введите код</div>}
 				classNames={{
 					base: clsx(cls_m.input, cls_m.theme_1, 'mt-10 md:mt-5 mx-auto max-w-[220px] text-center'),
 					inputWrapper: cls_m.input_wrapper,

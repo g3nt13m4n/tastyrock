@@ -20,7 +20,6 @@ interface AccountProfileProps {
 
 export const AccountProfile: FC<AccountProfileProps> = ({ className }) => {
 	const t = useTranslations()
-	const breakpoints = useAppResponsive()
 	return (
 		<div className={clsx(cls_acc.container, 'p-1.5 flex gap-1 md:flex-col md:gap-6 md:p-5', className)}>
 			<div className='grow py-6 px-[30px] min-w-0 3xl:p-4 md:p-0'>
@@ -36,14 +35,14 @@ export const AccountProfile: FC<AccountProfileProps> = ({ className }) => {
 						/>
 					</div>
 					<div className='min-w-0'>
-						<div className='font-primary-bold text-base text-white truncate leading-none'>Danger Bowers</div>
+						<div className='font-bold text-base text-white truncate leading-none'>Danger Bowers</div>
 						<div className='mt-2 text-sm'>
-							<span className='font-primary-med text-secondary-3'>{t('labels.registration')}:</span>{' '}
-							<span className='font-primary-bold text-white'>13.05.2026</span>
+							<span className='font-medium text-secondary-3'>{t('labels.registration')}:</span>{' '}
+							<span className='font-bold text-white'>13.05.2026</span>
 						</div>
 						<Button
-							theme={breakpoints.lg ? 'secondary-1-primary' : 'secondary-3-primary'}
-							classNames={{ base: 'mt-5 rounded-[6px] h-[36px] px-4 font-primary-bold text-sm' }}
+							theme='secondary-1-primary'
+							classNames={{ base: 'mt-5 rounded-[6px] h-[36px] px-4 font-bold text-sm' }}
 						>
 							{t('account.profile.change_avatar')}
 						</Button>

@@ -22,6 +22,8 @@ const config: Config = {
 		},
 		extend: {
 			fontFamily: {
+				primary: ['var(--font-primary)'],
+				secondary: ['var(--font-secondary)'],
 				'primary-reg': ['Geometria Regular', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
 				'primary-med': ['Geometria Medium', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],
 				'primary-bold': ['Geometria Bold', 'system-ui, -apple-system, BlinkMacSystemFont, sans-serif'],

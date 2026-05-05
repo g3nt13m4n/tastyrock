@@ -40,7 +40,7 @@ export const ModalPaymentWaiting: FC<ModalPaymentWaitingProps> = ({ className })
 					}}
 				/>
 				<h2 className={clsx(cls_m.title_common, 'mt-5 uppercase')}>Ожидание оплаты</h2>
-				<p className='md:mt-2.5 font-primary-bold text-base text-white'>Добавление средств в рыночный режим</p>
+				<p className='md:mt-2.5 font-bold text-base text-white'>Добавление средств в рыночный режим</p>
 				<p className={clsx(cls_m.text_common, 'mt-2.5')}>Если всплывающее окно оплаты не появилось, нажмите кнопку</p>
 				<Button
 					theme='primary'

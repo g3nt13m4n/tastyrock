@@ -53,7 +53,7 @@ export const ModalPaymentTrade: FC<ModalPaymentTradeProps> = ({ className }) => 
 								inputWrapper: cls_m.input_wrapper,
 								input: cls_m.input_input
 							}}
-							endContent={<div className='pr-2 font-primary-bold'>$</div>}
+							endContent={<div className='pr-2 font-bold'>$</div>}
 						/>
 						<div className='mt-7 md:mt-5'>
 							<p className={clsx(cls_m.text_common)}>Выберите способ оплаты</p>
@@ -85,8 +85,8 @@ export const ModalPaymentTrade: FC<ModalPaymentTradeProps> = ({ className }) => 
 						<div className='rounded-md py-6 px-7 bg-bg-2'>
 							<div className='flex items-center justify-between gap-3'>
 								<div>
-									<h3 className='font-primary-bold text-base text-white'>Режим обмена</h3>
-									<div className='font-primary-med text-[13px] text-[#87868d]'>Вы пополняете Trade balance</div>
+									<h3 className='font-bold text-base text-white'>Режим обмена</h3>
+									<div className='font-medium text-[13px] text-[#87868d]'>Вы пополняете Trade balance</div>
 								</div>
 								<ModeSign
 									type='trade'
@@ -94,18 +94,18 @@ export const ModalPaymentTrade: FC<ModalPaymentTradeProps> = ({ className }) => 
 								/>
 							</div>
 							<div className='mt-5 grid grid-cols-1 gap-1.5'>
-								<div className='rounded-md py-3 px-4 flex justify-between gap-2 bg-secondary-1 font-primary-med text-[13px] text-white'>
+								<div className='rounded-md py-3 px-4 flex justify-between gap-2 bg-secondary-1 font-medium text-[13px] text-white'>
 									<span className='text-[#87868d]'>Способ оплаты:</span>
 									<span>MasterCard</span>
 								</div>
-								<div className='rounded-md py-3 px-4 flex justify-between gap-2 bg-secondary-1 font-primary-med text-[13px] text-white'>
+								<div className='rounded-md py-3 px-4 flex justify-between gap-2 bg-secondary-1 font-medium text-[13px] text-white'>
 									<span className='text-[#87868d]'>Сумма платежа:</span>
 									<span>$9.700</span>
 								</div>
 							</div>
 							<div className='mt-6 md:text-center'>
-								<div className='font-primary-bold text-[21px] text-primary'>$9.700</div>
-								<div className='font-primary-med text-[13px] text-white'>Зачислится на баланс</div>
+								<div className='font-bold text-[21px] text-primary'>$9.700</div>
+								<div className='font-medium text-[13px] text-white'>Зачислится на баланс</div>
 							</div>
 							<Button
 								theme='primary'
@@ -117,7 +117,7 @@ export const ModalPaymentTrade: FC<ModalPaymentTradeProps> = ({ className }) => 
 							</Button>
 						</div>
 						<div className='mt-4 flex items-center justify-end gap-2'>
-							<div className='font-primary-med text-[13px] text-[#87868d] text-right'>
+							<div className='font-medium text-[13px] text-[#87868d] text-right'>
 								Нажимая <span className='text-primary'>«Пополнить»</span>,вы соглашаетесть с{' '}
 								<a
 									href='#'

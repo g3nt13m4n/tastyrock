@@ -46,14 +46,14 @@ export const ModalProductSell: FC<ModalProductSellProps> = ({ className }) => {
 			>
 				<div className='grid grid-cols-2 grid-rows-[auto_1fr] gap-10 2md:grid-cols-1 2md:grid-rows-[auto] 2md:gap-5'>
 					<div className='col-[2/3] row-[1/2] 2md:col-auto 2md:row-auto'>
-						<h2 className='font-primary-bold text-[19px] text-white'>Case Hardened (Factory New)</h2>
+						<h2 className='font-bold text-[19px] text-white'>Case Hardened (Factory New)</h2>
 						<p className={cls_m.text_common}>Karambit</p>
 					</div>
 					<div className='col-[1/2] row-[1/3] 2md:col-auto 2md:row-auto'>
 						<div className='relative'>
 							<ModalProductImage />
 						</div>
-						<div className='mt-7 2md:mt-4 flex flex-wrap gap-x-5 gap-y-2 font-primary-med text-[13px] text-[#928fa1] [&_a]:duration-200 hover:[&_a]:text-primary'>
+						<div className='mt-7 2md:mt-4 flex flex-wrap gap-x-5 gap-y-2 font-medium text-[13px] text-[#928fa1] [&_a]:duration-200 hover:[&_a]:text-primary'>
 							<Link href='#'>Скриншот › </Link>
 							<Link href='#'>В игре ›</Link>
 							<Link href='#'>3D осмотр ›</Link>
@@ -141,7 +141,7 @@ export const ModalProductSell: FC<ModalProductSellProps> = ({ className }) => {
 												inputWrapper: cls_m.input_wrapper,
 												input: cls_m.input_input
 											}}
-											startContent={<div className='font-primary-bold'>$</div>}
+											startContent={<div className='font-bold'>$</div>}
 										/>
 										<Input
 											type='number'
@@ -155,7 +155,7 @@ export const ModalProductSell: FC<ModalProductSellProps> = ({ className }) => {
 												inputWrapper: cls_m.input_wrapper,
 												input: cls_m.input_input
 											}}
-											startContent={<div className='font-primary-bold'>$</div>}
+											startContent={<div className='font-bold'>$</div>}
 										/>
 									</div>
 									<div className={clsx(cls_m.text_small, 'mt-3 [&_b]:text-white')}>
