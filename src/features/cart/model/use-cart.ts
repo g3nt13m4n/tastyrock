@@ -1,12 +1,13 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { productsApi } from '@/entities/product/model/api'
 
 import { useCartStore } from './store'
 
 export const useCart = () => {
-	const cart = useCartStore(state => state.cart)
+	const cart = useCartStore(useShallow(state => state.cart))
 	const ids = Array.from(cart)
 
 	const queryClient = useQueryClient()

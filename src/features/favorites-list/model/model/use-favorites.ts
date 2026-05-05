@@ -1,5 +1,6 @@
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { productsApi } from '@/entities/product/model/api'
 
@@ -7,7 +8,7 @@ import { useFavoriteStore } from './store'
 
 const KEY = 'favorites'
 export const useFavorites = () => {
-	const [favorites] = useFavoriteStore(state => [state.favorites, state.active])
+	const [favorites] = useFavoriteStore(useShallow(state => [state.favorites, state.active]))
 	const ids = Array.from(favorites)
 
 	const queryClient = useQueryClient()

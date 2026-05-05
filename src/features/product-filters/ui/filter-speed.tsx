@@ -2,6 +2,7 @@ import { deliverySpeedConfig } from '../model/data'
 import { CheckboxGroup } from '@heroui/react'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useFilterStore } from '@/entities/filters/model/store'
 import { DeliverySpeedType } from '@/entities/filters/model/types'
@@ -19,7 +20,9 @@ interface FilterSpeedProps {
 export const FilterSpeed: FC<FilterSpeedProps> = ({ className, id = '' }) => {
 	const t = useTranslations()
 
-	const [deliverySpeed, setDeliverySpeed] = useFilterStore(id)(state => [state.deliverySpeed, state.setDeliverySpeed])
+	const [deliverySpeed, setDeliverySpeed] = useFilterStore(id)(
+		useShallow(state => [state.deliverySpeed, state.setDeliverySpeed])
+	)
 	const [state, handleChange] = useDebounceStore<DeliverySpeedType[]>(deliverySpeed, setDeliverySpeed)
 
 	return (

@@ -1,6 +1,7 @@
 import { sortItems } from '../model/data'
 import { useAccountHistoryStore } from '../model/store'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import IconDescending from '@/shared/assets/icons/icon-descending.svg'
 import Select from '@/shared/ui/select/select'
@@ -14,7 +15,7 @@ interface AccountHistorySortProps {
 }
 
 export const AccountHistorySort: FC<AccountHistorySortProps> = ({ className, isMobile }) => {
-	const [sort, setSort] = useAccountHistoryStore(state => [state.sort, state.setSort])
+	const [sort, setSort] = useAccountHistoryStore(useShallow(state => [state.sort, state.setSort]))
 
 	const getValue = (value: string) => {
 		return sortItems.find(item => item.value === value) || sortItems[0]

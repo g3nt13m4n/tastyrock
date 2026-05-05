@@ -5,6 +5,7 @@ import { getName } from '../lib/get-name'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC, useCallback } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useCartStore } from '@/features/cart/model/store'
 import { useFavoriteStore } from '@/features/favorites-list/model/model/store'
@@ -23,16 +24,12 @@ interface MarketCardProps {
 }
 
 export const MarketCard: FC<MarketCardProps> = ({ className, data }) => {
-	const [addToCart, isInCart, removeFromCart] = useCartStore(state => [
-		state.addToCart,
-		state.isInCart,
-		state.removeFromCart
-	])
-	const [addToFavorite, removeFromFavorite, isItFavorite] = useFavoriteStore(state => [
-		state.addToFavorite,
-		state.removeFromFavorite,
-		state.isItFavorite
-	])
+	const [addToCart, isInCart, removeFromCart] = useCartStore(
+		useShallow(state => [state.addToCart, state.isInCart, state.removeFromCart])
+	)
+	const [addToFavorite, removeFromFavorite, isItFavorite] = useFavoriteStore(
+		useShallow(state => [state.addToFavorite, state.removeFromFavorite, state.isItFavorite])
+	)
 
 	const t = useTranslations()
 

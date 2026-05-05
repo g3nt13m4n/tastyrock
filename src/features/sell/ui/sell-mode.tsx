@@ -5,6 +5,7 @@ import { RadioGroup } from '@heroui/react'
 import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useAppResponsive } from '@/shared/lib/use-responsive'
 import { ClassnamesConfig } from '@/shared/types/utility'
@@ -22,8 +23,7 @@ interface SellModeProps {
 
 export const SellMode: FC<SellModeProps> = ({ classNames }) => {
 	const t = useTranslations()
-	const breakpoints = useAppResponsive()
-	const [mode, setMode] = useSellStore(state => [state.mode, state.setMode])
+	const [mode, setMode] = useSellStore(useShallow(state => [state.mode, state.setMode]))
 	return (
 		<RadioGroup
 			value={mode}
@@ -39,7 +39,6 @@ export const SellMode: FC<SellModeProps> = ({ classNames }) => {
 					key={item.value}
 					theme='theme-1'
 					placement='top'
-					isDisabled={breakpoints['3xl']}
 					classNames={{
 						base: cls.tag_popover,
 						content: cls.popover_content

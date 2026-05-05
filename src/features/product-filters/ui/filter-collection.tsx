@@ -1,6 +1,7 @@
 import { collectionsConfig } from '../model/data'
 import { CheckboxGroup } from '@heroui/react'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useFilterStore } from '@/entities/filters/model/store'
 
@@ -16,7 +17,9 @@ interface FilterCollectionProps {
 }
 
 export const FilterCollection: FC<FilterCollectionProps> = ({ className, id = '' }) => {
-	const [collections, setCollections] = useFilterStore(id)(state => [state.collections, state.setCollections])
+	const [collections, setCollections] = useFilterStore(id)(
+		useShallow(state => [state.collections, state.setCollections])
+	)
 	const [state, handleChange] = useDebounceStore<string[]>(collections, setCollections)
 
 	return (

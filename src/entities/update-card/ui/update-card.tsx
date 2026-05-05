@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import IconClose from '@/shared/assets/icons/icon-close.svg'
 import SpeakerPic from '@/shared/assets/images/speaker.png'
@@ -17,7 +18,9 @@ interface UpdateCardProps {
 
 export const UpdateCard: FC<UpdateCardProps> = ({ className }) => {
 	const t = useTranslations()
-	const [cardIsActive, setCardIsIsActive] = useUpdateStore(state => [state.cardIsActive, state.setCardIsIsActive])
+	const [cardIsActive, setCardIsIsActive] = useUpdateStore(
+		useShallow(state => [state.cardIsActive, state.setCardIsIsActive])
+	)
 
 	return (
 		<AnimatePresence>

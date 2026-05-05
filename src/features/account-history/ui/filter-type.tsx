@@ -1,6 +1,7 @@
 import { typeItems } from '../model/data'
 import { useAccountHistoryStore } from '../model/store'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import IconDescending from '@/shared/assets/icons/icon-descending.svg'
 import Select from '@/shared/ui/select/select'
@@ -14,7 +15,7 @@ interface AccountHistoryFilterTypeProps {
 }
 
 export const AccountHistoryFilterType: FC<AccountHistoryFilterTypeProps> = ({ className, isMobile }) => {
-	const [type, setType] = useAccountHistoryStore(state => [state.type, state.setType])
+	const [type, setType] = useAccountHistoryStore(useShallow(state => [state.type, state.setType]))
 
 	const getValue = (value: string) => {
 		return typeItems.find(item => item.value === value) || typeItems[0]

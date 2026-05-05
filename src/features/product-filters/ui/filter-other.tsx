@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 
 import { useFilterStore } from '@/entities/filters/model/store'
 
@@ -14,13 +15,12 @@ interface FilterOtherProps {
 }
 
 export const FilterOther: FC<FilterOtherProps> = ({ className, id = '' }) => {
-	const [isStatTrak, setIsStatTrak] = useFilterStore(id)(state => [state.isStatTrak, state.setIsStatTrak])
+	const { isStatTrak, setIsStatTrak, hasStickers, setHasStickers, isSouvenir, setIsSouvenir, hasCharms, setHasCharms } =
+		useFilterStore(id)(useShallow(s => s))
+
 	const [isStatTrackState, handleChangeIsStatTrack] = useDebounceStore(isStatTrak, setIsStatTrak)
-	const [hasStickers, setHasStickers] = useFilterStore(id)(state => [state.hasStickers, state.setHasStickers])
 	const [hasStickersState, handleChangeHasStickers] = useDebounceStore(hasStickers, setHasStickers)
-	const [isSouvenir, setIsSouvenir] = useFilterStore(id)(state => [state.isSouvenir, state.setIsSouvenir])
 	const [isSouvenirState, handleChangeIsSouvenir] = useDebounceStore(isSouvenir, setIsSouvenir)
-	const [hasCharms, setHasCharms] = useFilterStore(id)(state => [state.hasCharms, state.setHasCharms])
 	const [hasCharmsState, handleChangeHasCharms] = useDebounceStore(hasCharms, setHasCharms)
 
 	const t = useTranslations()
