@@ -1,10 +1,11 @@
 body
-  +font-primary-reg
+  font-family: var(--font-primary)
+  font-weight: 500
   background: #1C1A24
   color: #FFFFFF
 
-@keyframes autofill-hack
-  to
+// @keyframes autofill-hack
+//   to
 
 
 input
@@ -15,9 +16,9 @@ input
   &:-webkit-autofill,
   &:-webkit-autofill:focus
     color: inherit
-    animation-name: autofill-hack
-    animation-fill-mode: both
-    animation-duration: 5000s
+    // animation-name: autofill-hack
+    // animation-fill-mode: both
+    // animation-duration: 5000s
     background-color: transparent !important
     color: #fff !important
     -webkit-box-shadow: 0 0 0px 1000px white inset !important
