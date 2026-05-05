@@ -19,10 +19,10 @@ interface Props {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || ''
 
-export const generateMetadata = async (): Promise<Metadata | undefined> => {
+export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
+	const { locale } = await params
 	const headersList = await headers()
 	const path = headersList.get('X-Path')?.split('/').filter(Boolean).slice(1).join('/')
-	const locale = await getLocale()
 	const meta = (await import(`@/translations/${locale}/metadata.json`)).default.metadata
 	if (!path) return meta.base
 	const extend = meta['/' + path]
