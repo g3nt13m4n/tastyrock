@@ -36,11 +36,11 @@ importers:
         specifier: 12.4.9
         version: 12.4.9(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       next:
-        specifier: ^15.3.8
-        version: 15.3.8(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2)
+        specifier: ^15.5.15
+        version: 15.5.15(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2)
       next-intl:
         specifier: ^4.0.2
-        version: 4.0.2(next@15.3.8(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2))(react@19.1.4)(typescript@5.5.3)
+        version: 4.0.2(next@15.5.15(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2))(react@19.1.4)(typescript@5.5.3)
       react:
         specifier: ^19.1.4
         version: 19.1.4
@@ -1556,56 +1556,56 @@ packages:
   '@jridgewell/trace-mapping@0.3.25':
     resolution: {integrity: sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ==}
 
-  '@next/env@15.3.8':
-    resolution: {integrity: sha512-SAfHg0g91MQVMPioeFeDjE+8UPF3j3BvHjs8ZKJAUz1BG7eMPvfCKOAgNWJ6s1MLNeP6O2InKQRTNblxPWuq+Q==}
+  '@next/env@15.5.15':
+    resolution: {integrity: sha512-vcmyu5/MyFzN7CdqRHO3uHO44p/QPCZkuTUXroeUmhNP8bL5PHFEhik22JUazt+CDDoD6EpBYRCaS2pISL+/hg==}
 
   '@next/eslint-plugin-next@14.2.4':
     resolution: {integrity: sha512-svSFxW9f3xDaZA3idQmlFw7SusOuWTpDTAeBlO3AEPDltrraV+lqs7mAc6A27YdnpQVVIA3sODqUAAHdWhVWsA==}
 
-  '@next/swc-darwin-arm64@15.3.5':
-    resolution: {integrity: sha512-lM/8tilIsqBq+2nq9kbTW19vfwFve0NR7MxfkuSUbRSgXlMQoJYg+31+++XwKVSXk4uT23G2eF/7BRIKdn8t8w==}
+  '@next/swc-darwin-arm64@15.5.15':
+    resolution: {integrity: sha512-6PvFO2Tzt10GFK2Ro9tAVEtacMqRmTarYMFKAnV2vYMdwWc73xzmDQyAV7SwEdMhzmiRoo7+m88DuiXlJlGeaw==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@next/swc-darwin-x64@15.3.5':
-    resolution: {integrity: sha512-WhwegPQJ5IfoUNZUVsI9TRAlKpjGVK0tpJTL6KeiC4cux9774NYE9Wu/iCfIkL/5J8rPAkqZpG7n+EfiAfidXA==}
+  '@next/swc-darwin-x64@15.5.15':
+    resolution: {integrity: sha512-G+YNV+z6FDZTp/+IdGyIMFqalBTaQSnvAA+X/hrt+eaTRFSznRMz9K7rTmzvM6tDmKegNtyzgufZW0HwVzEqaQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [darwin]
 
-  '@next/swc-linux-arm64-gnu@15.3.5':
-    resolution: {integrity: sha512-LVD6uMOZ7XePg3KWYdGuzuvVboxujGjbcuP2jsPAN3MnLdLoZUXKRc6ixxfs03RH7qBdEHCZjyLP/jBdCJVRJQ==}
+  '@next/swc-linux-arm64-gnu@15.5.15':
+    resolution: {integrity: sha512-eVkrMcVIBqGfXB+QUC7jjZ94Z6uX/dNStbQFabewAnk13Uy18Igd1YZ/GtPRzdhtm7QwC0e6o7zOQecul4iC1w==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
 
-  '@next/swc-linux-arm64-musl@15.3.5':
-    resolution: {integrity: sha512-k8aVScYZ++BnS2P69ClK7v4nOu702jcF9AIHKu6llhHEtBSmM2zkPGl9yoqbSU/657IIIb0QHpdxEr0iW9z53A==}
+  '@next/swc-linux-arm64-musl@15.5.15':
+    resolution: {integrity: sha512-RwSHKMQ7InLy5GfkY2/n5PcFycKA08qI1VST78n09nN36nUPqCvGSMiLXlfUmzmpQpF6XeBYP2KRWHi0UW3uNg==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
 
-  '@next/swc-linux-x64-gnu@15.3.5':
-    resolution: {integrity: sha512-2xYU0DI9DGN/bAHzVwADid22ba5d/xrbrQlr2U+/Q5WkFUzeL0TDR963BdrtLS/4bMmKZGptLeg6282H/S2i8A==}
+  '@next/swc-linux-x64-gnu@15.5.15':
+    resolution: {integrity: sha512-nplqvY86LakS+eeiuWsNWvfmK8pFcOEW7ZtVRt4QH70lL+0x6LG/m1OpJ/tvrbwjmR8HH9/fH2jzW1GlL03TIg==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
 
-  '@next/swc-linux-x64-musl@15.3.5':
-    resolution: {integrity: sha512-TRYIqAGf1KCbuAB0gjhdn5Ytd8fV+wJSM2Nh2is/xEqR8PZHxfQuaiNhoF50XfY90sNpaRMaGhF6E+qjV1b9Tg==}
+  '@next/swc-linux-x64-musl@15.5.15':
+    resolution: {integrity: sha512-eAgl9NKQ84/sww0v81DQINl/vL2IBxD7sMybd0cWRw6wqgouVI53brVRBrggqBRP/NWeIAE1dm5cbKYoiMlqDQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
 
-  '@next/swc-win32-arm64-msvc@15.3.5':
-    resolution: {integrity: sha512-h04/7iMEUSMY6fDGCvdanKqlO1qYvzNxntZlCzfE8i5P0uqzVQWQquU1TIhlz0VqGQGXLrFDuTJVONpqGqjGKQ==}
+  '@next/swc-win32-arm64-msvc@15.5.15':
+    resolution: {integrity: sha512-GJVZC86lzSquh0MtvZT+L7G8+jMnJcldloOjA8Kf3wXvBrvb6OGe2MzPuALxFshSm/IpwUtD2mIoof39ymf52A==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [win32]
 
-  '@next/swc-win32-x64-msvc@15.3.5':
-    resolution: {integrity: sha512-5fhH6fccXxnX2KhllnGhkYMndhOiLOLEiVGYjP2nizqeGWkN10sA9taATlXwake2E2XMvYZjjz0Uj7T0y+z1yw==}
+  '@next/swc-win32-x64-msvc@15.5.15':
+    resolution: {integrity: sha512-nFucjVdwlFqxh/JG3hWSJ4p8+YJV7Ii8aPDuBQULB6DzUF4UNZETXLfEUk+oI2zEznWWULPt7MeuTE6xtK1HSA==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
@@ -2534,10 +2534,6 @@ packages:
     resolution: {integrity: sha512-qkqSyistMYdxAcw+CzbZwlBy8AGmS/eEWs+sEV5TnLRGDOL+C5M2EnH6tlZyg0YoAxGJAFKh61En9BR941GnHA==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
-
-  busboy@1.6.0:
-    resolution: {integrity: sha512-8SFQbg/0hQ9xy3UNTB0YEnsNBbWfhf7RtnzpL7TkBiTBRfrQ9Fxcnz7VJsleJpyp6rVLvXiuORqjlHi5q+PYuA==}
-    engines: {node: '>=10.16.0'}
 
   call-bind-apply-helpers@1.0.2:
     resolution: {integrity: sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==}
@@ -3804,13 +3800,13 @@ packages:
       typescript:
         optional: true
 
-  next@15.3.8:
-    resolution: {integrity: sha512-L+4c5Hlr84fuaNADZbB9+ceRX9/CzwxJ+obXIGHupboB/Q1OLbSUapFs4bO8hnS/E6zV/JDX7sG1QpKVR2bguA==}
+  next@15.5.15:
+    resolution: {integrity: sha512-VSqCrJwtLVGwAVE0Sb/yikrQfkwkZW9p+lL/J4+xe+G3ZA+QnWPqgcfH1tDUEuk9y+pthzzVFp4L/U8JerMfMQ==}
     engines: {node: ^18.18.0 || ^19.8.0 || >= 20.0.0}
     hasBin: true
     peerDependencies:
       '@opentelemetry/api': ^1.1.0
-      '@playwright/test': ^1.41.2
+      '@playwright/test': ^1.51.1
       babel-plugin-react-compiler: '*'
       react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
       react-dom: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
@@ -4262,10 +4258,6 @@ packages:
   stop-iteration-iterator@1.0.0:
     resolution: {integrity: sha512-iCGQj+0l0HOdZ2AEeBADlsRC+vsnDsZsbdSiH1yNSjcfKM7fdpCMfqAL/dwF5BLiw/XhRft/Wax6zQbhq2BcjQ==}
     engines: {node: '>= 0.4'}
-
-  streamsearch@1.1.0:
-    resolution: {integrity: sha512-Mcc5wHehp9aXz1ax6bZUyY5afg9u2rv5cqQI3mRrYkGC8rW2hM02jWuwjtL++LS5qinSyhj2QfLyNsuc+VsExg==}
-    engines: {node: '>=10.0.0'}
 
   string-argv@0.3.2:
     resolution: {integrity: sha512-aqD2Q0144Z+/RqG52NeHEkZauTAUWJO8c6yTftGJKO3Tja5tUgIfmIl6kExvhtxSDP7fXB6DvzkfMpCd/F3G+Q==}
@@ -5532,7 +5524,7 @@ snapshots:
 
   '@emnapi/runtime@1.10.0':
     dependencies:
-      tslib: 2.6.3
+      tslib: 2.8.1
     optional: true
 
   '@eslint-community/eslint-utils@4.4.0(eslint@8.57.0)':
@@ -5561,11 +5553,11 @@ snapshots:
   '@formatjs/ecma402-abstract@2.0.0':
     dependencies:
       '@formatjs/intl-localematcher': 0.5.4
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   '@formatjs/fast-memoize@2.2.0':
     dependencies:
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   '@formatjs/fast-memoize@3.1.3': {}
 
@@ -5573,7 +5565,7 @@ snapshots:
     dependencies:
       '@formatjs/ecma402-abstract': 2.0.0
       '@formatjs/icu-skeleton-parser': 1.8.2
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   '@formatjs/icu-messageformat-parser@3.5.6':
     dependencies:
@@ -5582,7 +5574,7 @@ snapshots:
   '@formatjs/icu-skeleton-parser@1.8.2':
     dependencies:
       '@formatjs/ecma402-abstract': 2.0.0
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   '@formatjs/icu-skeleton-parser@2.1.6': {}
 
@@ -6785,20 +6777,20 @@ snapshots:
 
   '@internationalized/date@3.7.0':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
 
   '@internationalized/message@3.1.6':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       intl-messageformat: 10.5.14
 
   '@internationalized/number@3.6.0':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
 
   '@internationalized/string@3.2.5':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -6826,34 +6818,34 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.4.15
 
-  '@next/env@15.3.8': {}
+  '@next/env@15.5.15': {}
 
   '@next/eslint-plugin-next@14.2.4':
     dependencies:
       glob: 10.3.10
 
-  '@next/swc-darwin-arm64@15.3.5':
+  '@next/swc-darwin-arm64@15.5.15':
     optional: true
 
-  '@next/swc-darwin-x64@15.3.5':
+  '@next/swc-darwin-x64@15.5.15':
     optional: true
 
-  '@next/swc-linux-arm64-gnu@15.3.5':
+  '@next/swc-linux-arm64-gnu@15.5.15':
     optional: true
 
-  '@next/swc-linux-arm64-musl@15.3.5':
+  '@next/swc-linux-arm64-musl@15.5.15':
     optional: true
 
-  '@next/swc-linux-x64-gnu@15.3.5':
+  '@next/swc-linux-x64-gnu@15.5.15':
     optional: true
 
-  '@next/swc-linux-x64-musl@15.3.5':
+  '@next/swc-linux-x64-musl@15.5.15':
     optional: true
 
-  '@next/swc-win32-arm64-msvc@15.3.5':
+  '@next/swc-win32-arm64-msvc@15.5.15':
     optional: true
 
-  '@next/swc-win32-x64-msvc@15.3.5':
+  '@next/swc-win32-x64-msvc@15.5.15':
     optional: true
 
   '@nodelib/fs.scandir@2.1.5':
@@ -6939,7 +6931,7 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/breadcrumbs': 3.7.10(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -6952,7 +6944,7 @@ snapshots:
       '@react-stately/toggle': 3.8.1(react@19.1.4)
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -6967,7 +6959,7 @@ snapshots:
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/calendar': 3.6.0(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -6983,7 +6975,7 @@ snapshots:
       '@react-stately/toggle': 3.8.1(react@19.1.4)
       '@react-types/checkbox': 3.9.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7003,7 +6995,7 @@ snapshots:
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/combobox': 3.13.2(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7026,7 +7018,7 @@ snapshots:
       '@react-types/datepicker': 3.10.0(react@19.1.4)
       '@react-types/dialog': 3.5.15(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7037,7 +7029,7 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/dialog': 3.5.15(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7046,7 +7038,7 @@ snapshots:
       '@react-aria/interactions': 3.23.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       clsx: 2.1.1
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
@@ -7057,7 +7049,7 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-stately/form': 3.1.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7075,7 +7067,7 @@ snapshots:
       '@react-types/checkbox': 3.9.1(react@19.1.4)
       '@react-types/grid': 3.2.11(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7088,7 +7080,7 @@ snapshots:
       '@react-aria/ssr': 3.9.7(react@19.1.4)
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7097,7 +7089,7 @@ snapshots:
       '@react-aria/ssr': 3.9.7(react@19.1.4)
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7105,7 +7097,7 @@ snapshots:
     dependencies:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7113,7 +7105,7 @@ snapshots:
     dependencies:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
       use-sync-external-store: 1.2.0(react@19.1.4)
@@ -7125,7 +7117,7 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/link': 3.5.10(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7139,13 +7131,13 @@ snapshots:
       '@react-stately/list': 3.11.2(react@19.1.4)
       '@react-types/listbox': 3.5.4(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
   '@react-aria/live-announcer@3.4.1':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
 
   '@react-aria/menu@3.17.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)':
     dependencies:
@@ -7162,7 +7154,7 @@ snapshots:
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/menu': 3.9.14(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7178,7 +7170,7 @@ snapshots:
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/numberfield': 3.8.8(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7194,7 +7186,7 @@ snapshots:
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/overlays': 3.8.12(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7205,7 +7197,7 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/progress': 3.5.9(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7220,7 +7212,7 @@ snapshots:
       '@react-stately/radio': 3.10.10(react@19.1.4)
       '@react-types/radio': 3.8.6(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7232,7 +7224,7 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-stately/selection': 3.19.0(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7246,7 +7238,7 @@ snapshots:
       '@react-stately/slider': 3.6.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/slider': 3.7.8(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7257,13 +7249,13 @@ snapshots:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
   '@react-aria/ssr@3.9.7(react@19.1.4)':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-aria/switch@3.6.11(react-dom@19.1.4(react@19.1.4))(react@19.1.4)':
@@ -7272,7 +7264,7 @@ snapshots:
       '@react-stately/toggle': 3.8.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/switch': 3.5.8(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
     transitivePeerDependencies:
       - react-dom
@@ -7293,7 +7285,7 @@ snapshots:
       '@react-types/grid': 3.2.11(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/table': 3.10.4(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7306,7 +7298,7 @@ snapshots:
       '@react-stately/tabs': 3.7.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/tabs': 3.3.12(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7320,7 +7312,7 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/textfield': 3.11.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7333,7 +7325,7 @@ snapshots:
       '@react-stately/toast': 3.0.0-beta.7(react@19.1.4)
       '@react-types/button': 3.10.2(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7345,7 +7337,7 @@ snapshots:
       '@react-stately/toggle': 3.8.1(react@19.1.4)
       '@react-types/checkbox': 3.9.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7355,7 +7347,7 @@ snapshots:
       '@react-aria/i18n': 3.12.5(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7367,7 +7359,7 @@ snapshots:
       '@react-stately/tooltip': 3.5.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/tooltip': 3.4.14(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7376,7 +7368,7 @@ snapshots:
       '@react-aria/ssr': 3.9.7(react@19.1.4)
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       clsx: 2.1.1
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
@@ -7396,7 +7388,7 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/calendar': 3.6.0(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/checkbox@3.6.11(react@19.1.4)':
@@ -7405,13 +7397,13 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/checkbox': 3.9.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/collections@3.12.1(react@19.1.4)':
     dependencies:
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/combobox@3.10.2(react@19.1.4)':
@@ -7424,7 +7416,7 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/combobox': 3.13.2(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/datepicker@3.12.0(react@19.1.4)':
@@ -7436,17 +7428,17 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/datepicker': 3.10.0(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/flags@3.0.5':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
 
   '@react-stately/form@3.1.1(react@19.1.4)':
     dependencies:
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/grid@3.10.1(react@19.1.4)':
@@ -7455,7 +7447,7 @@ snapshots:
       '@react-stately/selection': 3.19.0(react@19.1.4)
       '@react-types/grid': 3.2.11(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/list@3.11.2(react@19.1.4)':
@@ -7464,7 +7456,7 @@ snapshots:
       '@react-stately/selection': 3.19.0(react@19.1.4)
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/menu@3.9.1(react@19.1.4)':
@@ -7472,7 +7464,7 @@ snapshots:
       '@react-stately/overlays': 3.6.13(react@19.1.4)
       '@react-types/menu': 3.9.14(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/numberfield@3.9.9(react@19.1.4)':
@@ -7481,14 +7473,14 @@ snapshots:
       '@react-stately/form': 3.1.1(react@19.1.4)
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/numberfield': 3.8.8(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/overlays@3.6.13(react@19.1.4)':
     dependencies:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/overlays': 3.8.12(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/radio@3.10.10(react@19.1.4)':
@@ -7497,7 +7489,7 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/radio': 3.8.6(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/select@3.6.10(react@19.1.4)':
@@ -7507,7 +7499,7 @@ snapshots:
       '@react-stately/overlays': 3.6.13(react@19.1.4)
       '@react-types/select': 3.9.9(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/selection@3.19.0(react@19.1.4)':
@@ -7515,7 +7507,7 @@ snapshots:
       '@react-stately/collections': 3.12.1(react@19.1.4)
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/slider@3.6.1(react@19.1.4)':
@@ -7523,7 +7515,7 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/slider': 3.7.8(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/table@3.13.1(react@19.1.4)':
@@ -7536,7 +7528,7 @@ snapshots:
       '@react-types/grid': 3.2.11(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/table': 3.10.4(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/tabs@3.7.1(react@19.1.4)':
@@ -7544,12 +7536,12 @@ snapshots:
       '@react-stately/list': 3.11.2(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
       '@react-types/tabs': 3.3.12(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/toast@3.0.0-beta.7(react@19.1.4)':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       use-sync-external-store: 1.2.0(react@19.1.4)
 
@@ -7558,14 +7550,14 @@ snapshots:
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/checkbox': 3.9.1(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/tooltip@3.5.1(react@19.1.4)':
     dependencies:
       '@react-stately/overlays': 3.6.13(react@19.1.4)
       '@react-types/tooltip': 3.4.14(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/tree@3.8.7(react@19.1.4)':
@@ -7574,19 +7566,19 @@ snapshots:
       '@react-stately/selection': 3.19.0(react@19.1.4)
       '@react-stately/utils': 3.10.5(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/utils@3.10.5(react@19.1.4)':
     dependencies:
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
 
   '@react-stately/virtualizer@4.2.1(react-dom@19.1.4(react@19.1.4))(react@19.1.4)':
     dependencies:
       '@react-aria/utils': 3.27.0(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
       '@react-types/shared': 3.27.0(react@19.1.4)
-      '@swc/helpers': 0.5.5
+      '@swc/helpers': 0.5.15
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
 
@@ -7829,7 +7821,7 @@ snapshots:
   '@swc/helpers@0.5.5':
     dependencies:
       '@swc/counter': 0.1.3
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   '@tanstack/query-core@5.51.9': {}
 
@@ -8161,10 +8153,6 @@ snapshots:
       node-releases: 2.0.14
       update-browserslist-db: 1.1.0(browserslist@4.23.2)
 
-  busboy@1.6.0:
-    dependencies:
-      streamsearch: 1.1.0
-
   call-bind-apply-helpers@1.0.2:
     dependencies:
       es-errors: 1.3.0
@@ -8454,7 +8442,7 @@ snapshots:
   dot-case@3.0.4:
     dependencies:
       no-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   dunder-proto@1.0.1:
     dependencies:
@@ -9120,7 +9108,7 @@ snapshots:
       '@formatjs/ecma402-abstract': 2.0.0
       '@formatjs/fast-memoize': 2.2.0
       '@formatjs/icu-messageformat-parser': 2.7.8
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   intl-messageformat@11.2.3:
     dependencies:
@@ -9387,7 +9375,7 @@ snapshots:
 
   lower-case@2.0.2:
     dependencies:
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   lru-cache@10.3.0: {}
 
@@ -9697,36 +9685,34 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  next-intl@4.0.2(next@15.3.8(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2))(react@19.1.4)(typescript@5.5.3):
+  next-intl@4.0.2(next@15.5.15(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2))(react@19.1.4)(typescript@5.5.3):
     dependencies:
       '@formatjs/intl-localematcher': 0.5.4
       negotiator: 1.0.0
-      next: 15.3.8(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2)
+      next: 15.5.15(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2)
       react: 19.1.4
       use-intl: 4.11.0(react@19.1.4)
     optionalDependencies:
       typescript: 5.5.3
 
-  next@15.3.8(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2):
+  next@15.5.15(@babel/core@7.24.9)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(sass@1.97.2):
     dependencies:
-      '@next/env': 15.3.8
-      '@swc/counter': 0.1.3
+      '@next/env': 15.5.15
       '@swc/helpers': 0.5.15
-      busboy: 1.6.0
       caniuse-lite: 1.0.30001640
       postcss: 8.4.31
       react: 19.1.4
       react-dom: 19.1.4(react@19.1.4)
       styled-jsx: 5.1.6(@babel/core@7.24.9)(react@19.1.4)
     optionalDependencies:
-      '@next/swc-darwin-arm64': 15.3.5
-      '@next/swc-darwin-x64': 15.3.5
-      '@next/swc-linux-arm64-gnu': 15.3.5
-      '@next/swc-linux-arm64-musl': 15.3.5
-      '@next/swc-linux-x64-gnu': 15.3.5
-      '@next/swc-linux-x64-musl': 15.3.5
-      '@next/swc-win32-arm64-msvc': 15.3.5
-      '@next/swc-win32-x64-msvc': 15.3.5
+      '@next/swc-darwin-arm64': 15.5.15
+      '@next/swc-darwin-x64': 15.5.15
+      '@next/swc-linux-arm64-gnu': 15.5.15
+      '@next/swc-linux-arm64-musl': 15.5.15
+      '@next/swc-linux-x64-gnu': 15.5.15
+      '@next/swc-linux-x64-musl': 15.5.15
+      '@next/swc-win32-arm64-msvc': 15.5.15
+      '@next/swc-win32-x64-msvc': 15.5.15
       sass: 1.97.2
       sharp: 0.34.5
     transitivePeerDependencies:
@@ -9736,7 +9722,7 @@ snapshots:
   no-case@3.0.4:
     dependencies:
       lower-case: 2.0.2
-      tslib: 2.6.3
+      tslib: 2.8.1
 
   node-addon-api@7.1.1:
     optional: true
@@ -10225,8 +10211,6 @@ snapshots:
   stop-iteration-iterator@1.0.0:
     dependencies:
       internal-slot: 1.0.7
-
-  streamsearch@1.1.0: {}
 
   string-argv@0.3.2: {}
 
