@@ -12,9 +12,6 @@ import '../assets/styles/globals.sass'
 
 interface Props {
 	children: React.ReactNode
-	params: {
-		locale: string
-	}
 }
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || ''
@@ -29,7 +26,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
 	return merge({ metadataBase: new URL(SITE_URL) }, meta.base, extend) as Metadata
 }
 
-export default async function LocaleLayout({ children, params }: Props) {
+export default async function LocaleLayout({ children }: Props) {
 	const messages = await getMessages()
 	const locale = await getLocale()
 	const timeZone = await getTimeZone()
