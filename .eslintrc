@@ -1,5 +1,5 @@
 {
-	"extends": ["eslint:recommended", "next", "prettier"],
+	"extends": ["eslint:recommended", "next", "prettier", "plugin:@tanstack/query/recommended"],
 	"rules": {
 		"no-unused-vars": "warn"
 	}
