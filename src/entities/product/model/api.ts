@@ -20,7 +20,7 @@ export const productsApi = {
 	getProductsInfiniteQueryOptions: (args?: ProductsQueryOptionsType) => {
 		const { params = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [] } = args || {}
 		return infiniteQueryOptions({
-			queryKey: [productsApi.baseKey, ...keys, params, sort],
+			queryKey: [productsApi.baseKey, ...keys, params, sort, limit],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
 					`${productsApi.endpoint}?
@@ -43,7 +43,7 @@ export const productsApi = {
 	getProductsQueryOptions: (args?: ProductsQueryOptionsType) => {
 		const { params = '', sort = '', limit = productsApi.baseLimit, enabled, keys = [], staleTime } = args || {}
 		return queryOptions({
-			queryKey: [productsApi.baseKey, ...keys, params, sort],
+			queryKey: [productsApi.baseKey, ...keys, params, sort, limit],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto[]>(
 					`${productsApi.endpoint}?
@@ -68,7 +68,7 @@ export const productsApi = {
 	getProductByIdQueryOptions: (args: ProductsQueryOptionsType & { id: number }) => {
 		const { id, keys = [] } = args
 		return queryOptions({
-			queryKey: [productsApi.baseKey, ...keys],
+			queryKey: [productsApi.baseKey, ...keys, id],
 			queryFn: meta =>
 				axiosInstance.get<ProductDto>(`${productsApi.endpoint}/${id}`, {
 					signal: meta.signal
